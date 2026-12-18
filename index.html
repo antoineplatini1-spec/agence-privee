@@ -1174,7 +1174,7 @@ function squarify(items,W,H){const tot=items.reduce((t,x)=>t+x.v,0),sc=W*H/tot,n
   for(const n of nodes){const s=Math.min(w,h);if(!row.length||worst(row.concat(n),s)<=worst(row,s))row.push(n);else{lay(row);row=[n]}}
   if(row.length)lay(row);return out}
 const TMC={'Actions':'#10282F','Obligations':'#2F7A6E','Fonds & ETF':'#A8864F','Monétaire':'#9AA7A9','Fonds euros':'#5E8F9B','Autres':'#CBD5D2'},TMLT=['Fonds & ETF','Monétaire','Autres'];
-function treemap(){const m={};lines(scoped(),fmatch).filter(x=>x.cls).forEach(x=>{(m[x.n]=m[x.n]||{k:x.n,v:0,cls:x.cls}).v+=x.v});
+function treemap(L0){const m={};(L0||lines(scoped(),fmatch)).filter(x=>x.cls).forEach(x=>{(m[x.n]=m[x.n]||{k:x.n,v:0,cls:x.cls}).v+=x.v});
   const A=Object.values(m).sort((a,b)=>b.v-a.v),top=A.slice(0,24),rest=A.slice(24);if(rest.length)top.push({k:'Autres ('+rest.length+')',v:rest.reduce((t,x)=>t+x.v,0),cls:'Autres',other:1});
   const T=top.reduce((t,x)=>t+x.v,0),web=S.mode==='web',W=web?210:100,H=web?100:112,rects=squarify(top,W,H);
   return `<div class="tmap${an()}" style="--ar:${W}/${H}">${rects.map((r,i)=>{const pct=r.v/T*100,q=r.other?null:quote(r.k),a=r.w*r.h/(W*H)*100,cls=(TMLT.includes(r.cls)?' lt':'')+(a<2.2?' tiny':a<5.5?' small':'');
@@ -1489,7 +1489,9 @@ function repCard(list,dims){const L=linesOf(list.map(s=>({...s,acc:subById(s.id)
   return `<div class="card mt2"><h2>Répartition</h2><div class="sub">Part de la valeur des actifs, crédits exclus</div>
    <div class="tabs s ${dims.length>3?'scrollt':''}" role="tablist" aria-label="Regrouper par">${dims.map(k=>`<button role="tab" aria-selected="${key===k}" data-act="dwby" data-id="${k}">${WBYL[k]}</button>`).join('')}</div>
    <div class="donutw${an()}">${donut(segs,T,{label:key==='titre'?'Titres':'Actifs',center:money(T)})}<div class="dlegend">${segs.map(row).join('')}</div></div></div>`}
-const anaPage=(a,f)=>{const list=f?[f]:a.subs;return perfCard(list,f)+repCard(list,f?['classe','titre','devise','zone']:['classe','titre','devise','zone','enveloppe'])};
+const treeCard=list=>{const L=linesOf(list.map(s=>({...s,acc:subById(s.id).acc}))).filter(x=>x.cls);if(!L.length)return '';
+  return `<div class="card tmcard mt2"><h2>Positions</h2><div class="sub">Surface proportionnelle à la valeur · touchez un titre pour sa fiche</div>${treemap(L)}</div>`};
+const anaPage=(a,f)=>{const list=f?[f]:a.subs;return perfCard(list,f)+treeCard(list)+repCard(list,f?['classe','titre','devise','zone']:['classe','titre','devise','zone','enveloppe'])};
 const dTabList=a=>[['sub','Sous-comptes'],...(a.subs.some(s=>isInv(s)&&POS[s.id])?[['tit','Titres']]:[]),['ops','Opérations'],['ana','Analyse']];
 const dTab=a=>dTabList(a).some(x=>x[0]===S.dtab)?S.dtab:'sub';
 const dTabs=a=>`<div class="tabs dtabs" id="dtabs" role="tablist" aria-label="Sections du compte">${dTabList(a).map(([k,l])=>`<button role="tab" aria-selected="${dTab(a)===k}" data-act="dtab" data-id="${k}">${l}</button>`).join('')}</div>`;
