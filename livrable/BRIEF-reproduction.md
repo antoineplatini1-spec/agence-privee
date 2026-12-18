@@ -90,7 +90,7 @@ Action rapide : liste de tous les comptes filtrée par le contexte (titulaire ch
 ### 4.7 Opérations, documents, favoris
 - **Opérations :** onglets Passées / À venir, pagination par 8 puis « Afficher plus », filtre, export CSV.
 - **Documents (GED) :** filtrables par métadonnées (type, titulaire, année, compte, non lus), recherche, export ; ouverture, partage.
-- **Virements favoris :** modèles (nom, compte débité, destination, montant éventuel, motif) ; un favori préremplit le virement et ouvre le récapitulatif (on confirme toujours) ; épinglable sur l'accueil comme tuile ; suppression.
+- **Virements favoris :** modèles (nom, compte débité, destination, montant éventuel, motif, référence) ; un favori préremplit le virement et ouvre le récapitulatif (on confirme toujours) ; **modifiable** (feuille : compte, destination, nom, montant vide = libre, motif, référence) ; **réordonnable** (↑ ↓), les 4 premiers alimentent le menu d'appui long de « Virer » ; épinglable sur l'accueil comme tuile ; suppression ; liste filtrable et exportable.
 
 ### 4.8 Messagerie
 Liste de conversations (banquier privé, service virements, gérant, conformité), point doré = non lu, chip de contexte (titulaire/compte) qui ouvre le compte ; conversation, réponse, nouveau message avec destinataire et contexte préremplis quand on écrit depuis un compte ; pièces jointes. Mobile : accessible par « Plus » (badge non lus) ; web : rail.

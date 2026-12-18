@@ -951,6 +951,16 @@ function vqBody(k){
   const L=vqOps(k);return (L.length?`<div class="ops">${L.map(vqRow).join('')}</div>`:'<div class="sub">Aucun virement.</div>')+`<div class="sub" style="margin-top:6px">Le montant est à ressaisir.</div>`}
 function vqStrip(){const q=S.vq;
   return `<div class="vq" role="tablist" aria-label="Raccourcis">${Object.keys(VQ).map(k=>`<button class="vqt" role="tab" aria-selected="${q===k}" data-act="vq" data-id="${k}"><b>${vqCount(k)}</b><span>${VQ[k]}</span></button>`).join('')}</div>${q?`<div class="card vqb">${vqBody(q)}</div>`:''}`}
+function favEditSheet(){const f=S.favs.find(x=>x.id===S.fe),m=f&&favSum(f);if(!m)return '';
+  const MO=['Apport en compte courant','Remboursement de prêt','Honoraires','Investissement','Transmission / donation','Scolarité','Autre'];
+  return `<div class="scrim" data-act="close"><div class="sheet" role="dialog" aria-label="Modifier le favori" data-stop><h3>Modifier le favori</h3>
+  <label class="f">Compte débité<select class="in" id="fe-from">${subs.filter(x=>x.t==='cav').map(x=>`<option value="${x.id}" ${x.id===f.from?'selected':''}>${esc(TIT[x.acc.tit].name)} · CAV ${x.ccy} · ${esc(x.acc.num)}</option>`).join('')}</select></label>
+  <label class="f">Destination<select class="in" id="fe-to">${f.kind==='ext'?BEN.map(b=>`<option value="${b.id}" ${b.id===f.to?'selected':''}>${esc(b.name)} · ${b.ccy}</option>`).join(''):subs.filter(x=>x.t==='cav'&&(f.kind==='own'?true:true)).map(x=>`<option value="${x.id}" ${x.id===f.to?'selected':''}>${f.kind==='tit'?esc(TIT[x.acc.tit].name)+' · ':''}CAV ${x.ccy} · ${esc(x.acc.num)}</option>`).join('')}</select></label>
+  <label class="f">Nom<input class="in" id="fe-name" value="${esc(f.name)}" maxlength="40"></label>
+  <label class="f">Montant (${m.s.ccy}) · vide = montant libre<input class="in" id="fe-amt" inputmode="decimal" value="${f.amount||''}" placeholder="Montant libre"></label>
+  <label class="f">Motif<select class="in" id="fe-motif"><option value="">Aucun</option>${MO.concat(f.motif&&!MO.includes(f.motif)?[f.motif]:[]).map(x=>`<option ${f.motif===x?'selected':''}>${esc(x)}</option>`).join('')}</select></label>
+  <label class="f">Référence (facultatif)<input class="in" id="fe-ref" value="${esc(f.ref||'')}" maxlength="35"></label>
+  <div class="row" style="gap:8px;margin-top:12px"><button class="btn" style="flex:1" data-act="fe-save">Enregistrer</button><button class="btn alt" data-act="close">Annuler</button></div></div></div>`}
 function vfavSheet(){const L=S.favs.filter(favSum).slice(0,4);
   return `<div class="scrim" data-act="close"><div class="sheet" role="dialog" aria-label="Virements favoris" data-stop><h3>Virer</h3>
   <button class="btn block" data-act="vir-new">${ic('vir',16)} Nouveau virement</button>
@@ -971,7 +981,7 @@ function regFav(f){CAT['fav:'+f.id]={n:'Favori · '+f.name,minH:1,maxH:1,w:1};
 function moveTile(fromId,toId){const i=S.tiles.findIndex(t=>t.id===fromId),j=S.tiles.findIndex(t=>t.id===toId);if(i<0||j<0||i===j)return;const [t]=S.tiles.splice(i,1);S.tiles.splice(S.tiles.findIndex(x=>x.id===toId),0,t)}
 function favsScreen(){
   return `${head('Virements','Virements favoris',`<button class="back" data-act="nav" data-id="vir">${ic('back',16)} Virements</button>`)}
-  <div class="sub mt">Un favori préremplit le virement. Vous revoyez et confirmez toujours avant l’envoi.</div>
+  <div class="sub mt">Un favori préremplit le virement. Vous revoyez et confirmez toujours avant l’envoi. Les 4 premiers apparaissent dans le menu « Virer » (appui long) : réordonnez-les avec ↑ ↓.</div>
   ${S.favs.length?tbar('favs'):''}<div id="tb-favs">${favsList()}</div>`;
 }
 const dopFocus=a=>{const f=S.focus&&subById(S.focus);return f&&f.acc.id===a.id?f:null};
@@ -1018,6 +1028,8 @@ function tdOf(id){
   if(id==='hold')return {cols:['Titulaire','Compte','Sous-compte','Quantité','Valeur ('+CUR+')','Latent (%)'],rows:holdingsOf(S.title).map(x=>({c:[TIT[x.a.tit].name,x.a.label,subName(x.s),Math.round(x.qty*100)/100,Math.round(x.v),Math.round(x.pnl*1000)/10]}))};
   if(id==='rib')return {cols:['Titulaire','Compte','N° compte','Devise','IBAN','BIC'],rows:ribRows().map(s=>({s,c:[TIT[s.acc.tit].name,s.acc.label,s.acc.num,s.ccy,ribOf(s).iban,ribOf(s).bic]}))};
   if(id==='rep'){const q=norm((S.tf.rep||'').trim());return {cols:[WBYL[S.pwby],'Valeur ('+CUR+')','Part (%)'],rows:weightsL(lines(scoped(),fmatch),S.pwby).filter(x=>!q||norm(x.k).includes(q)).map(x=>({c:[x.k,Math.round(x.v),+x.p.toFixed(1)]}))}}
+  if(id==='bens')return {cols:['Bénéficiaire','IBAN','Devise','Titulaires'],rows:BEN.map(b=>({b,c:[b.name,b.iban,b.ccy,!b.tits?'Tous les titulaires':b.tits.map(k=>TIT[k].name).join(', ')]}))};
+  if(id==='favs')return {cols:['Favori','Compte débité','Destination','Montant','Devise','Motif'],rows:S.favs.map(f=>{const m=favSum(f);return m?{f,c:[f.name,m.from,m.to,f.amount||'',m.s.ccy,f.motif||'']}:null}).filter(Boolean)};
   return {cols:[],rows:[]};}
 const trows=id=>tdOf(id).rows.filter(r=>id==='pat'?fmatch(r.s,r.s.acc):id==='rep'?true:tmatch(id,r.c));
 function opsList(){const upc=S.opsTab==='upc',all=tdOps(upc).rows.filter(r=>tmatch(upc?'ops-upc':'ops-past',r.c)),n=S.opsN;
@@ -1044,8 +1056,8 @@ function bensList(){const R=tdOf('bens').rows.filter(r=>tmatch('bens',r.c));
   return `<div class="list mt">${R.map(({b})=>`<div class="item"><span class="l"><span style="min-width:0"><div class="t">${esc(b.name)}</div><div class="s">${b.iban} · ${b.ccy} · ${!b.tits?'Tous les titulaires':b.tits.length+' titulaire'+(b.tits.length>1?'s':'')}</div>${b.isNew||b.pend?`<div class="mt"><span class="chip">${b.pend?'En attente de validation':'Nouveau'}</span></div>`:''}</span></span><button class="chip" data-act="bvir" data-id="${b.id}">Virer</button></div>`).join('')||'<div class="item sub">Aucun bénéficiaire.</div>'}</div>`}
 function favsList(){const R=tdOf('favs').rows.filter(r=>tmatch('favs',r.c));
   return R.length?R.map(({f})=>{const m=favSum(f),pinned=S.tiles.some(t=>t.id==='fav:'+f.id);
-    return `<div class="card mt">${m?`<h2>${ic('star',13)} ${esc(f.name)}</h2><div class="sub">${esc(m.from)} › ${esc(m.to)}</div><div class="num mt" style="font-size:22px">${f.amount?dv(f.amount,m.s.ccy):'Montant libre'}</div>
-    <div class="row mt" style="justify-content:flex-start;gap:8px;flex-wrap:wrap"><button class="btn" data-act="fav-go" data-id="${f.id}">Virer</button><button class="chip" data-act="fav-pin" data-id="${f.id}" aria-pressed="${pinned}">${pinned?'Retirer de l’accueil':'Épingler à l’accueil'}</button><button class="chip" data-act="fav-del" data-id="${f.id}">Supprimer</button></div>`
+    return `<div class="card mt">${m?`<h2>${ic('star',13)} ${esc(f.name)}${S.favs.indexOf(f)<4?' <span class="chip" title="Affiché dans le menu Virer (appui long)">Menu Virer</span>':''}</h2><div class="sub">${esc(m.from)} › ${esc(m.to)}${f.motif?' · '+esc(f.motif):''}</div><div class="num mt" style="font-size:22px">${f.amount?dv(f.amount,m.s.ccy):'Montant libre'}</div>
+    <div class="row mt" style="justify-content:flex-start;gap:8px;flex-wrap:wrap"><button class="btn" data-act="fav-go" data-id="${f.id}">Virer</button><button class="chip" data-act="fav-edit" data-id="${f.id}">${ic('sliders',13)} Modifier</button><button class="chip" data-act="fav-pin" data-id="${f.id}" aria-pressed="${pinned}">${pinned?'Retirer de l’accueil':'Épingler à l’accueil'}</button><button class="chip" data-act="fav-del" data-id="${f.id}">Supprimer</button><span class="fmv"><button class="chip" aria-label="Monter" data-act="fav-mv" data-id="${f.id}" data-d="-1">↑</button><button class="chip" aria-label="Descendre" data-act="fav-mv" data-id="${f.id}" data-d="1">↓</button></span></div>`
     :`<h2>${esc(f.name)}</h2><div class="sub">Compte ou bénéficiaire indisponible.</div><button class="chip mt" data-act="fav-del" data-id="${f.id}">Supprimer</button>`}</div>`}).join('')
    :`<div class="card mt"><h2>${S.favs.length?'Aucun résultat':'Aucun favori'}</h2><div class="sub">${S.favs.length?'Aucun favori ne correspond à ce filtre.':'Depuis le récapitulatif d’un virement, touchez « Enregistrer en favori ».'}</div>${S.favs.length?'':'<button class="btn mt" data-act="vir">Nouveau virement</button>'}</div>`}
 function msgList(){const R=tdMsgs().rows.filter(r=>tmatch('msgs',r.c)),sel=selThread(R.map(r=>r.t));
@@ -1855,7 +1867,7 @@ function render(){
   const scr={home,pat:patrimoine,compte:()=>head('Compte','Compte')+detail(ACC.find(a=>a.id===S.acc)),vir:virement,sign:signScreen,search:searchScreen,titre:titreScreen,ribs:ribsScreen,rib:ribScreen,reglages:settingsScreen,favs:favsScreen,ops:opsScreen,docs:docsScreen,msg:msgScreen,thread:threadScreen,compose:composeScreen,ben:benScreen,bens:bensScreen,more:()=>simple('more')}[S.screen]();
   document.getElementById('app').innerHTML=`<div class="status"><span>9:41</span><span>●●● 5G</span></div>${rail()}
   <div class="main"><div class="content" id="content"><div class="cin">${scr}</div></div>${tabbar()}</div>
-  ${S.sheet==='qa'?qaSheet():S.sheet==='op'?opSheet():S.sheet==='notif'?notifSheet():S.sheet==='vfav'?vfavSheet():S.sheet?scopeSheet():''}${S.toast?`<div class="toast" role="status">${S.toast}</div>`:''}`;
+  ${S.sheet==='qa'?qaSheet():S.sheet==='op'?opSheet():S.sheet==='notif'?notifSheet():S.sheet==='vfav'?vfavSheet():S.sheet==='fedit'?favEditSheet():S.sheet?scopeSheet():''}${S.toast?`<div class="toast" role="status">${S.toast}</div>`:''}`;
   fxApply();
   const nc=document.getElementById('content');if(nc)nc.scrollTop=st;
   if(S.screen==='search'&&!S.sheet){const qi=document.getElementById('sq');if(qi){qi.focus({preventScroll:true});const n=qi.value.length;try{qi.setSelectionRange(n,n)}catch(e){}}}
@@ -1920,6 +1932,14 @@ document.addEventListener('click',e=>{
   if(a==='qmv'){const O=S.qaOrder,i=O.indexOf(id),j=i+ +t.dataset.d;if(i>=0&&j>=0&&j<O.length){[O[i],O[j]]=[O[j],O[i]];savePins()}return render()}
   if(a==='qpin'){const i=S.pins.indexOf(id);if(i>=0)S.pins.splice(i,1);else{S.pins.push(id);if(S.pins.length>3)S.pins.shift()}savePins();return render()}
   if(a==='fav-go'){S.sheet=null;return favGo(id)}
+  if(a==='fav-edit'){S.fe=id;S.sheet='fedit';return render()}
+  if(a==='fav-mv'){const i=S.favs.findIndex(x=>x.id===id),j=i+(+t.dataset.d);if(i<0||j<0||j>=S.favs.length)return;[S.favs[i],S.favs[j]]=[S.favs[j],S.favs[i]];return render()}
+  if(a==='fe-save'){const f=S.favs.find(x=>x.id===S.fe);if(!f)return;const g=i=>document.getElementById(i).value,n=g('fe-name').trim(),am=parseFloat(g('fe-amt').replace(/\s/g,'').replace(',','.'));
+    if(!n)return toast('Donnez un nom au favori');if(g('fe-amt').trim()&&!(am>0))return toast('Montant invalide');
+    const fr=g('fe-from'),to=g('fe-to');if(fr===to&&f.kind!=='ext')return toast('Choisissez deux comptes différents');
+    if(f.kind==='ext'){const b=BEN.find(x=>x.id===to);if(b&&b.tits&&!b.tits.includes(subById(fr).acc.tit))return toast('Ce bénéficiaire n’est pas rattaché à ce titulaire')}
+    if(f.kind==='own'&&subById(fr).acc.tit!==subById(to).acc.tit)f.kind='tit';else if(f.kind==='tit'&&subById(fr).acc.tit===subById(to).acc.tit)f.kind='own';
+    f.from=fr;f.to=to;f.name=n;f.amount=g('fe-amt').trim()?am:0;f.motif=g('fe-motif');f.ref=g('fe-ref').trim();if(CAT['fav:'+f.id])regFav(f);S.sheet=null;return toast('Favori modifié')}
   if(a==='vq'){S.vq=S.vq===id?null:id;return render()}
   if(a==='vq-ben'){const b=BEN.find(x=>x.id===id);if(!b)return;const v=newV();v.kind='ext';v.to=id;S.v=v;S.vq=null;return render()}
   if(a==='vq-op'){S.vq=null;return opRedo(OPREG[id])}
