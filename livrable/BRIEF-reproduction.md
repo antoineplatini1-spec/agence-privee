@@ -110,7 +110,7 @@ Plafond instantané (curseur + raccourcis), confirmation biométrique/Digipass, 
 Espace vidéo de la banque : **lecteur** en tête (lecture/pause, barre de progression, temps, vitesse 1× / 1,25× / 1,5× / 2× pour les replays ; en direct : pastille « Direct », nombre de spectateurs, pas de curseur), carte « En direct » quand un live est en cours, **replays filtrables par thème** (marchés, crypto-actifs, transmission, fiscalité, immobilier), prochain rendez-vous avec rappel. Dans le prototype, la lecture est **simulée** (pas de flux vidéo) : à brancher sur la plateforme vidéo de la banque (HLS pour le direct, fichiers pour les replays).
 
 ### 4.13 Bandeau marketing
-Emplacement réservé au marketing (contenu, visuel, lien, dates de campagne ; fermable), inséré **dans la grille de l'accueil après 4 lignes de tuiles personnalisables** (mobile ; ~6 colonnes-tuiles sur web). Exemple de démonstration : replay « Crypto-actifs : quelle place dans un patrimoine privé ? ».
+Emplacement réservé au marketing (contenu, visuel, lien, dates de campagne ; fermable sur web uniquement, pas de croix sur mobile), inséré **dans la grille de l'accueil après 4 lignes de tuiles personnalisables** (mobile ; ~6 colonnes-tuiles sur web). Exemple de démonstration : replay « Crypto-actifs : quelle place dans un patrimoine privé ? ».
 
 ### 4.14 « À faire » (tuile d'accueil) et valeur ajoutée mandat
 - **Tuile « À faire · n »** : toutes les actions attendues (signature de virement, arbitrages à valider, OST à répondre, échéance de dépôt, pièces à fournir), triées par échéance, avec échéance et bouton d'action par ligne ; urgentes (≤ 3 jours) mises en évidence ; le nombre de lignes suit la hauteur de la tuile et « Voir les n actions » ouvre la liste complète (scalable).

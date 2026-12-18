@@ -341,7 +341,7 @@ button{-webkit-tap-highlight-color:transparent}
 .tdr i{font-style:normal;font-size:12px;font-weight:600;color:#fff;border:1px solid #ffffff55;border-radius:999px;padding:2px 11px}.tdr i.p{background:#A8864F;border-color:#A8864F;color:#10282F}
 .card.act .more{display:block;width:100%;text-align:left;color:#ffffffcc;border-top:1px solid #ffffff1f;margin-top:2px;padding-top:10px}
 .todosheet .td{margin-top:4px}.todosheet .tdrow{color:var(--ink);border-top:1px solid var(--line)}.todosheet .tdi{background:#E4EAE8}.todosheet .tdt small{color:var(--mute);white-space:normal}.todosheet .tdr em{color:var(--mute)}.todosheet .tdr em.u{color:var(--garnet)}.todosheet .tdr i{color:var(--ink);border-color:var(--line)}.todosheet .tdr i.p{color:#10282F}
-.mkt{position:relative;margin:0}.grid>.mkt{grid-column:1/-1}.mkt-b{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 36px 11px 12px;color:var(--ink)}
+.mkt{position:relative;margin:0}.grid>.mkt{grid-column:1/-1}@container f (min-width:720px){.mkt-b{padding-right:36px}}.mkt-b{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 12px;color:var(--ink)}
 .mkt-i{flex:none;width:36px;height:36px;border-radius:50%;background:#E4EAE8;display:inline-flex;align-items:center;justify-content:center;color:var(--sea)}
 .mkt-t{min-width:0;flex:1;display:block}.mkt-t small{display:block;font-size:11.5px;color:var(--mute)}.mkt-t b{display:block;font-family:var(--serif);font-weight:500;font-size:16px;line-height:1.25;margin:1px 0}.mkt-t>span{font-size:12px;color:var(--mute)}
 .mkt-c{flex:none;font-size:12.5px;font-weight:600;color:var(--sea);align-self:flex-end}
@@ -1526,7 +1526,7 @@ function eventsScreen(){const th=['Tous',...new Set(EVENTS.map(e=>e.theme))],cur
 const MKT=[{id:'m-crypto',tag:'Événement · replay',t:'Crypto-actifs : quelle place dans un patrimoine privé ?',s:'42 min · Julien Roche, gérant',cta:'Regarder',ev:'e-crypto'}];
 const MKTX={};
 function mktBand(){const m=MKT.find(x=>!MKTX[x.id]);if(!m)return '';
-  return `<aside class="mkt" aria-label="Information de la banque"><button class="mkt-b" data-act="ev-open" data-id="${m.ev}"><span class="mkt-i">${ic('film',18)}</span><span class="mkt-t"><small>${m.tag}</small><b>${m.t}</b><span>${m.s}</span></span><span class="mkt-c">${m.cta}</span></button><button class="mkt-x" data-act="mkt-x" data-id="${m.id}" aria-label="Masquer ce message">×</button></aside>`}
+  return `<aside class="mkt" aria-label="Information de la banque"><button class="mkt-b" data-act="ev-open" data-id="${m.ev}"><span class="mkt-i">${ic('film',18)}</span><span class="mkt-t"><small>${m.tag}</small><b>${m.t}</b><span>${m.s}</span></span><span class="mkt-c">${m.cta}</span></button><button class="mkt-x wm" data-act="mkt-x" data-id="${m.id}" aria-label="Masquer ce message">×</button></aside>`}
 
 /* ——— En-tête, navigation ——— */
 const NOSCOPE=['events','vir','ben','favs','thread','compose','titre','ribs','rib','reglages','sign','search'];
