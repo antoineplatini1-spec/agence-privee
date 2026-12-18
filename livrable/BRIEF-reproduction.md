@@ -106,6 +106,15 @@ Barre en tête de chaque écran (raccourci `/` ou ⌘K sur web). Retrouve compte
 ### 4.11 Réglages
 Plafond instantané (curseur + raccourcis), confirmation biométrique/Digipass, retour direct au virement si on vient de là.
 
+## 4bis. Principes d'épure et de stabilité (transverses)
+- **L'écran ne saute pas** quand on touche un filtre, un onglet ou une pastille : l'élément touché reste à la même position à l'écran, et la vue garde au moins sa hauteur précédente le temps de la session sur cet écran (pas de défilement forcé quand une liste raccourcit).
+- **Mobile : en-tête sobre** (titre, cloche, recherche) ; le périmètre et la devise passent sur une ligne discrète dessous, absente des parcours (virement, bénéficiaire, favoris, fiche titre, messages, réglages).
+- **Aucun bouton « hors périmètre » visible** dans les listes ; pas d'action en double (« Virer » est sur la page du compte, pas sur chaque carte de sous-compte).
+- **Export CSV : icône seule** à côté du filtre ; filtres de documents : une pastille.
+- **Page sous-compte :** pas de répétition du titulaire / compte (le fil d'Ariane suffit) ; opérations sur titres résumées sur une ligne, dépliables (dépliées d'office quand on arrive depuis une notification d'OST).
+- **Récapitulatif de virement :** la vérification du bénéficiaire n'apparaît qu'une fois (bloc dédié à l'étape finale).
+- L'astuce « Maintenez une tuile pour la déplacer » disparaît dès la première réorganisation.
+
 ## 5. Tableaux (règle transverse)
 Tout tableau a le **même composant** : filtre rapide, tri, **export CSV**. Les listes longues sont paginées (8 puis « Afficher plus » ; jamais de liste sans limite).
 

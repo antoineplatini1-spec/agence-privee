@@ -332,6 +332,8 @@ button{-webkit-tap-highlight-color:transparent}
 .tbar{display:flex;gap:8px;align-items:center;margin:8px 0}
 .tbar .in{margin:0;flex:1;padding:8px 11px}
 .tbar .chip{white-space:nowrap;flex:none}
+.ostsum{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;margin:10px 0 2px;padding:10px 12px;border-radius:10px;background:#F6F1E6;border:1px solid #E7DCC2;color:var(--ink)}.ostsum b{display:block;font-size:13px}.ostsum span span{font-size:12px;color:var(--mute)}.ostsum svg{transform:rotate(90deg);flex:none}
+.ico2b{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;display:inline-flex;align-items:center;justify-content:center;color:var(--ink)}
 .list .tbar{margin:8px 14px}
 /* glisser-déposer des tuiles */
 .qlist>.dragging{position:relative;z-index:30;box-shadow:0 12px 26px #10282f40;background:#fff;will-change:transform;pointer-events:none}
@@ -549,6 +551,11 @@ select,.in{width:100%;margin-top:6px;padding:11px 12px;border:1px solid var(--li
   .sticky{position:static;background:none}
   .steps{max-width:420px}
 }
+@container f (max-width:719px){
+  .top{flex-wrap:wrap;row-gap:0}.top>div:first-child{flex:1 1 0;min-width:0}.top>.row{display:contents}
+  .top .ico{order:2}.top .scope{order:3;flex:1 0 100%;border:0;background:none;padding:2px 0 0;justify-content:flex-start;font-weight:500;color:var(--mute);max-width:none}
+  .top .scope .cu{margin-left:auto;font-weight:600;color:var(--ink)}
+  .top.noscope .scope{display:none}.top>.ico:last-child{margin-left:0}}
 @container f (min-width:720px){.scrim.enter .sheet{animation-name:sheetIn}.sheet.opsheet,.sheet.notifsheet{width:400px}.sbar{display:inline-flex}.s-ico{display:none}}
 @container f (min-width:1020px){
   .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -698,7 +705,7 @@ const accTot=a=>a.subs.reduce((t,s)=>t+eur(s),0);
 const titTot=k=>ACC.filter(a=>a.tit===k).reduce((t,a)=>t+accTot(a),0);
 
 /* tableaux : chaque liste a un filtre rapide et un export CSV (même composant partout) */
-const tbar=id=>`<div class="tbar"><input class="in" type="search" autocomplete="off" data-tf="${id}" placeholder="Filtrer ce tableau" aria-label="Filtrer ce tableau" value="${esc(S.tf[id]||'')}"><button class="chip" data-act="tx" data-id="${id}">Exporter (CSV)</button></div>`;
+const tbar=id=>`<div class="tbar"><input class="in" type="search" autocomplete="off" data-tf="${id}" placeholder="Filtrer ce tableau" aria-label="Filtrer ce tableau" value="${esc(S.tf[id]||'')}"><button class="ico2b" data-act="tx" data-id="${id}" aria-label="Exporter en CSV" title="Exporter en CSV">${ic('dl',16)}</button></div>`;
 const tmatch=(id,cells)=>{const q=norm((S.tf[id]||'').trim());return !q||norm(cells.join(' ')).includes(q)};
 function dl(name,csv){try{const u=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv;charset=utf-8'})),l=document.createElement('a');l.href=u;l.download=name;l.click();setTimeout(()=>URL.revokeObjectURL(u),500)}catch(x){}}
 const csvx=(cols,rows)=>[cols].concat(rows.map(r=>r.c)).map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\n');
@@ -784,6 +791,7 @@ const I={
  msg:'<path d="M4 5h16v11H9l-5 4z"/>',
  more:'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>',
  doc:'<path d="M6 3h9l4 4v14H6zM14 3v5h5"/>',
+ dl:'<path d="M12 4v11M7.5 11 12 15.5 16.5 11M5 19h14"/>',
  bell:'<path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/>',
  plus:'<path d="M12 5v14M5 12h14"/>',
  fx:'<path d="M4 8h13l-3-3M20 16H7l3 3"/>',
@@ -1002,13 +1010,15 @@ function titTable(s,multi,sk){const R=titRows([s]).filter(x=>tmatch('tit',[x.n,x
   const H=[['name','Valeur'],['amount','Montant'],['cost','Prix d’achat'],['perf','Perf.'],['price','Prix courant']],
   th=`<div class="th" role="row">${H.map(([k,l])=>`<button data-act="tsort" data-id="${k}" ${sk.k===k?`aria-sort="${sk.d>0?'ascending':'descending'}"`:''} title="Trier par ${l.toLowerCase()}">${l}${sk.k===k?(sk.d>0?' ▲':' ▼'):''}</button>`).join('')}</div>`,
   tot=R.reduce((t,x)=>t+x.vC,0),cost=R.reduce((t,x)=>t+x.vC/(1+x.pnl),0),tp=cost?tot/cost-1:0,sp=SUBT[s.t].pos==='supports';
-  return `<section class="env"><div class="envh"><h3>${esc(subName(s))}</h3><span class="s">${R.length} ${sp?'supports':'titres'}</span><span class="num">${dv(s.bal,s.ccy)}</span><span class="${tp>=0?'ok':'bad'} s">${sgn(tp)}${nf(Math.abs(tp)*100,1)} %</span></div>
+  return `<section class="env">${multi?`<div class="envh"><h3>${esc(subName(s))}</h3><span class="s">${R.length} ${sp?'supports':'titres'}</span><span class="num">${dv(s.bal,s.ccy)}</span><span class="${tp>=0?'ok':'bad'} s">${sgn(tp)}${nf(Math.abs(tp)*100,1)} %</span></div>`:''}
   <div class="tt" role="table">${th}${R.map(x=>`<button class="tr" data-act="titre" data-id="${esc(x.n)}" role="row"><span class="c1"><b>${esc(x.n)}</b><i>${esc(x.cls)} · ${esc(x.t.isin==='—'?x.t.tick:x.t.isin)}${ostOf(x.n)?` <span class="chip ost">OST</span>`:''}</i></span><span class="num">${dv(x.vN,x.s.ccy)}</span><span>${fpx(x.pru,x.t)}</span><span class="${x.pnl>=0?'ok':'bad'}">${sgn(x.pnl)}${nf(Math.abs(x.pnl)*100,1)} %</span><span>${fpx(x.q.price,x.t)}<small class="${x.q.pct>=0?'ok':'bad'}">${x.q.pct>=0?'▲':'▼'} ${nf(Math.abs(x.q.pct),2)} %</small></span></button>`).join('')}</div></section>`}
 function titList(list){const sk=S.tsort,L=list.slice().sort((a,b)=>eur(b)-eur(a)),html=L.map(s=>titTable(s,L.length>1,sk)).join('');
   return html||'<div class="sub mt">Aucune ligne.</div>'}
 function titCard(a){const L=dtitSubs(a);if(!L.length)return '';const f=dopFocus(a),one=f&&isInv(f)&&L.length===1&&L[0]===f,all=a.subs.filter(s=>isInv(s)&&POS[s.id]),R=titRows(L),tot=L.reduce((t,s)=>t+eur(s),0),sp=L.every(s=>SUBT[s.t].pos==='supports');
-  return `<div class="card mt2" id="dtit"><div class="row"><h2>${sp?'Supports':'Titres'}${one?' · '+esc(subName(f)):' par enveloppe'}</h2>${one&&all.length>1?`<button class="lnk" data-act="sub-clear">Toutes les enveloppes ›</button>`:''}</div><div class="sub">${R.length} ${sp?'supports':'titres'} · ${L.length} enveloppe${L.length>1?'s':''} · ${money(tot)}</div>${ostBanner(L)}${tbar('tit')}<div id="tb-tit">${titList(L)}</div></div>`}
+  return `<div class="card mt2" id="dtit">${one?'':`<div class="row"><h2>${sp?'Supports':'Titres'} par enveloppe</h2></div>`}${one?'':`<div class="sub">${R.length} ${sp?'supports':'titres'} · ${L.length} enveloppe${L.length>1?'s':''} · ${money(tot)}</div>`}${ostBanner(L)}${tbar('tit')}<div id="tb-tit">${titList(L)}</div></div>`}
 function ostBanner(L){const names=new Set(L.flatMap(s=>(POS[s.id]||[]).map(p=>p[0]))),O=OSTS.filter(o=>names.has(o.n)&&(!(S.tf.tit||'').trim()||norm(o.n).includes(norm(S.tf.tit))));if(!O.length)return '';
+  const one=(S.tf.tit||'').trim()&&O.length===1,open=one||S.ostOpen;
+  if(!open)return `<button class="ostsum" data-act="ost-toggle"><span><b>${O.length} opération${O.length>1?'s':''} sur titres en cours</b><span>${O.map(o=>esc(o.n)).join(', ')}</span></span>${ic('chev',16)}</button>`;
   return `<div class="vop warn3"><b>Opérations sur titres en cours</b>${O.map(o=>`<span><b style="font-size:13px">${esc(o.n)}</b> · ${esc(o.type)} — ${esc(o.det)}${o.dl!=='—'?' · avant le '+o.dl:''} <button class="chip" data-act="ost-reply">${o.act==='Automatique'||o.act==='Aucune réponse requise'?'Détails':'Répondre'}</button></span>`).join('')}</div>`}
 function dopCard(a){const f=dopFocus(a),id=dopId();
   return `<div class="card mt2" id="dops"><div class="row"><h2>Opérations</h2>${f?`<button class="lnk" data-act="sub-clear">Tout le compte ›</button>`:''}</div>
@@ -1042,7 +1052,7 @@ function docsRows(){const f=S.df;return DOCS.filter(d=>inScope(d.tit)&&(!f.types
 function docFilters(){const f=S.df,base=DOCS.filter(d=>inScope(d.tit)),cnt=(k,v)=>base.filter(d=>k==='type'?d.type===v:k==='tit'?d.tit===v:String(d.date.getFullYear())===v).length,yrs=[...new Set(base.map(d=>d.date.getFullYear()))].sort((a,b)=>b-a),
   chip=(g,id,l,c)=>`<button class="chip" aria-pressed="${g==='yr'?f.yr===id:f[g].includes(id)}" data-act="dft" data-g="${g}" data-id="${id}">${l} · ${c}</button>`,
   act=[...f.types.map(k=>['types',k,k]),...f.tits.map(k=>['tits',k,TIT[k]?TIT[k].name:k]),...(f.yr?[['yr',f.yr,f.yr]]:[]),...(f.acc?[['acc',f.acc,(ACC.find(a=>a.id===f.acc)||{label:f.acc}).label]]:[]),...(f.unread?[['unread','1','Non lus']]:[])];
-  return `<div class="tbar"><input class="in" type="search" autocomplete="off" data-tf="docs" placeholder="Filtrer ce tableau" aria-label="Filtrer ce tableau" value="${esc(S.tf.docs||'')}"><button class="btn alt" data-act="dfopen" aria-expanded="${S.dfopen}">Filtres${dfActive()?' ('+dfActive()+')':''}</button><button class="chip" data-act="tx" data-id="docs">Exporter (CSV)</button></div>
+  return `<div class="tbar"><input class="in" type="search" autocomplete="off" data-tf="docs" placeholder="Filtrer ce tableau" aria-label="Filtrer ce tableau" value="${esc(S.tf.docs||'')}"><button class="chip" data-act="dfopen" aria-expanded="${S.dfopen}">${ic('sliders',13)} Filtres${dfActive()?' · '+dfActive():''}</button><button class="ico2b" data-act="tx" data-id="docs" aria-label="Exporter en CSV" title="Exporter en CSV">${ic('dl',16)}</button></div>
   ${S.dfopen?`<div class="fpanel"><div><div class="gl">Type de document</div><div class="g">${DT.filter(t=>cnt('type',t)).map(t=>chip('types',t,t,cnt('type',t))).join('')}</div></div>
    <div><div class="gl">Titulaire</div><div class="g">${Object.keys(TIT).filter(inScope).map(k=>chip('tits',k,esc(TIT[k].name),cnt('tit',k))).join('')}</div></div>
    <div><div class="gl">Année</div><div class="g">${yrs.map(y=>chip('yr',String(y),y,cnt('yr',String(y)))).join('')}</div></div>
@@ -1353,22 +1363,25 @@ const QA={vir:['Virer','vir','vir'],ben:['Bénéficiaire','plus','ben-new'],rib:
 const qattr=k=>{const a=QA[k][2];return a==='toast'?'data-act="toast" data-m="Hors périmètre de ce prototype"':(a==='docs'||a==='ops'||a==='favs')?`data-act="goto" data-id="${a}"`:`data-act="${a}"`};
 const qbtn=(k,off)=>`<button class="${k==='vir'?'p':''}${off?' off':''}" data-qa="${k}" ${qattr(k)}><span class="qi">${ic(QA[k][1],18)}</span><span>${QA[k][0]}</span></button>`;
 function qaHTML(){return `<div class="qa" aria-label="Actions rapides">${S.qaOrder.map(k=>qbtn(k,!S.pins.includes(k))).join('')}<button class="morebtn" data-act="qa-more" aria-label="Toutes les actions"><span class="qi">${ic('more',18)}</span><span>Plus</span></button></div>`}
+let HINT=true;try{HINT=!localStorage.getItem('agence.hint')}catch(e){}
+const hintOff=()=>{if(HINT){HINT=false;try{localStorage.setItem('agence.hint','1')}catch(e){}}};
 function qaSheet(){return `<div class="scrim" data-act="close"><div class="sheet" role="dialog" aria-label="Actions rapides" data-stop><h3>Actions rapides</h3><div class="sub" style="margin-bottom:8px">Épinglez jusqu’à 3 actions : elles s’affichent sur l’accueil. Maintenez une ligne pour la déplacer, ou utilisez ↑ ↓.</div>
   <div class="qlist">${S.qaOrder.map((k,i)=>{const pin=S.pins.includes(k);return `<div class="pick" data-qrow="${k}" style="cursor:default"><button ${qattr(k)} style="display:flex;gap:10px;align-items:center;flex:1;text-align:left;min-width:0">${ic(QA[k][1],18)}<span class="t" style="font-weight:600">${QA[k][0]}</span></button><span style="display:flex;gap:4px;align-items:center"><button class="chip" data-act="qmv" data-id="${k}" data-d="-1" aria-label="Monter" ${i===0?'disabled':''}>↑</button><button class="chip" data-act="qmv" data-id="${k}" data-d="1" aria-label="Descendre" ${i===S.qaOrder.length-1?'disabled':''}>↓</button><button class="chip" data-act="qpin" data-id="${k}" aria-pressed="${pin}">${pin?'Épinglée':'Épingler'}</button></span></div>`}).join('')}</div></div></div>`}
 function home(){
   const absent=Object.keys(CAT).filter(id=>!S.tiles.some(t=>t.id===id));
   return `${head('Bonjour Hélène','Accueil')}
   ${qaHTML()}
-  <div class="row" style="margin-bottom:8px;min-height:30px"><span class="dd-hint">${S.edit?'Déplacez, allongez, retirez ou ajoutez des tuiles.':'<span class="mm">Maintenez une tuile pour la déplacer</span><span class="wm">Glissez une tuile pour la déplacer</span>'}</span>
+  <div class="row" style="margin-bottom:8px;min-height:30px"><span class="dd-hint">${S.edit?'Déplacez, allongez, retirez ou ajoutez des tuiles.':(HINT?'<span class="mm">Maintenez une tuile pour la déplacer</span><span class="wm">Glissez une tuile pour la déplacer</span>':'')}</span>
     ${S.edit?'<button class="chip" data-act="edit" style="font-weight:600">Terminer</button>':`<button class="iconbtn" data-act="edit" aria-label="Personnaliser l’accueil" title="Personnaliser l’accueil">${ic('sliders',17)}</button>`}</div>
   <div class="grid ${S.edit?'edit':''}">${S.tiles.map(tileHTML).join('')}</div>
   ${S.edit?`<div class="tray">${absent.length?'Ajouter une tuile':'Toutes les tuiles sont affichées.'}<br>${absent.map(id=>`<button class="chip" data-act="add" data-id="${id}">＋ ${CAT[id].n}</button>`).join('')}</div>`:''}`;
 }
 
 /* ——— En-tête, navigation ——— */
+const NOSCOPE=['vir','ben','favs','thread','compose','titre','ribs','rib','reglages','sign','search'];
 function head(hello,title,back){
   const sc=S.scope==='all'?{n:'Toute la relation',c:'#667579'}:{n:TIT[S.scope].name,c:TIT[S.scope].color};
-  return `<header class="top"><div>${back||''}<div class="hello">${hello}</div><h1>${title}</h1></div>
+  return `<header class="top${NOSCOPE.includes(S.screen)?' noscope':''}"><div>${back||''}<div class="hello">${hello}</div><h1>${title}</h1></div>
   <div class="row" style="gap:8px"><button class="sbar" data-act="goto" data-id="search" aria-label="Rechercher dans l’application">${ic('search',15)}<span>Rechercher dans l’application</span><kbd>/</kbd></button><button class="scope" data-act="scope" aria-haspopup="dialog" title="Changer de titulaire"><span class="dot" style="background:${sc.c}"></span><span>${sc.n}</span><b class="cu">${CUR}</b>▾</button><button class="ico" aria-label="Notifications${nbadge()?' : '+nbadge()+' non lue'+(nbadge()>1?'s':''):''}" data-act="notif">${ic('bell',16)}${nbadge()?`<b class="bdg">${nbadge()}</b>`:''}</button><button class="ico s-ico" aria-label="Rechercher" data-act="goto" data-id="search">${ic('search',16)}</button></div></header>`;
 }
 const NAV=[['home','Accueil','home'],['pat','Patrimoine','pat'],['vir','Virer','vir'],['ops','Opérations','list'],['more','Plus','more']];
@@ -1452,7 +1465,6 @@ function patBody(){
 }
 function patrimoine(){
   return `${head('Votre patrimoine','Patrimoine')}
-  <div class="crumb"><b>Relation Delcourt</b><i>›</i>${S.scope==='all'?'Titulaires':'<b>'+TIT[S.scope].name+'</b>'}<i>›</i>Comptes<i>›</i>Sous-comptes</div>
   ${tbar('pat')}<div id="tb-pat">${patBody()}</div>`;
 }
 function loanInfo(s){const rem=-s.bal,done=Math.max(0,Math.min(100,Math.round((1-rem/s.init)*100)));
@@ -1464,17 +1476,16 @@ function subCard(s){
   const hl=S.focus===s.id?' hl':'';
   if(isDebt(s)){
     return `<div class="list${hl}"><button class="sh" data-act="sub" data-id="${s.id}" aria-label="Ouvrir ${esc(subName(s))}"><span><div class="t" style="font-weight:600">${subName(s)}</div><div class="s sub">${SUBS.loan} · ${s.rate}</div></span><span style="display:flex;gap:10px;align-items:center"><span style="text-align:right"><span class="num bad" style="font-size:17px">${dv(s.bal,s.ccy)}</span><div class="s sub">capital restant dû</div></span>${ic('chev',16)}</span></button>
-    <div style="padding:0 14px 12px">${loanInfo(s)}<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="chip" data-act="toast" data-m="Échéancier hors périmètre">Échéancier</button><button class="chip" data-act="toast" data-m="Remboursement anticipé hors périmètre">Remboursement anticipé</button></div></div></div>`}
+    <div style="padding:0 14px 12px">${loanInfo(s)}</div></div>`}
   if(isCash(s)){
     return `<div class="list${hl}"><button class="item" data-act="sub" data-id="${s.id}" aria-label="Ouvrir ${esc(subName(s))}"><span class="l"><span><div class="t">${subName(s)}</div><div class="s">${SUBS[s.t]}${s.ccy!=='EUR'?' · ≈ '+money(eur(s)):''}</div></span></span>
     <span style="display:flex;gap:10px;align-items:center"><span class="r"><div class="num ${s.bal<0?'bad':''}" style="font-size:17px">${dv(s.bal,s.ccy)}</div>${s.od?`<div class="s">Disponible ${mi(avail(s),s.ccy)}</div>`:''}</span>${ic('chev',16)}</span></button>
-    ${odBlock(s)}<div class="accact">${s.t==='cav'?`<button class="chip" data-act="vir-from" data-id="${s.id}">${ic('vir',13)} Virer</button>`:`<button class="chip" data-act="toast" data-m="Transfert vers le compte à vue hors périmètre">Transférer</button>`}</div></div>`}
+    ${odBlock(s)}</div>`}
   const P=POS[s.id]||[],by={};
   P.forEach(p=>by[p[1]]=(by[p[1]]||0)+p[4]);
   return `<div class="list${hl}"><button class="sh" data-act="sub" data-id="${s.id}" aria-label="Voir les ${SUBT[s.t].pos} de ${esc(subName(s))}"><span><div class="t" style="font-weight:600">${subName(s)}</div><div class="s sub">${SUBS[s.t]} · ${P.length} ${SUBT[s.t].pos}</div></span>
     <span style="display:flex;gap:10px;align-items:center"><span class="num" style="font-size:17px">${dv(s.bal,s.ccy)}</span>${ic('chev',16)}</span></button>
-    <div class="alloc" aria-hidden="true">${Object.entries(by).map(([c,w])=>`<i style="flex:${w};background:${CLS[c]}"></i>`).join('')}</div>
-    <div class="lg">${Object.entries(by).map(([c,w])=>`<span><i style="background:${CLS[c]}"></i>${c} ${nf(w*100)} %</span>`).join('')}</div></div>`;
+    <div class="alloc" aria-hidden="true">${Object.entries(by).map(([c,w])=>`<i style="flex:${w};background:${CLS[c]}"></i>`).join('')}</div></div>`;
 }
 const subSeries=(T,r,f)=>{const typ=f?(isDebt(f)?'loan':isCash(f)?'cash':'inv'):'inv',pc={loan:{'1M':-.6,'3M':-1.8,'12M':-7,'5A':-30},cash:{'1M':.3,'3M':.6,'12M':1.2,'5A':4},inv:{'1M':.6,'3M':1.1,'12M':1.8,'5A':14.2}}[typ][r];return series(T,r,pc,f?f.id:'cpt')};
 function perfCard(list,f){const T=list.reduce((t,s)=>t+eur(s),0),r=S.rng,pts=subSeries(T,r,f),dl=T-pts[0],sg=dl>=0?'+':'−',inv=list.filter(s=>isInv(s)&&POS[s.id]),R=titRows(inv),cost=R.reduce((t,x)=>t+x.vC/(1+x.pnl),0),tot=R.reduce((t,x)=>t+x.vC,0),tp=cost?tot/cost-1:null,best=R.slice().sort((a,b)=>b.pnl-a.pnl)[0],worst=R.slice().sort((a,b)=>a.pnl-b.pnl)[0],lbl=f&&isDebt(f)?'Capital restant dû':f&&isCash(f)?'Solde':'Valorisation';
@@ -1505,10 +1516,10 @@ function subPage(a,f,embedded){const t=TIT[a.tit],tabs=sTabList(f),cur=sTab(f),s
   const body={tit:()=>titCard(a),ops:()=>dopCard(a),ana:()=>anaPage(a,f)}[cur]();
   return `<button class="back" data-act="sub-clear">${ic('back',16)} ${esc(a.label)}</button>
   <div class="crumb"><span>Relation Delcourt</span><i>›</i><span>${esc(t.name)}</span><i>›</i><span>${esc(a.label)}</span><i>›</i><b>${esc(subName(f))}</b></div>
-  <div class="hd"><div class="sub">${dot(a.tit)} ${esc(t.name)} · ${esc(a.label)} · N° ${a.num}</div><h2 style="margin:2px 0;font-family:var(--serif);font-weight:500;font-size:26px">${esc(subName(f))}</h2>
-   <div class="big num ${f.bal<0?'bad':''}" style="font-size:30px">${dv(f.bal,f.ccy)}</div><div class="sub">${SUBS[f.t]}${f.od?' · disponible '+mi(avail(f),f.ccy):''}</div></div>
+  <div class="hd"><h2 style="margin:2px 0;font-family:var(--serif);font-weight:500;font-size:26px">${esc(subName(f))}</h2>
+   <div class="big num ${f.bal<0?'bad':''}" style="font-size:30px">${dv(f.bal,f.ccy)}</div><div class="sub">N° ${a.num}${f.od?' · disponible '+mi(avail(f),f.ccy):''}</div></div>
   ${isDebt(f)?`<div class="list mt">${'<div class="pad" style="padding-top:6px">'+loanInfo(f)+'</div>'}</div>`:''}${f.od?`<div class="list mt">${odBlock(f)}</div>`:''}
-  <div class="acts" style="grid-template-columns:repeat(${f.t==='cav'?3:2},minmax(0,1fr))">${acts}</div>
+  <div class="acts" style="grid-template-columns:repeat(${f.t==='cav'?3:1},minmax(0,1fr))">${acts}</div>
   <div class="tabs dtabs" id="dtabs" role="tablist" aria-label="Sections du sous-compte">${tabs.map(([k,l])=>`<button role="tab" aria-selected="${cur===k}" data-act="stab" data-id="${k}">${l}</button>`).join('')}</div>
   ${body}`}
 function detail(a,embedded){
@@ -1521,7 +1532,7 @@ function detail(a,embedded){
     libre:`<div class="mt"><button class="btn alt" data-act="toast" data-m="Hors périmètre de ce prototype">Passer un ordre</button></div>`}[a.mode];
   return `${embedded?'':`<button class="back" data-act="nav" data-id="pat">${ic('back',16)} Patrimoine</button>`}
   <div class="crumb"><span>Relation Delcourt</span><i>›</i><span>${t.name}</span><i>›</i><b>${a.label}</b>${S.focus&&subById(S.focus)&&subById(S.focus).acc.id===a.id?'<i>›</i><b>'+subName(subById(S.focus))+'</b>':''}</div>
-  <div class="hd"><div class="sub">${dot(a.tit)} ${t.name} · ${t.kind}</div><h2 style="margin:2px 0;font-family:var(--serif);font-weight:500;font-size:26px">${a.label}</h2><div class="sub">N° ${a.num}</div><div class="tags"><span class="chip">${glyph(a.mode)} ${{mandat:'Gestion sous mandat',conseil:'Gestion conseil',libre:'Gestion libre'}[a.mode]}</span></div></div>
+  <div class="hd"><h2 style="margin:2px 0;font-family:var(--serif);font-weight:500;font-size:26px">${a.label}</h2><div class="sub">${glyph(a.mode)} ${{mandat:'Gestion sous mandat',conseil:'Gestion conseil',libre:'Gestion libre'}[a.mode]} · N° ${a.num}</div></div>
   <div class="acts"><button class="btn" data-act="vir-acc" data-id="${a.id}" aria-label="Virer depuis ce compte">${ic('vir',16)}Virer</button><button class="btn alt" data-act="rib-acc" data-id="${a.id}" aria-label="RIB de ce compte">${ic('doc',16)}RIB</button><button class="btn alt" data-act="compose" data-ctx="a:${a.id}" aria-label="Écrire à propos de ce compte">${ic('msg',16)}Écrire</button></div>
   ${dTabs(a)}
   ${{sub:GROUPS(a)+extra,tit:titCard(a),ops:dopCard(a),ana:anaPage(a,null)}[dTab(a)]}`;
@@ -1563,7 +1574,7 @@ function recap(){
    ${c.fxOn&&c.amt?`<dt>Parité</dt><dd>1 ${c.f.ccy} = ${nf(c.fx,4)} ${c.dccy}<br><span class="sub">Appliqué ${nf(c.rateApp,4)} · marge ${nf(MARGIN*100,2)} %</span></dd><dt>Montant reçu</dt><dd>${dv(c.recv,c.dccy,2)}</dd><dt>Frais de change</dt><dd>${dv(c.fxFee,c.f.ccy,2)}</dd>`:''}
    <dt>Exécution</dt><dd>${execText(v)}</dd>
    <dt>Frais de virement</dt><dd>${c.fee?money(c.fee,'EUR'):'Aucun'}</dd>
-   ${v.kind==='ext'?`<dt>Vérification du bénéficiaire</dt><dd class="${{full:'ok',partial:'warnt',none:'bad',na:''}[vopCur().r]}">${VOPL[vopCur().r]}</dd>`:''}
+   ${v.kind==='ext'&&v.step<5?`<dt>Vérification du bénéficiaire</dt><dd class="${{full:'ok',partial:'warnt',none:'bad',na:''}[vopCur().r]}">${VOPL[vopCur().r]}</dd>`:''}
    ${c.odUse>0?`<dt>Découvert utilisé</dt><dd class="bad">${dv(c.odUse,c.f.ccy)}</dd>`:''}
    ${hold?'<dt>Validation</dt><dd>2 signatures</dd>':''}</dl></div>`;
 }
@@ -1864,14 +1875,17 @@ function fxApply(){const {k,d}=viewKey(),cin=document.querySelector('.cin'),tk=[
 function render(){
   const wasSearch=S.screen==='search';
   if(typeof DD!=='undefined'&&DD&&DD.active)return;
-  const keep=document.getElementById('content');const st=keep?keep.scrollTop:0;
+  const keep=document.getElementById('content');const st=keep?keep.scrollTop:0;const oc=keep&&keep.querySelector('.cin'),oh=oc?oc.offsetHeight:0,okey=viewKey().k===RV.key;
   document.body.dataset.mode=S.mode;
   const scr={home,pat:patrimoine,compte:()=>head('Compte','Compte')+detail(ACC.find(a=>a.id===S.acc)),vir:virement,sign:signScreen,search:searchScreen,titre:titreScreen,ribs:ribsScreen,rib:ribScreen,reglages:settingsScreen,favs:favsScreen,ops:opsScreen,docs:docsScreen,msg:msgScreen,thread:threadScreen,compose:composeScreen,ben:benScreen,bens:bensScreen,more:()=>simple('more')}[S.screen]();
   document.getElementById('app').innerHTML=`<div class="status"><span>9:41</span><span>●●● 5G</span></div>${rail()}
   <div class="main"><div class="content" id="content"><div class="cin">${scr}</div></div>${tabbar()}</div>
   ${S.sheet==='qa'?qaSheet():S.sheet==='op'?opSheet():S.sheet==='notif'?notifSheet():S.sheet==='vfav'?vfavSheet():S.sheet==='fedit'?favEditSheet():S.sheet?scopeSheet():''}${S.toast?`<div class="toast" role="status">${S.toast}</div>`:''}`;
   fxApply();
-  const nc=document.getElementById('content');if(nc)nc.scrollTop=st;
+  const nc=document.getElementById('content');
+  if(nc){const nci=nc.querySelector('.cin');if(nci&&okey&&oh)nci.style.minHeight=oh+'px'; // une vue qui se raccourcit ne fait pas défiler l'écran
+    nc.scrollTop=st;
+    if(ANCH&&Date.now()-ANCH.at<800){const t=[...nc.querySelectorAll('[data-act]')].find(x=>akey(x)===ANCH.k);if(t){const an=nci&&nci.style.animation;if(nci)nci.style.animation='none';const d=t.getBoundingClientRect().top-ANCH.top;if(nci)nci.style.animation=an||'';if(Math.abs(d)>1)nc.scrollTop=st+d}}ANCH=null}
   if(S.screen==='search'&&!S.sheet){const qi=document.getElementById('sq');if(qi){qi.focus({preventScroll:true});const n=qi.value.length;try{qi.setSelectionRange(n,n)}catch(e){}}}
   document.getElementById('notes').innerHTML=notes();
   document.getElementById('notes').classList.toggle('hide',!S.notes);
@@ -1881,6 +1895,9 @@ function toast(m){S.toast=m;render();clearTimeout(toast.t);toast.t=setTimeout(()
 const go=s=>{S.screen=s;S.sheet=null;S.edit=false;if(s==='search')SRCH.dirty=true;if(s==='pat')S.animUntil=Date.now()+1700;render();document.getElementById('content').scrollTop=0};
 const isWeb=()=>S.mode==='web';
 
+let ANCH=null;
+const akey=t=>t.dataset.act+'|'+t.dataset.id+'|'+t.dataset.g+'|'+t.textContent.trim().slice(0,24);
+document.addEventListener('click',e=>{const t=e.target.closest('#content [data-act]');ANCH=t?{k:akey(t),top:t.getBoundingClientRect().top,at:Date.now()}:null},true);
 document.addEventListener('click',e=>{
   if(e.target.closest('[data-stop]')&&!e.target.closest('[data-act]'))return;
   const t=e.target.closest('[data-act]'); if(!t)return;
@@ -1909,7 +1926,7 @@ document.addEventListener('click',e=>{
   if(a==='close'){S.sheet=null;return render()}
   if(a==='setcur'){CUR=id;S.cur=id;return render()}
   if(a==='setscope'){S.scope=id;S.sheet=null;return render()}
-  if(a==='edit'){S.edit=!S.edit;return render()}
+  if(a==='edit'){hintOff();S.edit=!S.edit;return render()}
   if(a==='compose'){S.c=newC(t.dataset.ctx);return go('compose')}
   if(a==='csend'){const c=S.c||newC();if(!c.subj.trim()||!c.body.trim())return toast('Renseignez l’objet et le message');
     const nid='t'+Date.now(),cx=c.ctx,acc=cx[0]==='a'?cx.slice(2):null,tit=acc?ACC.find(x=>x.id===acc).tit:cx[0]==='t'?cx.slice(2):null,n=new Date();
@@ -1934,6 +1951,7 @@ document.addEventListener('click',e=>{
   if(a==='qmv'){const O=S.qaOrder,i=O.indexOf(id),j=i+ +t.dataset.d;if(i>=0&&j>=0&&j<O.length){[O[i],O[j]]=[O[j],O[i]];savePins()}return render()}
   if(a==='qpin'){const i=S.pins.indexOf(id);if(i>=0)S.pins.splice(i,1);else{S.pins.push(id);if(S.pins.length>3)S.pins.shift()}savePins();return render()}
   if(a==='fav-go'){S.sheet=null;return favGo(id)}
+  if(a==='ost-toggle'){S.ostOpen=!S.ostOpen;return render()}
   if(a==='fav-edit'){S.fe=id;S.sheet='fedit';return render()}
   if(a==='fav-mv'){const i=S.favs.findIndex(x=>x.id===id),j=i+(+t.dataset.d);if(i<0||j<0||j>=S.favs.length)return;[S.favs[i],S.favs[j]]=[S.favs[j],S.favs[i]];return render()}
   if(a==='fe-save'){const f=S.favs.find(x=>x.id===S.fe);if(!f)return;const g=i=>document.getElementById(i).value,n=g('fe-name').trim(),am=parseFloat(g('fe-amt').replace(/\s/g,'').replace(',','.'));
@@ -2050,7 +2068,7 @@ function ddLoop(){if(!DD||!DD.active)return;const ct=DD.card.closest('.sheet')||
   if(ct){const r=ct.getBoundingClientRect(),z=64;let v=0;if(DD.py<r.top+z)v=-Math.ceil((r.top+z-DD.py)/z*14);else if(DD.py>r.bottom-z)v=Math.ceil((DD.py-(r.bottom-z))/z*14);
     if(v){ct.scrollTop+=v;ddPlace()}}
   requestAnimationFrame(ddLoop)}
-function ddStart(e){const D=DD;if(!D||D.active)return;D.active=true;D.cool=0;const c=D.card,r=c.getBoundingClientRect();
+function ddStart(e){hintOff();const D=DD;if(!D||D.active)return;D.active=true;D.cool=0;const c=D.card,r=c.getBoundingClientRect();
   D.px=e?e.clientX:D.x0;D.py=e?e.clientY:D.y0;D.grab={x:D.px-r.left,y:D.py-r.top};
   c.classList.add('dragging');document.body.classList.add('dd');try{c.setPointerCapture(D.pid)}catch(x){}
   if(navigator.vibrate)try{navigator.vibrate(10)}catch(x){}
