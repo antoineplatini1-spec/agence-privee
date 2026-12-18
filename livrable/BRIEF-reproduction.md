@@ -53,6 +53,7 @@ Autres entités : positions (titres, ISIN, quantité, PRU, cours, performance), 
 ### 4.1 Accueil (tuiles)
 - **Actions rapides** (4 emplacements + « Plus ») : Virer, Bénéficiaire, RIB, Change, Relevés, Favoris, Mon banquier, Opérations. L'utilisateur épingle jusqu'à 3 actions et les réordonne **par appui long puis glisser** ; le choix est mémorisé (stockage local).
 - **Tuiles personnalisables :** ajouter, retirer, redimensionner (hauteur), réordonner par **appui long + glisser** avec animation légère de déplacement. Catalogue : Virements favoris, Crédits et autorisations, Situation des comptes, Top poids, Patrimoine, Propositions, Gestion, Liquidités, Échéances, Performance, Opérations, À venir, Documents, Signature, tuiles de favoris individuels.
+- **Configuration minimale :** toute tuile peut descendre à **2 lignes** (titre + valeur clé, puis une ligne de contexte, tuile entièrement cliquable vers sa section) ; en mode personnalisation, « Tout réduire à 2 lignes » applique ce format à toutes les tuiles, « Rétablir les tailles » revient aux hauteurs précédentes.
 - Une tuile liste a un **plafond de lignes lié à sa hauteur**, puis un lien « Voir tout » vers sa section. Aucun lien « Aller à » superflu.
 - Carte d'action pleine en tête quand une signature est en attente (« 1 virement attend votre signature »).
 
