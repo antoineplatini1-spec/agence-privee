@@ -106,6 +106,17 @@ Barre en tête de chaque écran (raccourci `/` ou ⌘K sur web). Retrouve compte
 ### 4.11 Réglages
 Plafond instantané (curseur + raccourcis), confirmation biométrique/Digipass, retour direct au virement si on vient de là.
 
+### 4.12 Live et replays (menu « Plus », rail web)
+Espace vidéo de la banque : **lecteur** en tête (lecture/pause, barre de progression, temps, vitesse 1× / 1,25× / 1,5× / 2× pour les replays ; en direct : pastille « Direct », nombre de spectateurs, pas de curseur), carte « En direct » quand un live est en cours, **replays filtrables par thème** (marchés, crypto-actifs, transmission, fiscalité, immobilier), prochain rendez-vous avec rappel. Dans le prototype, la lecture est **simulée** (pas de flux vidéo) : à brancher sur la plateforme vidéo de la banque (HLS pour le direct, fichiers pour les replays).
+
+### 4.13 Bandeau marketing
+Emplacement réservé au marketing (contenu, visuel, lien, dates de campagne ; fermable), inséré **dans la grille de l'accueil après 4 lignes de tuiles personnalisables** (mobile ; ~6 colonnes-tuiles sur web). Exemple de démonstration : replay « Crypto-actifs : quelle place dans un patrimoine privé ? ».
+
+### 4.14 « À faire » (tuile d'accueil) et valeur ajoutée mandat
+- **Tuile « À faire · n »** : toutes les actions attendues (signature de virement, arbitrages à valider, OST à répondre, échéance de dépôt, pièces à fournir), triées par échéance, avec échéance et bouton d'action par ligne ; urgentes (≤ 3 jours) mises en évidence ; le nombre de lignes suit la hauteur de la tuile et « Voir les n actions » ouvre la liste complète (scalable).
+- **Mode Bench** dans Patrimoine (Mon patrimoine | Bench) : courbes en base 100 de mon portefeuille contre les formules mandat (Prudent, Équilibré, Dynamique, Actions Monde) et les indices (S&P 500/SPY, MSCI World, CAC 40, Euro Stoxx 50, Nasdaq 100), sélection par pastilles, périodes 1 mois à 5 ans, tableau filtrable/exportable (performance, annualisée, volatilité, perte maximale, frais) ; données simulées [HYPOTHÈSE].
+- **Compte non géré détenant des titres** (conseil, libre) : l'onglet Analyse (compte et sous-compte) affiche « Et sous mandat ? » : courbe de la formule mandat adaptée (selon la part d'actions) contre le portefeuille, écart de performance, mention légale, lien discret « Demander des informations » (message prérempli au banquier) et « Comparer nos formules ».
+
 ## 4bis. Principes d'épure et de stabilité (transverses)
 - **L'écran ne saute pas** quand on touche un filtre, un onglet ou une pastille : l'élément touché reste à la même position à l'écran, et la vue garde au moins sa hauteur précédente le temps de la session sur cet écran (pas de défilement forcé quand une liste raccourcit).
 - **Mobile : en-tête sobre** (titre, cloche, recherche) ; le périmètre et la devise passent sur une ligne discrète dessous, absente des parcours (virement, bénéficiaire, favoris, fiche titre, messages, réglages).
@@ -114,6 +125,7 @@ Plafond instantané (curseur + raccourcis), confirmation biométrique/Digipass, 
 - **Page sous-compte :** pas de répétition du titulaire / compte (le fil d'Ariane suffit) ; opérations sur titres résumées sur une ligne, dépliables (dépliées d'office quand on arrive depuis une notification d'OST).
 - **Récapitulatif de virement :** la vérification du bénéficiaire n'apparaît qu'une fois (bloc dédié à l'étape finale).
 - L'astuce « Maintenez une tuile pour la déplacer » disparaît dès la première réorganisation.
+- **Fil d'Ariane masqué sur mobile** (le retour et le titre suffisent ; le titulaire figure sous le titre) mais **conservé pour les lecteurs d'écran** (`nav` avec libellé « Fil d'Ariane »). Visible sur web.
 
 ## 5. Tableaux (règle transverse)
 Tout tableau a le **même composant** : filtre rapide, tri, **export CSV**. Les listes longues sont paginées (8 puis « Afficher plus » ; jamais de liste sans limite).
