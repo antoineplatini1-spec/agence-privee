@@ -346,14 +346,14 @@ button{-webkit-tap-highlight-color:transparent}
 .mkt-t{min-width:0;flex:1;display:block}.mkt-t small{display:block;font-size:11.5px;color:var(--mute)}.mkt-t b{display:block;font-family:var(--serif);font-weight:500;font-size:16px;line-height:1.25;margin:1px 0}.mkt-t>span{font-size:12px;color:var(--mute)}
 .mkt-c{flex:none;font-size:12.5px;font-weight:600;color:var(--sea);align-self:flex-end}
 .mkt-x{position:absolute;top:2px;right:2px;width:30px;height:30px;border-radius:50%;font-size:18px;line-height:1;color:var(--mute)}
-.pmodes{margin:6px 0 4px}
+.pbt{margin:6px 0 8px}
 .mchart{margin-top:6px}.mchart .ml{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}.mchart .gl.z{stroke:#9AA7A9;stroke-dasharray:3 3}
 .an .mchart .ml{stroke-dashoffset:1;animation:draw 1.3s ease .1s forwards}
 .mlg{display:grid;gap:5px;margin:8px 0 2px}.mlg>div{display:flex;align-items:center;gap:8px;font-size:13px}.mlg i{width:12px;height:3px;border-radius:2px;flex:none}.mlg span{flex:1;min-width:0}.mlg b{font-family:var(--serif);font-weight:500;font-size:16px}
 .mgap{margin-top:8px;font-size:13px;color:var(--ink)}.mdd{font-size:11.5px;color:var(--mute);margin-top:8px;line-height:1.4}
 .mdl{margin-top:8px;justify-content:space-between}
 .bch{margin-top:12px}.bch .s{font-size:12px;color:var(--mute);margin:8px 0 4px}.chip .cd{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
-.bt .brow{display:flex;align-items:center;border-bottom:1px solid var(--line)}.bt .brow:last-child{border:0}
+.bt .s{font-size:12px;color:var(--mute)}.bt .brow{display:flex;align-items:center;border-bottom:1px solid var(--line)}.bt .brow:last-child{border:0}
 .bmain{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:11px 14px;text-align:left}.bmain i{width:4px;align-self:stretch;border-radius:2px;flex:none;opacity:.35}.bmain[aria-pressed=true] i,.bmain:disabled i{opacity:1}
 .bmain .r{text-align:right;flex:none}.bmain .t{font-weight:500}.bi{padding:0 14px 0 0}
 .player{border-radius:16px;overflow:hidden;background:#10282F;margin:6px 0 10px}
@@ -1472,21 +1472,22 @@ function mandateCard(a,f){if(a.mode==='mandat')return '';const inv=invOf(f?[f]:a
   ${gap>0.05?`<div class="mgap">Écart de ${nf(gap,1)} point${gap>=2?'s':''} sur la période en faveur de la formule.</div>`:''}
   <div class="mdd">${MDISC}</div>
   <div class="row mdl"><button class="lnk" data-act="mandate-info" data-id="${a.id}" data-f="${fm.id}">Demander des informations</button><button class="lnk" data-act="bench-open">Comparer nos formules ›</button></div></div>`}
-function benchRows(){const r=S.rng,inv=invOf(rowsOf(scoped())),me=minePts(inv,r),sh=eqShare(inv),pm=me[me.length-1]-100,yrs={'1M':1/12,'3M':.25,'12M':1,'5A':5}[r],annOf=p=>((1+p/100)**(1/yrs)-1)*100;
+function benchRows(inv){inv=inv||invOf(rowsOf(scoped()));const r=S.rng,me=minePts(inv,r),sh=eqShare(inv),pm=me[me.length-1]-100,yrs={'1M':1/12,'3M':.25,'12M':1,'5A':5}[r],annOf=p=>((1+p/100)**(1/yrs)-1)*100;
   const mine={id:'me',n:'Mon portefeuille',t:'p',c:['Mon portefeuille','Portefeuille',pctTxt(pm),nf(annOf(pm),1),nf(4.8+sh*8,1),nf(-(5+sh*17),1),'—']};
   return [mine,...BENCH.map(b=>{const p=benchPct(b,r);return {id:b.id,n:b.n,t:b.t,c:[b.n,b.t==='f'?'Formule mandat':'Indice',pctTxt(p),nf(annOf(p),1),nf(b.vol,1),nf(b.dd,1),b.fee?nf(b.fee,2):'—']}})]}
-function benchTable(){const R=benchRows().filter(x=>tmatch('bench',x.c)),sel=S.bsel||[];
+function benchTable(inv){const R=benchRows(inv).filter(x=>tmatch('bench',x.c)),sel=S.bsel||[];
   return `<div class="list mt bt">${R.map(x=>`<div class="brow"><button class="bmain" ${x.id==='me'?'disabled':`data-act="bsel" data-id="${x.id}" aria-pressed="${sel.includes(x.id)}"`}><i style="background:${BC[x.id]}"></i><span style="min-width:0"><div class="t">${esc(x.n)}</div><div class="s">${x.c[1]} · vol. ${x.c[4]} % · perte max. ${x.c[5]} %${x.c[6]!=='—'?' · frais '+x.c[6]+' %':''}</div></span><span class="r"><b class="num ${x.c[2].startsWith('+')?'ok':'bad'}">${x.c[2]}</b><div class="s">${x.c[3]} % / an</div></span></button>${x.t==='f'?`<button class="lnk bi" data-act="mandate-info" data-id="" data-f="${x.id}">Infos</button>`:''}</div>`).join('')||'<div class="sub pad">Aucun résultat.</div>'}</div>`}
-function benchBody(){const r=S.rng,sel=S.bsel=S.bsel||['f-equ','i-wld','i-spy'],inv=invOf(rowsOf(scoped())),
+const pbTabs=(inv,l)=>inv.length?`<div class="tabs s pbt" role="tablist" aria-label="Affichage"><button role="tab" aria-selected="${S.pbench!=='bench'}" data-act="pb" data-id="perf">${l}</button><button role="tab" aria-selected="${S.pbench==='bench'}" data-act="pb" data-id="bench">Bench</button></div>`:'';
+function benchPanel(inv){const r=S.rng,sel=S.bsel=S.bsel||['f-equ','i-wld','i-spy'],
   items=[{id:'me',n:'Mon portefeuille',pts:minePts(inv,r),c:BC.me,w:3},...BENCH.filter(b=>sel.includes(b.id)).map(b=>({id:b.id,n:b.n,pts:benchPts(b,r),c:BC[b.id]}))],
   chip=b=>`<button class="chip" aria-pressed="${sel.includes(b.id)}" data-act="bsel" data-id="${b.id}"><i class="cd" style="background:${BC[b.id]}"></i>${b.n}</button>`;
-  return `<div class="card mt2"><div class="row"><h2>Performance comparée</h2><span class="sub">Base 100 · ${RLAB[r]}</span></div>
-  <div class="${an().trim()}">${multiChart(items)}</div>
+  return `<div class="sub">Base 100 · ${RLAB[r]}</div><div class="${an().trim()}">${multiChart(items)}</div>
   <div class="mlg">${items.map(x=>{const v=x.pts[x.pts.length-1]-100;return `<div><i style="background:${x.c}"></i><span>${esc(x.n)}</span><b class="${v>=0?'ok':'bad'}">${pctTxt(v)}</b></div>`}).join('')}</div>
   <div class="tabs s" role="tablist" aria-label="Période">${Object.keys(RNG).map(k=>`<button role="tab" aria-selected="${r===k}" data-act="rng" data-id="${k}">${RLAB[k]}</button>`).join('')}</div>
-  <div class="bch"><div class="s">Nos formules</div><div class="sugg">${BENCH.filter(b=>b.t==='f').map(chip).join('')}</div><div class="s">Indices</div><div class="sugg">${BENCH.filter(b=>b.t==='i').map(chip).join('')}</div></div></div>
-  ${tbar('bench')}<div id="tb-bench">${benchTable()}</div>
-  <div class="mdd" style="margin-top:10px">${MDISC} Les indices ne sont pas directement investissables. Mon portefeuille : titres du périmètre sélectionné.</div>`}
+  <div class="bch"><div class="s">Nos formules</div><div class="sugg">${BENCH.filter(b=>b.t==='f').map(chip).join('')}</div><div class="s">Indices</div><div class="sugg">${BENCH.filter(b=>b.t==='i').map(chip).join('')}</div></div>
+  <div id="tb-bench">${benchTable(inv)}</div>
+  <div class="mdd" style="margin-top:10px">${MDISC} Les indices ne sont pas directement investissables.</div>
+  <div class="row mdl"><button class="lnk" data-act="mandate-info" data-id="" data-f="f-equ">Demander des informations</button></div>`}
 const EVENTS=[
  {id:'e-live',live:1,t:'Perspectives 2027 : marchés et allocation',who:'Claire Vasseur, direction de la gestion',d:'18 déc. 2026',dur:3600,pos:1390,viewers:312,theme:'Marchés'},
  {id:'e-crypto',t:'Crypto-actifs : quelle place dans un patrimoine privé ?',who:'Julien Roche, gérant, et Mathilde Aubry, juriste',d:'3 déc. 2026',dur:2520,theme:'Crypto-actifs'},
@@ -1593,16 +1594,16 @@ function patBody(){
   }
   const dayNum=L.filter(x=>x.cls).reduce((t,x)=>t+x.v*quote(x.n).pct/100,0),day=A?dayNum/A*100:0;
   return `<div class="nstrip"><div><div class="s">Patrimoine net${fcount()?' · sélection':''}</div><div class="big">${money(net)}</div></div><div class="nsr"><span class="chip ${day>=0?'ok':'bad'}">${day>=0?'▲':'▼'} ${nf(Math.abs(day),2)} % aujourd’hui</span><span class="s">Actifs ${money(A)} · Crédits ${money(D)}</span></div></div>
-  <div class="sec2"><h2>Comptes</h2><span class="sub">${titN} titulaire${titN>1?'s':''} · ${accN} compte${accN>1?'s':''} · ${R.length} sous-compte${R.length>1?'s':''}</span><button class="chip" data-act="atg-all">${scoped().every(x=>S.ac[x.id])?'Tout déplier':'Tout replier'}</button></div>
+  <div class="sec2"><h2>Comptes</h2><span class="sub">${titN} titulaire${titN>1?'s':''} · ${accN} compte${accN>1?'s':''} · ${R.length} sous-compte${R.length>1?'s':''}</span><button class="chip" data-act="atg-all">${scoped().every(x=>S.ac[x.id])?'Tout déplier':'Tout replier'}</button>${scoped().length>6||(S.tf.pat||'').trim()?'':`<button class="ico2b" data-act="tx" data-id="pat" aria-label="Exporter en CSV" title="Exporter en CSV">${ic('dl',16)}</button>`}</div>
     <div class="split"><div>${list}</div><div class="pane">${detail(sel,true)}</div></div>
   <div class="sec2 mt2"><h2>Analyse</h2><span class="sub">Répartition, évolution et positions</span></div>
   <div class="hero">
-   <div class="card evol"><div class="row"><h2>Patrimoine net${fcount()?' · sélection':''}</h2><span class="chip ${day>=0?'ok':'bad'}">${day>=0?'▲':'▼'} ${nf(Math.abs(day),2)} % aujourd’hui</span></div>
+   <div class="card evol">${S.pbench==='bench'&&invOf(R).length?`<div class="row"><h2>Performance</h2></div>${pbTabs(invOf(R),'Évolution')}${benchPanel(invOf(R))}`:`<div class="row"><h2>Patrimoine net${fcount()?' · sélection':''}</h2><span class="chip ${day>=0?'ok':'bad'}">${day>=0?'▲':'▼'} ${nf(Math.abs(day),2)} % aujourd’hui</span></div>${pbTabs(invOf(R),'Évolution')}
     <div class="big">${money(net)}</div>
     <div class="${dl>=0?'ok':'bad'} sub">${sg}${money(Math.abs(dl))} (${sg}${nf(Math.abs(dl/(pts[0]||1)*100),1)} %) · ${RNG[S.rng][2]}</div>
     <div class="${an().trim()}">${areaChart(pts)}</div>
     <div class="tabs s" role="tablist" aria-label="Période">${Object.keys(RNG).map(r=>`<button role="tab" aria-selected="${S.rng===r}" data-act="rng" data-id="${r}">${r==='5A'?'5 ans':r==='12M'?'12 mois':r==='3M'?'3 mois':'1 mois'}</button>`).join('')}</div>
-    <div class="s sub" style="margin-top:6px">Évolution simulée pour la démonstration. Glissez sur la courbe pour lire une valeur.</div></div>
+    <div class="s sub" style="margin-top:6px">Évolution simulée pour la démonstration. Glissez sur la courbe pour lire une valeur.</div>`}</div>
    <div class="card donutcard"><h2>Répartition des actifs</h2><div class="sub">Part de la valeur des actifs${fcount()?' sélectionnés':''}, crédits exclus</div>
     ${tbar('rep')}<div id="tb-rep">${repBlock()}</div></div>
   <div class="kpis kp3 hk">
@@ -1615,10 +1616,9 @@ function patBody(){
   <div class="card tmcard mt2"><div class="row"><h2>Positions</h2><span class="sub">${ts.length} valeurs</span></div><div class="sub">La taille des cases reflète le poids. Touchez une case pour ouvrir la fiche de la valeur.</div><div class="mt">${treemap()}</div></div>`;
 }
 function patrimoine(){
-  const bm=S.pmode==='bench';
+  const many=scoped().length>6||(S.tf.pat||'').trim();
   return `${head('Votre patrimoine','Patrimoine')}
-  <div class="tabs s pmodes" role="tablist" aria-label="Mode d’affichage"><button role="tab" aria-selected="${!bm}" data-act="pmode" data-id="mine">Mon patrimoine</button><button role="tab" aria-selected="${bm}" data-act="pmode" data-id="bench">Bench</button></div>
-  ${bm?benchBody():`${tbar('pat')}<div id="tb-pat">${patBody()}</div>`}`;
+  ${many?tbar('pat'):''}<div id="tb-pat">${patBody()}</div>`;
 }
 function loanInfo(s){const rem=-s.bal,done=Math.max(0,Math.min(100,Math.round((1-rem/s.init)*100)));
   return `<div class="trk mt"><i style="width:${done}%;background:var(--sea)"></i></div><div class="s sub" style="margin-top:4px">Remboursé à ${done} % · emprunté ${mi(s.init,s.ccy)}</div>
@@ -1642,7 +1642,8 @@ function subCard(s){
 }
 const subSeries=(T,r,f)=>{const typ=f?(isDebt(f)?'loan':isCash(f)?'cash':'inv'):'inv',pc={loan:{'1M':-.6,'3M':-1.8,'12M':-7,'5A':-30},cash:{'1M':.3,'3M':.6,'12M':1.2,'5A':4},inv:{'1M':.6,'3M':1.1,'12M':1.8,'5A':14.2}}[typ][r];return series(T,r,pc,f?f.id:'cpt')};
 function perfCard(list,f){const T=list.reduce((t,s)=>t+eur(s),0),r=S.rng,pts=subSeries(T,r,f),dl=T-pts[0],sg=dl>=0?'+':'−',inv=list.filter(s=>isInv(s)&&POS[s.id]),R=titRows(inv),cost=R.reduce((t,x)=>t+x.vC/(1+x.pnl),0),tot=R.reduce((t,x)=>t+x.vC,0),tp=cost?tot/cost-1:null,best=R.slice().sort((a,b)=>b.pnl-a.pnl)[0],worst=R.slice().sort((a,b)=>a.pnl-b.pnl)[0],lbl=f&&isDebt(f)?'Capital restant dû':f&&isCash(f)?'Solde':'Valorisation';
-  return `<div class="card mt2"><div class="row"><h2>${f&&!isInv(f)?'Évolution':'Performance'}</h2><span class="chip ${dl>=0?'ok':'bad'}">${sg}${nf(Math.abs(dl/(pts[0]||1)*100),1)} % · ${RNG[r][2]}</span></div>
+  if(S.pbench==='bench'&&inv.length)return `<div class="card mt2"><div class="row"><h2>Performance</h2></div>${pbTabs(inv,'Performance')}${benchPanel(inv)}</div>`;
+  return `<div class="card mt2"><div class="row"><h2>${f&&!isInv(f)?'Évolution':'Performance'}</h2><span class="chip ${dl>=0?'ok':'bad'}">${sg}${nf(Math.abs(dl/(pts[0]||1)*100),1)} % · ${RNG[r][2]}</span></div>${pbTabs(inv,'Performance')}
    <div class="big">${money(T)}</div><div class="${dl>=0?'ok':'bad'} sub">${sg}${money(Math.abs(dl))} sur la période</div>
    <div class="${an().trim()}">${areaChart(pts)}</div>
    <div class="tabs s" role="tablist" aria-label="Période">${Object.keys(RNG).map(k=>`<button role="tab" aria-selected="${r===k}" data-act="rng" data-id="${k}">${k==='5A'?'5 ans':k==='12M'?'12 mois':k==='3M'?'3 mois':'1 mois'}</button>`).join('')}</div>
@@ -1973,7 +1974,7 @@ function bensScreen(){
 const NOTES={
  home:{m:['Tuile « À faire » : toutes les actions attendues (signatures, arbitrages à valider, OST, échéances, pièces à fournir), triées par échéance ; le nombre de lignes suit la hauteur de la tuile, « Voir les n actions » ouvre la liste complète','Bandeau marketing sous les actions rapides : emplacement piloté par le marketing, fermable','Tuiles réorganisables : appui long puis glisser, les autres tuiles s’écartent avec une animation légère','Chaque tuile liste a un plafond de lignes lié à sa hauteur, puis un lien « Voir tout » vers sa section','Les cartes d’action pleines passent en tête, à portée de pouce','Actions rapides en bandeau défilant, « Virer » au centre de la barre d’onglets','Le titulaire actif reste visible en haut et s’ouvre en feuille basse'],
        w:['Grille de trois colonnes : la synthèse patrimoine prend deux colonnes','Rail latéral fixe, raccourci clavier V pour virer','Titulaire en menu déroulant, pas de plein écran','Réorganisation en glisser-déposer (flèches dans ce prototype)']},
- pat:{m:['Deux modes : « Mon patrimoine » et « Bench » (courbes en base 100 de mon portefeuille contre nos formules mandat et les indices majeurs, tableau filtrable et exportable)','Sur un compte non géré, l’onglet Analyse compare le portefeuille à la formule mandat adaptée, avec un lien discret « Demander des informations »','Synthèse d’abord : net, évolution, indicateurs de concentration','Répartition par 7 critères (titre, classe, devise, zone, titulaire, gestion, enveloppe)','Chaque tableau a le même filtre rapide et le même export CSV'],
+ pat:{m:['Sur chaque graphique de performance, deux sous-onglets : « Performance » et « Bench » (courbes en base 100 de mon portefeuille contre nos formules mandat et les indices majeurs, tableau comparatif)','Sur un compte non géré, l’onglet Analyse compare le portefeuille à la formule mandat adaptée, avec un lien discret « Demander des informations »','Synthèse d’abord : net, évolution, indicateurs de concentration','Répartition par 7 critères (titre, classe, devise, zone, titulaire, gestion, enveloppe)','Chaque tableau a le même filtre rapide et le même export CSV'],
       w:['Synthèse et répartition côte à côte, puis liste et détail du compte','Filtre et export au-dessus de chaque tableau','Même composant que sur mobile']},
  compte:{m:['L’action principale dépend du mode : signer, valider ou ordonner','Chaque sous-compte se déplie : positions, poids, répartition par classe','Répartition des actifs : un seul bloc, trois regroupements (titre, devise, zone)','Crédits : ligne en négatif (capital restant dû) avec jauge de remboursement ; découvert : jauge utilisé / accordé sous le compte à vue'],w:['Affiché dans le volet de droite, sous-comptes dépliés par défaut','Même bloc de top poids, bascule titre / devise / zone']},
  search:{m:['Barre de recherche en tête de chaque écran (icône sur mobile, raccourci / ou ⌘K sur web)','Retrouve comptes, titres, opérations, documents, bénéficiaires, messages et écrans, y compris par le sens (« impôts » trouve le relevé fiscal)'],w:['Même moteur, champ plus large']},
@@ -2108,9 +2109,9 @@ document.addEventListener('click',e=>{
   if(a==='todo-all'){S.sheet='todo';return render()}
   if(a==='todo-thread'){const th=THR.find(x=>x.id===id);if(th){th.unread=false;S.thread=id}S.sheet=null;return go(isWeb()?'msg':'thread')}
   if(a==='todo-ost'){S.sheet=null;return openOst(OSTS.find(x=>x.id===id))}
-  if(a==='pmode'){S.pmode=id;S.animUntil=Date.now()+1700;return render()}
+  if(a==='pb'){S.pbench=id;S.animUntil=Date.now()+1700;return render()}
   if(a==='bsel'){const L=S.bsel=S.bsel||['f-equ','i-wld','i-spy'];S.bsel=L.includes(id)?L.filter(x=>x!==id):[...L,id];return render()}
-  if(a==='bench-open'){S.pmode='bench';S.animUntil=Date.now()+1700;return go('pat')}
+  if(a==='bench-open'){S.pbench='bench';return go('pat')}
   if(a==='mandate-info'){const f=benchById(t.dataset.f),ac=ACC.find(x=>x.id===id)||ACC.find(x=>x.id===S.acc),c=newC('a:'+ac.id);c.to='banquier';c.subj='Demande d’information · '+f.n;c.body='Bonjour Claire, je souhaite en savoir plus sur la formule « '+f.n+' » (compte '+ac.label+'). Pouvez-vous me recontacter ? Merci.';S.c=c;return go('compose')}
   if(a==='ev-open'){evSelect(id);S.sheet=null;if(S.screen!=='events')go('events');return evPlay(true)}
   if(a==='ev-play')return evPlay();
