@@ -347,6 +347,8 @@ button{-webkit-tap-highlight-color:transparent}
 .card.act .ct small{color:#ffffffa8}.card.cmp .body{margin:0}
 .mchart.dim .ml,.mchart.dim .dotl{opacity:.14;transition:opacity .15s}.mchart.dim .ml.hl{opacity:1;stroke-width:3.6px!important}.mchart.dim .dotl.hl{opacity:1}
 [data-hl]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.mlg>div{border-radius:6px;transition:background .15s}.mlg>div.on,.bch .chip.on:not([aria-pressed=true]){background:#EEF2F1}.bch .chip.on[aria-pressed=true]{box-shadow:0 0 0 2px #A8864F66}
+.pperf{font-family:var(--serif);font-size:44px;line-height:1.05;font-weight:500;margin-top:4px}.pperf small{font-family:var(--sans);font-size:13px;color:var(--mute);margin-left:10px;font-weight:400}
+.ghint2{display:flex;align-items:center;gap:10px;margin:10px 2px 0;padding:8px 12px;border:1px dashed var(--line);border-radius:12px;font-size:12.5px;color:var(--mute)}.ghint2 svg{flex:none;opacity:.9}.ghint2>span{flex:1;min-width:0;line-height:1.3}.ghint2 small{display:block;font-size:11px;opacity:.85}.ghint2 b{font-weight:600}
 .ghint{display:flex;align-items:center;gap:9px;margin-top:10px;padding-top:9px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mute)}.ghint svg{flex:none}.ghint>span{flex:1;min-width:0}.ghint b{font-weight:600}.ghint i{font-style:normal;opacity:.8}
 .mkt{position:relative;margin:0}.grid>.mkt{grid-column:1/-1}@container f (min-width:720px){.mkt-b{padding-right:36px}}.mkt-b{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 12px;color:var(--ink)}
 .mkt-i{flex:none;width:36px;height:36px;border-radius:50%;background:#E4EAE8;display:inline-flex;align-items:center;justify-content:center;color:var(--sea)}
@@ -635,6 +637,7 @@ select,.in{width:100%;margin-top:6px;padding:11px 12px;border:1px solid var(--li
       <button id="bm" aria-pressed="true">Mobile</button><button id="bw" aria-pressed="false">Web</button>
     </div>
     <div class="seg" role="group" aria-label="Volume"><button id="bb" aria-pressed="false">Grande relation (11 titulaires)</button></div>
+    <div class="seg" role="group" aria-label="Variante"><button id="bv" aria-pressed="false">CTA mandat : Bench seulement</button></div>
     <div class="seg" role="group" aria-label="Notes"><button id="bn" aria-pressed="true">Notes de conception</button></div>
   </div>
 </footer>
@@ -1493,12 +1496,12 @@ function multiChart(L){const web=S.mode==='web',W=web?560:350,H=web?260:200,pt=1
   grid=[0,1,2,3].map(k=>{const v=bot+(top-bot)*k/3;return `<line class="gl" x1="6" x2="${W-pr}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}"/><text class="ax" x="${W-pr+6}" y="${(Y(v)+3).toFixed(1)}">${v>=100?'+':'−'}${nf(Math.abs(v-100),dec)} %</text>`}).join('');
   return `<div class="mchart"><svg class="chart2" viewBox="0 0 ${W} ${H}" role="img" aria-label="Comparaison des performances, base 100">${grid}<line class="gl z" x1="6" x2="${W-pr}" y1="${Y(100).toFixed(1)}" y2="${Y(100).toFixed(1)}"/>${L.map(x=>{const P=x.pts.map((v,i)=>[X(i,x.pts.length),Y(v)]);return `<path class="ml" data-s="${x.id||''}" pathLength="1" style="stroke:${x.c};stroke-width:${x.w||2}" d="${smooth(P)}"/><circle class="dotl" data-s="${x.id||''}" style="fill:${x.c}" cx="${P[P.length-1][0].toFixed(1)}" cy="${P[P.length-1][1].toFixed(1)}" r="${x.w?4.5:3.2}"/>`}).join('')}</svg></div>`}
 const MDISC='Performances simulées à titre illustratif (hypothèses de démonstration), après frais de gestion. Les performances passées ne préjugent pas des performances futures.';
-function mandateHint(a,inv){if(a.mode==='mandat'||!inv.length)return '';
-  const r=S.rng,fm=pickFormula(eqShare(inv)),fp=benchPts(fm,r),pf=fp[fp.length-1]-100,lo=Math.min(...fp),hi=Math.max(...fp),W=64,H=20,
+function mandateHint(a,f){const inv=invOf(f?[f]:a.subs);if(S.ctaV==='bench'||a.mode==='mandat'||!inv.length)return '';
+  const r=S.rng,fm=pickFormula(eqShare(inv)),fp=benchPts(fm,r),pf=fp[fp.length-1]-100,lo=Math.min(...fp),hi=Math.max(...fp),W=56,H=18,
   d=fp.map((v,i)=>(i?'L':'M')+(i/(fp.length-1)*W).toFixed(1)+' '+(H-2-(v-lo)/((hi-lo)||1)*(H-4)).toFixed(1)).join(' ');
-  return `<div class="ghint"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="${d}" fill="none" stroke="${BC[fm.id]}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  <span>Sous mandat ${esc(fm.n.replace('Mandat ',''))} : <b class="${pf>=0?'ok':'bad'}">${pctTxt(pf)}</b> sur ${RLAB[r]} <i>(simulé)</i></span>
-  <button class="lnk" data-act="mandate-info" data-id="${a.id}" data-f="${fm.id}">En savoir plus</button></div>`}
+  return `<aside class="ghint2" aria-label="Pour comparaison : formule mandat"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="${d}" fill="none" stroke="${BC[fm.id]}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span><small>Pour comparaison · simulation, sans lien avec ce portefeuille</small>${esc(fm.n)} : <b style="color:${BC[fm.id]}">${pctTxt(pf)}</b> sur ${RLAB[r]}</span>
+  <button class="lnk" data-act="mandate-info" data-id="${a.id}" data-f="${fm.id}">En savoir plus</button></aside>`}
 function benchRows(inv){inv=inv||invOf(rowsOf(scoped()));const r=S.rng,me=minePts(inv,r),sh=eqShare(inv),pm=me[me.length-1]-100,yrs={'1M':1/12,'3M':.25,'12M':1,'5A':5}[r],annOf=p=>((1+p/100)**(1/yrs)-1)*100;
   const mine={id:'me',n:'Mon portefeuille',t:'p',c:['Mon portefeuille','Portefeuille',pctTxt(pm),nf(annOf(pm),1),nf(4.8+sh*8,1),nf(-(5+sh*17),1),'—']};
   return [mine,...BENCH.map(b=>{const p=benchPct(b,r);return {id:b.id,n:b.n,t:b.t,c:[b.n,b.t==='f'?'Formule mandat':'Indice',pctTxt(p),nf(annOf(p),1),nf(b.vol,1),nf(b.dd,1),b.fee?nf(b.fee,2):'—']}})]}
@@ -1513,7 +1516,7 @@ function benchPanel(inv){const r=S.rng,sel=S.bsel=S.bsel||['f-equ','i-wld','i-sp
   <div class="tabs s" role="tablist" aria-label="Période">${Object.keys(RNG).map(k=>`<button role="tab" aria-selected="${r===k}" data-act="rng" data-id="${k}">${RLAB[k]}</button>`).join('')}</div>
   <div class="bch"><div class="s">Nos formules</div><div class="sugg">${BENCH.filter(b=>b.t==='f').map(chip).join('')}</div><div class="s">Indices</div><div class="sugg">${BENCH.filter(b=>b.t==='i').map(chip).join('')}</div></div>
   <div class="mdd" style="margin-top:10px">${MDISC} Les indices ne sont pas directement investissables.</div>
-  <div class="row mdl"><button class="lnk" data-act="mandate-info" data-id="" data-f="f-equ">Demander des informations</button></div>`}
+  <div class="row mdl"><button class="lnk" data-act="mandate-info" data-id="" data-f="${S.bsel.find(x=>x[0]==='f')||'f-equ'}">${S.ctaV==='bench'?'Une de nos formules vous intéresse ? Demander des informations':'Demander des informations'}</button></div>`}
 const EVENTS=[
  {id:'e-live',live:1,t:'Perspectives 2027 : marchés et allocation',who:'Claire Vasseur, direction de la gestion',d:'18 déc. 2026',dur:3600,pos:1390,viewers:312,theme:'Marchés'},
  {id:'e-crypto',t:'Crypto-actifs : quelle place dans un patrimoine privé ?',who:'Julien Roche, gérant, et Mathilde Aubry, juriste',d:'3 déc. 2026',dur:2520,theme:'Crypto-actifs'},
@@ -1669,11 +1672,11 @@ function subCard(s){
 const subSeries=(T,r,f)=>{const typ=f?(isDebt(f)?'loan':isCash(f)?'cash':'inv'):'inv',pc={loan:{'1M':-.6,'3M':-1.8,'12M':-7,'5A':-30},cash:{'1M':.3,'3M':.6,'12M':1.2,'5A':4},inv:{'1M':.6,'3M':1.1,'12M':1.8,'5A':14.2}}[typ][r];return series(T,r,pc,f?f.id:'cpt')};
 function perfCard(list,f,acc){const T=list.reduce((t,s)=>t+eur(s),0),r=S.rng,pts=subSeries(T,r,f),dl=T-pts[0],sg=dl>=0?'+':'−',inv=list.filter(s=>isInv(s)&&POS[s.id]),R=titRows(inv),cost=R.reduce((t,x)=>t+x.vC/(1+x.pnl),0),tot=R.reduce((t,x)=>t+x.vC,0),tp=cost?tot/cost-1:null,best=R.slice().sort((a,b)=>b.pnl-a.pnl)[0],worst=R.slice().sort((a,b)=>a.pnl-b.pnl)[0],lbl=f&&isDebt(f)?'Capital restant dû':f&&isCash(f)?'Solde':'Valorisation';
   if(S.pbench==='bench'&&inv.length)return `<div class="card mt2"><div class="row"><h2>Performance</h2></div>${pbTabs(inv,'Performance')}${benchPanel(inv)}</div>`;
-  return `<div class="card mt2"><div class="row"><h2>${f&&!isInv(f)?'Évolution':'Performance'}</h2><span class="chip ${dl>=0?'ok':'bad'}">${sg}${nf(Math.abs(dl/(pts[0]||1)*100),1)} % · ${RNG[r][2]}</span></div>${pbTabs(inv,'Performance')}
-   <div class="big">${money(T)}</div><div class="${dl>=0?'ok':'bad'} sub">${sg}${money(Math.abs(dl))} sur la période</div>
+  return `<div class="card mt2"><div class="row"><h2>${f&&!isInv(f)?'Évolution':'Performance'}</h2></div>${pbTabs(inv,'Performance')}
+   <div class="pperf ${dl>=0?'ok':'bad'}">${sg}${nf(Math.abs(dl/(pts[0]||1)*100),1)} %<small>sur ${RLAB[r]}</small></div>
+   <div class="sub">${lbl} ${money(T)} · ${sg}${money(Math.abs(dl))}</div>
    <div class="${an().trim()}">${areaChart(pts)}</div>
    <div class="tabs s" role="tablist" aria-label="Période">${Object.keys(RNG).map(k=>`<button role="tab" aria-selected="${r===k}" data-act="rng" data-id="${k}">${k==='5A'?'5 ans':k==='12M'?'12 mois':k==='3M'?'3 mois':'1 mois'}</button>`).join('')}</div>
-   ${acc&&inv.length&&!f?mandateHint(acc,inv):acc&&f&&isInv(f)&&inv.length?mandateHint(acc,inv):''}
    ${tp!==null?`<div class="kpis" style="margin-top:12px"><div class="kpi"><div class="s">Plus-value latente</div><div class="v ${tp>=0?'ok':'bad'}">${sgn(tp)}${nf(Math.abs(tp)*100,1)} %</div></div>${best?`<div class="kpi"><div class="s">Meilleure ligne</div><div class="v ${best.pnl>=0?'ok':'bad'}" style="font-size:17px">${sgn(best.pnl)}${nf(Math.abs(best.pnl)*100,1)} %</div><div class="s">${esc(best.n)}</div></div>`:''}${worst&&worst!==best?`<div class="kpi"><div class="s">Moins bonne ligne</div><div class="v ${worst.pnl>=0?'ok':'bad'}" style="font-size:17px">${sgn(worst.pnl)}${nf(Math.abs(worst.pnl)*100,1)} %</div><div class="s">${esc(worst.n)}</div></div>`:''}</div>`:`<div class="s sub" style="margin-top:8px">${lbl} simulé pour la démonstration.</div>`}</div>`}
 function repCard(list,dims){const L=linesOf(list.map(s=>({...s,acc:subById(s.id).acc})));if(!L.length)return `<div class="card mt2"><h2>Répartition</h2><div class="sub">Pas d’actifs à répartir sur ce sous-compte.</div></div>`;
   const key=dims.includes(S.dwby)?S.dwby:dims[0],all=weightsL(L,key),T=all.reduce((t,x)=>t+x.v,0),top=all.slice(0,7),rest=all.slice(7),segs=rest.length?top.concat([{k:'Autres ('+rest.length+')',v:rest.reduce((t,x)=>t+x.v,0),p:rest.reduce((t,x)=>t+x.p,0),other:1}]):top;
@@ -1683,7 +1686,7 @@ function repCard(list,dims){const L=linesOf(list.map(s=>({...s,acc:subById(s.id)
    <div class="donutw${an()}">${donut(segs,T,{label:key==='titre'?'Titres':'Actifs',center:money(T)})}<div class="dlegend">${segs.map(row).join('')}</div></div></div>`}
 const treeCard=list=>{const L=linesOf(list.map(s=>({...s,acc:subById(s.id).acc}))).filter(x=>x.cls);if(!L.length)return '';
   return `<div class="card tmcard mt2"><h2>Positions</h2><div class="sub">Surface proportionnelle à la valeur · touchez un titre pour sa fiche</div>${treemap(L)}</div>`};
-const anaPage=(a,f)=>{const list=f?[f]:a.subs;return perfCard(list,f,a)+treeCard(list)+repCard(list,f?['classe','titre','devise','zone']:['classe','titre','devise','zone','enveloppe'])};
+const anaPage=(a,f)=>{const list=f?[f]:a.subs;return perfCard(list,f)+mandateHint(a,f)+treeCard(list)+repCard(list,f?['classe','titre','devise','zone']:['classe','titre','devise','zone','enveloppe'])};
 const dTabList=a=>[['sub','Sous-comptes'],...(a.subs.some(s=>isInv(s)&&POS[s.id])?[['tit','Titres']]:[]),['ops','Opérations'],['ana','Analyse']];
 const dTab=a=>dTabList(a).some(x=>x[0]===S.dtab)?S.dtab:'sub';
 const dTabs=a=>`<div class="tabs dtabs" id="dtabs" role="tablist" aria-label="Sections du compte">${dTabList(a).map(([k,l])=>`<button role="tab" aria-selected="${dTab(a)===k}" data-act="dtab" data-id="${k}">${l}</button>`).join('')}</div>`;
@@ -1941,9 +1944,10 @@ function threadScreen(){
   return `${head('Message','Message',`<button class="back" data-act="nav" data-id="msg">${ic('back',16)} Messages</button>`)}${threadView(t)}`;
 }
 const newC=ctx=>{const a=ctx&&ctx[0]==='a'?ACC.find(x=>x.id===ctx.slice(2)):null;return {to:a&&a.mode==='mandat'?'gerant':'banquier',ctx:ctx||'all',subj:'',body:''}};
+function backTo(b){S.acc=b.acc;S.focus=b.focus;S.stab=b.stab;S.dtab=b.dtab;S.pbench=b.pbench;go(b.screen)}
 function composeScreen(){
   const c=S.c||newC(),sel=(a,b)=>a===b?'selected':'';
-  return `${head('Messagerie sécurisée','Nouveau message',`<button class="back" data-act="nav" data-id="msg">${ic('back',16)} Messages</button>`)}
+  return `${head('Messagerie sécurisée','Nouveau message',c.back?`<button class="back" data-act="compose-back">${ic('back',16)} Retour au compte</button>`:`<button class="back" data-act="nav" data-id="msg">${ic('back',16)} Messages</button>`)}
   <label class="f">Destinataire<select id="cto">${Object.entries(RCPT).map(([k,[n,r]])=>`<option value="${k}" ${sel(c.to,k)}>${n} · ${r}</option>`).join('')}</select></label>
   <label class="f">Concerne<select id="cctx"><option value="all">Toute la relation</option>${Object.keys(TIT).map(k=>`<optgroup label="${esc(TIT[k].name)}"><option value="t:${k}" ${sel(c.ctx,'t:'+k)}>Le titulaire</option>${ACC.filter(a=>a.tit===k).map(a=>`<option value="a:${a.id}" ${sel(c.ctx,'a:'+a.id)}>${a.label} · ${a.num}</option>`).join('')}</optgroup>`).join('')}</select></label>
   <label class="f">Objet<input class="in" id="csubj" value="${esc(c.subj)}" placeholder="Par exemple : question sur un arbitrage"></label>
@@ -2071,7 +2075,7 @@ function render(){
   if(S.screen==='search'&&!S.sheet){const qi=document.getElementById('sq');if(qi){qi.focus({preventScroll:true});const n=qi.value.length;try{qi.setSelectionRange(n,n)}catch(e){}}}
   document.getElementById('notes').innerHTML=notes();
   document.getElementById('notes').classList.toggle('hide',!S.notes);
-  bm.setAttribute('aria-pressed',S.mode==='mobile');bw.setAttribute('aria-pressed',S.mode==='web');bn.setAttribute('aria-pressed',S.notes);bb.setAttribute('aria-pressed',BIG);
+  bm.setAttribute('aria-pressed',S.mode==='mobile');bw.setAttribute('aria-pressed',S.mode==='web');bn.setAttribute('aria-pressed',S.notes);bb.setAttribute('aria-pressed',BIG);bv.setAttribute('aria-pressed',S.ctaV==='bench');
 }
 function toast(m){S.toast=m;render();clearTimeout(toast.t);toast.t=setTimeout(()=>{S.toast=null;render()},2200)}
 const go=s=>{S.screen=s;S.sheet=null;S.edit=false;if(s==='search')SRCH.dirty=true;if(s==='pat')S.animUntil=Date.now()+1700;render();document.getElementById('content').scrollTop=0};
@@ -2113,7 +2117,8 @@ document.addEventListener('click',e=>{
   if(a==='csend'){const c=S.c||newC();if(!c.subj.trim()||!c.body.trim())return toast('Renseignez l’objet et le message');
     const nid='t'+Date.now(),cx=c.ctx,acc=cx[0]==='a'?cx.slice(2):null,tit=acc?ACC.find(x=>x.id===acc).tit:cx[0]==='t'?cx.slice(2):null,n=new Date();
     THR.unshift({id:nid,who:RCPT[c.to][0],role:RCPT[c.to][1],subj:c.subj.trim(),tit,acc,unread:false,msgs:[{from:'me',d:'17 déc.',h:String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0'),t:c.body.trim()}]});
-    S.thread=nid;S.c=null;go(isWeb()?'msg':'thread');return toast('Message envoyé')}
+    S.thread=nid;S.c=null;if(c.back){backTo(c.back);return toast('Demande envoyée à votre banquier')}go(isWeb()?'msg':'thread');return toast('Message envoyé')}
+  if(a==='compose-back'){const b=S.c&&S.c.back;S.c=null;return b?backTo(b):go('msg')}
   if(a==='thr'){S.thread=id;S.reply='';const th=THR.find(x=>x.id===id);if(th)th.unread=false;return go(isWeb()?'msg':'thread')}
   if(a==='sendmsg'){const txt=S.reply.trim();if(!txt)return toast('Écrivez votre message');const th=THR.find(x=>x.id===id),n=new Date();
     th.msgs.push({from:'me',d:'17 déc.',h:String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0'),t:txt});S.reply='';render();return toast('Message envoyé')}
@@ -2140,7 +2145,7 @@ document.addEventListener('click',e=>{
   if(a==='pb'){S.pbench=id;S.animUntil=Date.now()+1700;return render()}
   if(a==='bsel'){const L=S.bsel=S.bsel||['f-equ','i-wld','i-spy'];S.bsel=L.includes(id)?L.filter(x=>x!==id):[...L,id];return render()}
   if(a==='bench-open'){S.pbench='bench';return go('pat')}
-  if(a==='mandate-info'){const f=benchById(t.dataset.f),ac=ACC.find(x=>x.id===id)||ACC.find(x=>x.id===S.acc),c=newC('a:'+ac.id);c.to='banquier';c.subj='Demande d’information · '+f.n;c.body='Bonjour Claire, je souhaite en savoir plus sur la formule « '+f.n+' » (compte '+ac.label+'). Pouvez-vous me recontacter ? Merci.';S.c=c;return go('compose')}
+  if(a==='mandate-info'){const f=benchById(t.dataset.f),ac=ACC.find(x=>x.id===id)||ACC.find(x=>x.id===S.acc),c=newC('a:'+ac.id);c.to='banquier';c.subj='Demande d’information · '+f.n;c.body='Bonjour Claire, je souhaite en savoir plus sur la formule « '+f.n+' » (compte '+ac.label+'). Pouvez-vous me recontacter ? Merci.';c.back={screen:S.screen,acc:S.acc,focus:S.focus,stab:S.stab,dtab:S.dtab,pbench:S.pbench};S.c=c;return go('compose')}
   if(a==='ev-open'){evSelect(id);S.sheet=null;if(S.screen!=='events')go('events');return evPlay(true)}
   if(a==='ev-play')return evPlay();
   if(a==='ev-rate'){EV.rate=({1:1.25,1.25:1.5,1.5:2,2:1})[EV.rate]||1;return render()}
@@ -2363,7 +2368,7 @@ document.addEventListener('keydown',e=>{
   if(((e.key==='/'&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))||((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'))&&!e.altKey){e.preventDefault();go('search')}
   if((e.key==='v'||e.key==='V')&&isWeb()&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)&&!e.metaKey&&!e.ctrlKey){S.v=presetV();go('vir')}
 });
-bm.onclick=()=>{S.mode='mobile';render()};bw.onclick=()=>{S.mode='web';render()};bn.onclick=()=>{S.notes=!S.notes;render()};bb.onclick=()=>{setBig(!BIG);render()};
+bm.onclick=()=>{S.mode='mobile';render()};bw.onclick=()=>{S.mode='web';render()};bn.onclick=()=>{S.notes=!S.notes;render()};bb.onclick=()=>{setBig(!BIG);render()};bv.onclick=()=>{S.ctaV=S.ctaV==='bench'?'hint':'bench';render()};
 /* mémorisation locale (ce navigateur) des actions rapides épinglées */
 const PINS_KEY='argentier.actions-rapides';
 function savePins(){try{localStorage.setItem(PINS_KEY,JSON.stringify({order:S.qaOrder,pins:S.pins}))}catch(e){}}
@@ -2377,7 +2382,7 @@ try{const v=JSON.parse(localStorage.getItem(PINS_KEY)||'null');
   if(Array.isArray(order)&&order.every(k=>QA[k])&&new Set(order).size===order.length)S.qaOrder=order.concat(Object.keys(QA).filter(k=>!order.includes(k)))}catch(e){}
 if(typeof innerWidth!=='undefined')S.mode=innerWidth>=1000?'web':'mobile';
 const q=new URLSearchParams(location.search);
-if(q.get('mode'))S.mode=q.get('mode');if(q.get('screen'))S.screen=q.get('screen');if(q.get('big')==='1')setBig(true);
+if(q.get('mode'))S.mode=q.get('mode');if(q.get('cta')==='bench')S.ctaV='bench';if(q.get('screen'))S.screen=q.get('screen');if(q.get('big')==='1')setBig(true);
 render();
 </script>
 </body>
