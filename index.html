@@ -1499,8 +1499,8 @@ const MDISC='Performances simulées à titre illustratif (hypothèses de démons
 function mandateHint(a,f){const inv=invOf(f?[f]:a.subs);if(S.ctaV==='bench'||a.mode==='mandat'||!inv.length)return '';
   const r=S.rng,fm=pickFormula(eqShare(inv)),fp=benchPts(fm,r),pf=fp[fp.length-1]-100,lo=Math.min(...fp),hi=Math.max(...fp),W=56,H=18,
   d=fp.map((v,i)=>(i?'L':'M')+(i/(fp.length-1)*W).toFixed(1)+' '+(H-2-(v-lo)/((hi-lo)||1)*(H-4)).toFixed(1)).join(' ');
-  return `<aside class="ghint2" aria-label="Pour comparaison : formule mandat"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="${d}" fill="none" stroke="${BC[fm.id]}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  <span><small>Pour comparaison · simulation, sans lien avec ce portefeuille</small>${esc(fm.n)} : <b style="color:${BC[fm.id]}">${pctTxt(pf)}</b> sur ${RLAB[r]}</span>
+  return `<aside class="ghint2" aria-label="Notre offre de gestion : formule mandat"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="${d}" fill="none" stroke="${BC[fm.id]}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span><small>Notre offre de gestion · simulation</small>${esc(fm.n)} : <b style="color:${BC[fm.id]}">${pctTxt(pf)}</b> sur ${RLAB[r]}</span>
   <button class="lnk" data-act="mandate-info" data-id="${a.id}" data-f="${fm.id}">En savoir plus</button></aside>`}
 function benchRows(inv){inv=inv||invOf(rowsOf(scoped()));const r=S.rng,me=minePts(inv,r),sh=eqShare(inv),pm=me[me.length-1]-100,yrs={'1M':1/12,'3M':.25,'12M':1,'5A':5}[r],annOf=p=>((1+p/100)**(1/yrs)-1)*100;
   const mine={id:'me',n:'Mon portefeuille',t:'p',c:['Mon portefeuille','Portefeuille',pctTxt(pm),nf(annOf(pm),1),nf(4.8+sh*8,1),nf(-(5+sh*17),1),'—']};
