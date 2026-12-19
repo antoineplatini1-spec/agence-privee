@@ -391,10 +391,36 @@ button{-webkit-tap-highlight-color:transparent}
 .askc{margin-top:6px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}.askc canvas{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}
 .asktools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}.asktools .tabs{margin:0;flex:1;min-width:150px}.askcols{display:flex;gap:6px}.askcol{width:24px;height:24px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}.askcol[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
 .docpage{background:#fff;border:1px solid var(--line);border-radius:6px;padding:18px 16px;margin:8px 0 12px;box-shadow:0 2px 10px #10282f14}.dph{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);border-bottom:2px solid var(--ink);padding-bottom:8px}.dph b{color:var(--ink);font-family:var(--serif);font-size:15px;font-weight:500}
-.dpt{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px}.dpt th{text-align:left;font-weight:600;color:var(--mute);border-bottom:1px solid var(--line);padding:6px 4px;font-size:12px}.dpt td{padding:7px 4px;border-bottom:1px solid #EEF2F1}.dpt td.num,.dpt th:last-child{text-align:right}
+.dpt{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px}.dpt th{text-align:left;font-weight:600;color:var(--mute);border-bottom:1px solid var(--line);padding:6px 4px;font-size:12px}.dpt td{padding:7px 4px;border-bottom:1px solid #EEF2F1}.dpt td.num,.dpt th:last-child{text-align:right;white-space:nowrap}
 .bqb.onlym{display:flex}@container f (min-width:720px){.bqb.onlym{display:none}}
 .bq{display:grid;grid-template-columns:1fr;gap:8px;margin:10px 0}@container f (max-width:719px){.bq{grid-template-columns:1fr 1fr}}.bqb{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 12px;text-align:left;color:var(--ink);cursor:pointer}.bqb b{display:block;font-size:13.5px}.bqb small{display:block;font-size:11.5px;color:var(--mute)}.bqb svg{flex:none;color:var(--sea)}
 .qrv{position:relative;aspect-ratio:1/1;background:#0B1C21;border-radius:14px;overflow:hidden;margin-top:8px}.qrv video{width:100%;height:100%;object-fit:cover}.qrf{position:absolute;inset:18%;border:2px solid #fff;border-radius:14px;box-shadow:0 0 0 999px #0b1c2188}.qrmsg{position:absolute;left:0;right:0;bottom:10px;text-align:center;color:#fff;font-size:12.5px;padding:0 14px}
+.spchip{font-size:11.5px;font-weight:600;padding:1px 9px;border-radius:999px;margin-left:6px;color:var(--mute);border:1px solid var(--line);background:#fff;vertical-align:1px}
+.spchip.sp-trade{background:#0B1F2A;color:#fff;border-color:#0B1F2A}.spchip.sp-mand{background:#2B2D42;color:#fff;border-color:#2B2D42}
+.spi{width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#E4EAE8;color:var(--ink);flex:none}.spi.sp-trade{background:#0B1F2A;color:#fff}.spi.sp-mand{background:#2B2D42;color:#fff}
+.mstrip{display:flex;gap:6px;align-items:center;background:#ECE8F5;color:#2B2D42;border-radius:8px;padding:6px 10px;font-size:12px;margin:2px 0 8px}
+.mdt{margin-left:7px;font-size:10.5px;font-weight:500;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:0 6px;vertical-align:1px}
+.pickrow{display:flex;align-items:stretch;gap:4px}.pickrow .pick{flex:1}.pinb{flex:none;width:34px;color:var(--mute);display:inline-flex;align-items:center;justify-content:center;border-radius:8px}.pinb[aria-pressed=true]{color:#A8864F}.pinb[aria-pressed=true] svg{fill:#A8864F}
+.hd>.row{align-items:center}
+[data-space=trade]{--ink:#0B1F2A;--ink2:#14323F;--paper:#EDF1F4;--sea:#0E9F6E;--garnet:#D64545;--line:#CBD5DC}
+[data-space=trade] .card,[data-space=trade] .list,[data-space=trade] .btn{border-radius:6px}
+[data-space=trade] .num,[data-space=trade] .tsum b,[data-space=trade] .tq b{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;font-weight:500}
+@container f (max-width:719px){[data-space=trade] .top{background:#0B1F2A;color:#fff;margin:0 -18px 8px;padding:16px 18px 12px}[data-space=trade] .top h1,[data-space=trade] .top .hello{color:#fff}[data-space=trade] .top .ico,[data-space=trade] .top .scope{background:#ffffff14;border-color:#ffffff33;color:#fff}[data-space=trade] .top .scope .cu{color:#fff}}
+[data-space=mand]{--ink:#2B2D42;--ink2:#3A3D5C;--paper:#F4F2F8;--sea:#6B5B95;--line:#DAD6E4}
+.mcard{background:var(--ink);color:#fff;border-radius:14px;padding:16px;margin-top:8px}.mcard small{color:#ffffffa8;display:block;font-size:12px}.mh{display:flex;gap:12px;align-items:center}.mh b{font-size:17px;font-family:var(--serif);font-weight:500}
+.mav{width:40px;height:40px;border-radius:50%;background:#ffffff22;display:inline-flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:20px}
+.mtot{margin:14px 0 8px}.mtot b{font-size:30px;font-family:var(--serif);font-weight:500;display:block}.mrights{display:flex;flex-wrap:wrap;gap:6px}.mrights .chip{background:#ffffff14;border-color:#ffffff33;color:#fff;font-size:12px}
+.mcap{margin:14px 0 4px}.mcap .row small{color:#ffffffcc}.mcard .trk{background:#ffffff22;margin-top:6px}.macts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.macts .btn{display:flex;gap:6px;align-items:center;justify-content:center}.macts .btn.alt{background:#ffffff14;border-color:#ffffff44;color:#fff}.macts .btn:first-child{background:#fff;color:var(--ink)}
+.tsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}.tsum>div{background:#fff;border:1px solid var(--line);border-radius:6px;padding:9px 10px}.tsum small{display:block;font-size:11px;color:var(--mute)}.tsum b{display:block;font-size:14px;margin-top:2px}
+.tpl{display:grid}.tpr{border-bottom:1px solid var(--line);padding-bottom:8px}.tpr:last-child{border:0}.tpm{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;padding:11px 14px 6px}.tpm .c1 b{display:block;font-size:14px}.tpm .c1 i{font-style:normal;font-size:12px;color:var(--mute)}.tpm .c1 em{font-style:normal}.tpm .r{text-align:right}.tpm .r i{display:block;font-style:normal;font-size:12px}
+.tpb{display:flex;gap:6px;padding:0 14px}.tpb .chip{padding:3px 12px}.tor{padding:11px 14px;border-bottom:1px solid var(--line)}.sd{font-style:normal;font-size:11px;font-weight:700;padding:1px 6px;border-radius:4px;background:#E4EAE8;margin-right:4px}.sd.B{background:#DDF1E8;color:#0A7A53}.sd.S{background:#F8E0E0;color:#B23535}
+.tq{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:-2px 0 8px}.tq b{font-size:22px}.tq small{color:var(--mute);font-size:12px}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}.slots .chip{text-align:center;padding:6px 0}.slots .chip:disabled{opacity:.35;text-decoration:line-through}
+.sw{flex:none;width:42px;height:24px;border-radius:999px;background:#CBD5D2;position:relative;transition:background .18s}.sw i{position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .18s;box-shadow:0 1px 2px #0003}.sw[aria-checked=true]{background:var(--sea)}.sw[aria-checked=true] i{transform:translateX(18px)}.sw:disabled{opacity:.55}
+.nprefs{padding:4px 14px}.npr{display:grid;grid-template-columns:1fr repeat(3,46px);align-items:center;gap:6px;padding:11px 0;border-top:1px solid var(--line);font-size:14px}.npr:first-child{border:0}.nph b{font-size:12px;color:var(--mute);text-align:center;font-weight:600}.npr .sw{justify-self:center}
+.rph{margin:14px 0 2px;font-size:13px;color:var(--mute);font-weight:600;border-bottom:1px solid var(--line);padding-bottom:3px}.rpk{display:flex;gap:14px;margin-top:6px}.rpk>div{flex:1}.rpk small{display:block;font-size:11.5px;color:var(--mute)}.rpk b{font-size:20px;font-family:var(--serif);font-weight:500}
+.pf{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}.pf:first-of-type{border:0}.pf small{display:block;color:var(--mute);font-size:12px}
+.at{margin-top:6px}.ath,.atr{display:grid;grid-template-columns:34px 1.4fr 1fr 1fr 1.2fr;gap:6px;padding:8px 12px;font-size:12.5px;align-items:center}.ath{color:var(--mute);font-weight:600;border-bottom:1px solid var(--line)}.atr{border-bottom:1px solid #EEF2F1}.atr .num,.ath span:nth-child(n+3){text-align:right}
 .ico2b{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;display:inline-flex;align-items:center;justify-content:center;color:var(--ink)}
 .list .tbar{margin:8px 14px}
 /* glisser-déposer des tuiles */
@@ -659,7 +685,8 @@ let CUR='EUR'; // devise de consolidation
 const TIT={
   hold:{name:'HM Participations SAS',kind:'Holding',color:'#10282F',signers:['Hélène Delcourt','Marc Delcourt']},
   ind:{name:'Hélène Delcourt',kind:'Compte individuel',color:'#2F7A6E'},
-  joint:{name:'Hélène & Marc Delcourt',kind:'Compte joint',color:'#A8864F'}
+  joint:{name:'Hélène & Marc Delcourt',kind:'Compte joint',color:'#A8864F'},
+  pere:{name:'Jean Delcourt',kind:'Compte individuel',color:'#5E8F9B',role:'mandataire',since:'mars 2024',cap:{op:10000,month:30000,used:12000}}
 };
 const MODE={
   mandat:{n:'Mandat',d:'Le gérant décide et agit pour vous. Vous suivez et recevez un rapport de gestion.'},
@@ -679,7 +706,9 @@ const ACC=[
    {id:'a3l',t:'loan',ccy:'EUR',bal:-412000,name:'Résidence principale · Annecy',rate:'2,15 % fixe',pay:1980,end:'2041',init:520000,next:'05 janv.'}]},
  {id:'a4',tit:'joint',num:'HM-J07 6620',mode:'libre',label:'Gestion libre',subs:[
    {id:'a4e',t:'cav',ccy:'EUR',bal:128900,od:{limit:20000}},{id:'a4d',t:'dep',ccy:'EUR',bal:80000},{id:'a4t',t:'ct',ccy:'EUR',bal:310000},
-   {id:'a4l',t:'loan',ccy:'EUR',bal:-685000,name:'Appartement · Paris 7e',rate:'2,60 % fixe',pay:3150,end:'2039',init:850000,next:'05 janv.'}]}
+   {id:'a4l',t:'loan',ccy:'EUR',bal:-685000,name:'Appartement · Paris 7e',rate:'2,60 % fixe',pay:3150,end:'2039',init:850000,next:'05 janv.'}]},
+ {id:'a5',tit:'pere',num:'JD-031 5518',mode:'libre',label:'Gestion libre',subs:[
+   {id:'a5e',t:'cav',ccy:'EUR',bal:64200},{id:'a5d',t:'dep',ccy:'EUR',bal:120000},{id:'a5t',t:'ct',ccy:'EUR',bal:482000}]}
 ];
 /* types de sous-comptes : liquidités (cav, dépôt 48 h) ou enveloppes d'investissement */
 const SUBT={cav:{n:'Compte à vue',cash:1},dep:{n:'Dépôt money market 48 h',cash:1},ct:{n:'Compte-titres ordinaire',pos:'positions'},pea:{n:'PEA',pos:'positions'},av:{n:'Assurance-vie',pos:'supports'},cap:{n:'Contrat de capitalisation',pos:'supports'},per:{n:'PER',pos:'supports'},loan:{n:'Crédit immobilier',debt:1}};
@@ -701,6 +730,7 @@ const BEN=[
 const POS={
  a1t:[['LVMH','Actions','EUR','Europe',.12],['Air Liquide','Actions','EUR','Europe',.08],['SAP','Actions','EUR','Europe',.07],['Microsoft','Actions','USD','Amérique du Nord',.10],['Apple','Actions','USD','Amérique du Nord',.08],['Nestlé','Actions','CHF','Europe',.06],['OAT 2034','Obligations','EUR','Europe',.14],['US Treasury 2030','Obligations','USD','Amérique du Nord',.09],['ETF MSCI World','Fonds & ETF','EUR','Monde',.10],['Fonds Émergents','Fonds & ETF','USD','Marchés émergents',.06],['Fonds monétaire euro','Monétaire','EUR','Europe',.10]],
  a2t:[['Roche','Actions','CHF','Europe',.09],['Schneider Electric','Actions','EUR','Europe',.08],['Alphabet','Actions','USD','Amérique du Nord',.11],['Nvidia','Actions','USD','Amérique du Nord',.10],['Amazon','Actions','USD','Amérique du Nord',.07],['TSMC','Actions','USD','Asie',.06],['OAT 2032','Obligations','EUR','Europe',.12],['Obligations Corporate IG','Obligations','EUR','Europe',.10],['ETF Europe 600','Fonds & ETF','EUR','Europe',.12],['Fonds Asie Pacifique','Fonds & ETF','USD','Asie',.07],['ETC Or physique','Fonds & ETF','USD','Monde',.08]],
+ a5t:[['Sanofi','Actions','EUR','Europe',.2],['TotalEnergies','Actions','EUR','Europe',.2],['Schneider Electric','Actions','EUR','Europe',.15],['OAT 2032','Obligations','EUR','Europe',.25],['ETF Europe 600','Fonds & ETF','EUR','Europe',.2]],
  a3t:[['TotalEnergies','Actions','EUR','Europe',.35],['Sanofi','Actions','EUR','Europe',.35],['ETF MSCI Europe (éligible PEA)','Fonds & ETF','EUR','Europe',.30]],
  a3c:[['Apple','Actions','USD','Amérique du Nord',.50],['ETF S&P 500','Fonds & ETF','USD','Amérique du Nord',.50]],
  a3r:[['Fonds Horizon Retraite 2040','Fonds & ETF','EUR','Monde',.70],['Fonds en euros','Fonds euros','EUR','Europe',.30]],
@@ -818,12 +848,12 @@ const S={nread:{},nf:'all',stab:'ops',dwby:'classe',ac:{},q:'',sft:'all',recent:
  {id:'f3',name:'Change EUR → CHF',from:'a2e',kind:'own',to:'a2c',amount:10000,motif:'',ref:''},
  {id:'f4',name:'Alimenter le compte joint',from:'a2e',kind:'tit',to:'a4e',amount:'',motif:'Apport en compte courant',ref:''}],pins:['vir','ben','rib'],f:FSTATE(),sort:'val-desc',group:'tit',fopen:false,pwby:'classe',pmore:false,rng:'12M',thread:'t1',reply:'',c:null,b:null,tg:{},more:{},moreV:false,opsTab:'past',opsN:8,docN:8,focus:null,wby:'titre',cur:'EUR',closed:{},mode:'mobile',screen:'home',scope:'all',acc:'a2',sheet:null,edit:false,notes:true,toast:null,
   tiles:[{id:'sign',w:1,h:1},{id:'patrimoine',w:2,h:1},{id:'comptes',w:2,h:2},{id:'propose',w:1,h:1},{id:'ops',w:2,h:2},{id:'topw',w:1,h:2},{id:'credits',w:1,h:2},{id:'upcoming',w:1,h:2},{id:'gestion',w:1,h:1},{id:'liquid',w:1,h:1},{id:'echeance',w:1,h:1}],
-  pending:[{id:'p0',tit:'hold',amount:250000,ccy:'EUR',to:'Étude Maurel (notaire)',by:'Marc Delcourt',mine:false}],
+  pending:[{id:'p0',tit:'hold',amount:250000,ccy:'EUR',to:'Étude Maurel (notaire)',by:'Marc Delcourt',mine:false},{id:'p1',tit:'pere',amount:4500,ccy:'EUR',to:'Clinique des Lilas',by:'Jean Delcourt',mine:false}],
   v:null};
 const mainCav=a=>a.subs.find(s=>s.t==='cav'&&s.ccy==='EUR')||a.subs.find(s=>s.t==='cav');
 function ctxFrom(){ // compte consulté -> sous-compte à débiter par défaut
   if(!(S.screen==='compte'||(S.screen==='pat'&&S.mode==='web')))return null;
-  const a=ACC.find(x=>x.id===S.acc); if(!a||!(S.scope==='all'||a.tit===S.scope))return null;
+  const a=ACC.find(x=>x.id===S.acc); if(!a||!inScope(a.tit))return null;
   const f=S.focus&&subById(S.focus);
   return (f&&f.t==='cav'&&f.acc.id===a.id?f:mainCav(a)).id;
 }
@@ -844,7 +874,8 @@ function instElig(c){ // virement instantané : bénéficiaire SEPA, euros vers 
   return {ok:true,why:''};}
 function execText(v){return v.exec==='inst'?'Immédiate (moins de 10 secondes)':v.exec==='later'?'Le '+fmtD(v.date):v.exec==='rec'?FREQ[v.freq][0].toUpperCase()+FREQ[v.freq].slice(1)+' dès le '+fmtD(v.date)+(v.end==='count'?', '+v.count+' échéances':v.end==='date'?', jusqu’au '+fmtD(v.until):', sans date de fin'):(v.kind==='own'?'Aujourd’hui':'Demain (J+1)')}
 S.v=newV();
-const scoped=()=>ACC.filter(a=>S.scope==='all'||a.tit===S.scope);
+const firstRank=a=>(S.first&&S.first.acc===a.id?2:0)+(S.first&&S.first.tit===a.tit?1:0);
+const scoped=()=>ACC.filter(a=>S.scope==='all'?!isMandT(a.tit):a.tit===S.scope).sort((a,b)=>firstRank(b)-firstRank(a));
 const total=()=>scoped().reduce((t,a)=>t+accTot(a),0);
 
 /* ——— Icônes ——— */
@@ -944,13 +975,14 @@ const CAT={favs:{n:'Virements favoris',minH:1,maxH:3,w:1,list:1},credits:{n:'Cr�
  upcoming:{n:'Opérations à venir',minH:1,maxH:4,w:1,list:1},doc:{n:'Documents',minH:1,maxH:4,w:1,list:1}};
 const fit=(h,base)=>base+(h-1)*2;
 const amt=(v,c='EUR')=>{if(v==null)return '';const sg=v>0?'+':'−',a=Math.abs(v);return `<span class="a ${v>0?'ok':''}">${c===CUR?`${sg}${nf(a)} ${SYM[c]}`:`<span class="dv"><span class="p">${sg}${nf(toC(a,c))} ${SYM[CUR]}</span><span class="o">${sg}${nf(a)} ${SYM[c]}</span></span>`}</span>`};
-const inScope=t=>S.scope==='all'||S.scope===t;
+const isMandT=t=>!!(TIT[t]&&TIT[t].role==='mandataire');
+const inScope=t=>S.scope==='all'?!isMandT(t):S.scope===t;
 const ttl=(t,to,l='Tout voir')=>`<div class="row"><h2>${t}</h2><button class="lnk" data-act="goto" data-id="${to}" aria-label="${t} : ${l}">${l} ›</button></div>`;
 const CARDS={
  sign:{k:'act',t:(hh=1)=>{const L=todoList();if(!L.length)return null;const n=fit(hh,3),u=L.filter(x=>x.urgent).length;
    return `<div class="row"><h2>À faire · ${L.length}</h2>${u?`<span class="tdu">${u} urgente${u>1?'s':''}</span>`:''}</div><div class="td">${L.slice(0,n).map(todoRow).join('')}</div>${L.length>n?`<button class="more" data-act="todo-all">Voir les ${L.length} actions ›</button>`:''}`}},
  patrimoine:{k:'info',t:(hh=1)=>{
-   const T=total(), D=scoped().flatMap(a=>a.subs).filter(s=>isDebt(s)||(isCash(s)&&s.bal<0)).reduce((t,s)=>t+eur(s),0), parts=Object.keys(TIT).filter(inScope).sort((x,y)=>titTot(y)-titTot(x)), n=fit(hh,3), top=parts.slice(0,n), rest=parts.slice(n), rv=rest.reduce((t,k)=>t+titTot(k),0);
+   const T=total(), D=scoped().flatMap(a=>a.subs).filter(s=>isDebt(s)||(isCash(s)&&s.bal<0)).reduce((t,s)=>t+eur(s),0), parts=Object.keys(TIT).filter(inScope).sort((x,y)=>((S.first.tit===y)-(S.first.tit===x))||titTot(y)-titTot(x)), n=fit(hh,3), top=parts.slice(0,n), rest=parts.slice(n), rv=rest.reduce((t,k)=>t+titTot(k),0);
    return `<div class="row"><h2>Patrimoine ${S.scope==='all'?'de la relation':'· '+TIT[S.scope].kind.toLowerCase()}</h2></div>
    <div class="row" style="align-items:flex-end"><div class="big">${money(T)}</div>
    <svg width="110" height="36" viewBox="0 0 110 36" aria-label="Évolution sur 12 mois"><path d="M0 28 12 26 24 27 36 22 48 24 60 17 72 19 84 11 96 13 110 5" fill="none" stroke="#2F7A6E" stroke-width="2"/></svg></div>
@@ -973,7 +1005,7 @@ const CARDS={
    return `${ttl('Performance depuis janvier','pat','Détail')}<div class="legend mt">${ks.slice(0,n).map(k=>{const i=all.indexOf(k);return `<div class="row"><span>${dot(k)} ${TIT[k].name}</span><span class="ok num">+${['4,1','2,7','1,9'][i]||nf(1+((i*37)%35)/10,1)} %</span></div>`}).join('')}</div>${ks.length>n?`<button class="more" data-act="goto" data-id="pat">+${ks.length-n} autres titulaires ›</button>`:''}`}},
  doc:{k:'info',t:(hh=1)=>{const D=docsAll().filter(d=>inScope(d.tit)),n=fit(hh,2);return `${ttl('Documents','docs')}<div class="ops">${D.slice(0,n).map(d=>`<button class="op" data-act="doc-open" data-id="${d.id}"><span style="min-width:0"><div class="t">${d.unread?'<span class="ud on" style="display:inline-block;margin-right:6px"></span>':''}${esc(d.name)}</div><div class="s">${esc(d.type)} · ${lab(d.date)}</div></span></button>`).join('')}</div>${n<D.length?`<button class="more" data-act="goto" data-id="docs">Voir les ${D.length} documents ›</button>`:''}`}},
  comptes:{k:'info',t:(hh=1)=>{
-   const A=scoped().slice().sort((x,y)=>accTot(y)-accTot(x)),bud=4+4*(hh-1);let used=0;const out=[];
+   const A=scoped().slice().sort((x,y)=>(firstRank(y)-firstRank(x))||accTot(y)-accTot(x)),bud=4+4*(hh-1);let used=0;const out=[];
    for(const a of A){const sl=a.subs.filter(s=>hh>=3||(hh>=2&&(isCash(s)||isDebt(s))));if(out.length&&used+1+sl.length>bud)break;out.push([a,sl]);used+=1+sl.length}
    const rest=A.length-out.length,nt=new Set(A.map(a=>a.tit)).size;
    return `${ttl('Situation des comptes','pat','Patrimoine')}<div class="sub">${A.length} comptes · ${nt} titulaire${nt>1?'s':''}${hh===1?' · agrandir pour voir les sous-comptes':''}</div><div class="ops">${out.map(([a,sl])=>`<div class="op"><button data-act="open" data-id="${a.id}" style="min-width:0;text-align:left"><div class="t">${glyph(a.mode)} ${a.label}</div><div class="s">${dot(a.tit)} ${TIT[a.tit].name} · ${a.num}</div></button><span class="rt" style="display:flex;gap:8px;align-items:center"><span class="a">${money(accTot(a))}</span></span></div>${sl.map(s=>`<button class="op so" data-act="sub" data-id="${s.id}" title="${esc(subName(s))}"><span class="t">${subName(s)}</span><span class="num">${dv(s.bal,s.ccy)}</span></button>`).join('')}`).join('')}</div>${rest>0?`<button class="more" data-act="goto" data-id="pat">+${rest} autres comptes · tout voir dans Patrimoine ›</button>`:''}`}},
@@ -1125,6 +1157,8 @@ function tdOf(id){
   if(id==='rib')return {cols:['Titulaire','Compte','N° compte','Devise','IBAN','BIC'],rows:ribRows().map(s=>({s,c:[TIT[s.acc.tit].name,s.acc.label,s.acc.num,s.ccy,ribOf(s).iban,ribOf(s).bic]}))};
   if(id==='rep'){const q=norm((S.tf.rep||'').trim());return {cols:[WBYL[S.pwby],'Valeur ('+CUR+')','Part (%)'],rows:weightsL(lines(scoped(),fmatch),S.pwby).filter(x=>!q||norm(x.k).includes(q)).map(x=>({c:[x.k,Math.round(x.v),+x.p.toFixed(1)]}))}}
   if(id==='bench')return {cols:['Nom','Type','Performance (période)','Annualisée (%)','Volatilité (%)','Perte maximale (%)','Frais de gestion (%)'],rows:benchRows().map(x=>({c:x.c}))};
+  if(id==='amort')return {cols:['N°','Date','Échéance','Capital','Intérêts','Capital restant dû'],rows:amortRows()};
+  if(id==='tpos')return {cols:['Valeur','Quantité','Cours','Variation du jour (%)','Valeur (devise du compte)','Plus-value latente (%)'],rows:tposRows()};
   if(id==='bens')return {cols:['Bénéficiaire','IBAN','Devise','Titulaires'],rows:BEN.map(b=>({b,c:[b.name,b.iban,b.ccy,!b.tits?'Tous les titulaires':b.tits.map(k=>TIT[k].name).join(', ')]}))};
   if(id==='favs')return {cols:['Favori','Compte débité','Destination','Montant','Devise','Motif'],rows:S.favs.map(f=>{const m=favSum(f);return m?{f,c:[f.name,m.from,m.to,f.amount||'',m.s.ccy,f.motif||'']}:null}).filter(Boolean)};
   return {cols:[],rows:[]};}
@@ -1160,7 +1194,7 @@ function favsList(){const R=tdOf('favs').rows.filter(r=>tmatch('favs',r.c));
 function msgList(){const R=tdMsgs().rows.filter(r=>tmatch('msgs',r.c)),sel=selThread(R.map(r=>r.t));
   return `<div class="list mt">${R.map(({t})=>`<button class="item" data-act="thr" data-id="${t.id}" ${isWeb()&&sel&&t.id===sel.id?'aria-selected="true"':''}><span class="l"><span class="ud ${t.unread?'on':''}"></span><span style="min-width:0"><div class="t" style="${t.unread?'':'font-weight:500'}">${esc(t.subj)}</div><div class="s">${t.who} · ${t.role}${t.acc?' · '+ACC.find(a=>a.id===t.acc).num:t.tit?' · '+TIT[t.tit].name:''}</div></span></span><span class="s">${t.msgs[t.msgs.length-1].d}</span></button>`).join('')||'<div class="item sub">Aucun message.</div>'}</div>`}
 const selThread=L=>L.find(t=>t.id===S.thread)||L[0];
-function rfHtml(id){return id==='pat'?patBody():id==='ops-past'||id==='ops-upc'?opsList():id==='docs'?docsList():id==='dop-past'||id==='dop-upc'?dopList(ACC.find(x=>x.id===S.acc)):id==='bench'?benchTable():id==='bens'?bensList():id==='favs'?favsList():id==='msgs'?msgList():id==='rib'?ribList():id==='hold'?holdList(S.title):id==='tit'?titList(dtitSubs(ACC.find(x=>x.id===S.acc))):id==='rep'?repBlock():id.startsWith('pos:')?posList(id.slice(4)):''}
+function rfHtml(id){return id==='pat'?patBody():id==='ops-past'||id==='ops-upc'?opsList():id==='docs'?docsList():id==='dop-past'||id==='dop-upc'?dopList(ACC.find(x=>x.id===S.acc)):id==='bench'?benchTable():id==='tpos'?tposList():id==='amort'?amortList():id==='bens'?bensList():id==='favs'?favsList():id==='msgs'?msgList():id==='rib'?ribList():id==='hold'?holdList(S.title):id==='tit'?titList(dtitSubs(ACC.find(x=>x.id===S.acc))):id==='rep'?repBlock():id.startsWith('pos:')?posList(id.slice(4)):''}
 /* RIB : IBAN fictif mais valide (clés RIB et IBAN calculées) */
 function mod97(s){let r=0;for(const ch of s)r=(r*10+ +ch)%97;return r}
 function ribOf(s){let n=0;for(const ch of s.id)n=(n*31+ch.charCodeAt(0))%1000000007;
@@ -1441,21 +1475,22 @@ function openOst(o){const hs=holdersOf(o.n),as=[...new Set(hs.map(s=>subById(s.i
   if(as.length>1){S.sheet='notif';S.nf='ost';return render()}
   const a0=ACC.find(x=>x.id===as[0]),mine=hs.filter(s=>subById(s.id).acc.id===a0.id);
   S.acc=a0.id;S.tf.tit=o.n;S.tsort={k:'name',d:1};S.dopN=8;if(mine.length===1){S.focus=mine[0].id;S.stab='tit'}else{S.focus=null;S.dtab='tit'}return go(isWeb()?'pat':'compte')}
-const NT={msg:['Message','msg'],doc:['Document','doc'],cash:['Argent reçu','plus'],ost:['Opération sur titres','pat'],sign:['Signature','vir']};
-function notifs(){const L=[],rd=id=>!!S.nread[id];
-  S.pending.filter(p=>!p.mine).forEach(p=>L.push({id:'s:'+p.id,t:'sign',title:'Virement à signer',sub:money(p.amount,p.ccy)+' vers '+p.to+' · '+TIT[p.tit].name,when:'Il y a 1 h',date:new Date(2026,11,17,9),unread:true,accs:ACC.filter(a=>a.tit===p.tit).map(a=>a.id)}));
+const NT={msg:['Message','msg'],doc:['Document','doc'],cash:['Argent reçu','plus'],ost:['Opération sur titres','pat'],sign:['Signature','vir'],rdv:['Rendez-vous','user'],evt:['Événement','film']};
+function notifs(all){const L=[],rd=id=>!!S.nread[id];
+  S.rdvs.forEach(r=>L.push({id:'r:'+r.id,t:'rdv',title:'Rendez-vous confirmé',sub:r.sum+' · '+RDVW[r.who][0],when:'À l’instant',date:new Date(2026,11,18,12),unread:!rd('r:'+r.id),accs:[]}));
+  S.pending.filter(p=>!p.mine&&inScope(p.tit)).forEach(p=>L.push({id:'s:'+p.id,t:'sign',title:'Virement à signer',sub:money(p.amount,p.ccy)+' vers '+p.to+' · '+TIT[p.tit].name,when:'Il y a 1 h',date:new Date(2026,11,17,9),unread:true,accs:ACC.filter(a=>a.tit===p.tit).map(a=>a.id)}));
   THR.filter(t=>t.msgs.length&&t.msgs[t.msgs.length-1].from==='bank').forEach(t=>{const m=t.msgs[t.msgs.length-1];L.push({id:'m:'+t.id,t:'msg',title:t.who+' · '+t.subj,sub:m.t.slice(0,90)+(m.t.length>90?'…':''),when:m.d,date:lbDate(m.d),unread:t.unread,accs:t.acc?[t.acc]:[]})});
   DOCS.filter(d=>inScope(d.tit)&&d.unread).slice(0,3).forEach(d=>L.push({id:'d:'+d.id,t:'doc',title:d.name,sub:d.type+' · '+TIT[d.tit].name,when:lab(d.date),date:d.date,unread:d.unread,accs:d.acc?[d.acc]:[]}));
   opsAll().filter(o=>o[3]>0&&/^(Virement reçu|Dividende|Coupon)/.test(o[2])&&subById(o[5])&&inScope(o[1])).sort((a,b)=>sk(b[0])-sk(a[0])).slice(0,3).forEach(o=>{const k=opKey(o);L.push({id:'c:'+k,t:'cash',title:/^Virement reçu/.test(o[2])?'Argent reçu · '+opCp(o):o[2],sub:'+'+money(o[3],o[4])+' sur '+subName(subById(o[5]))+' · '+TIT[o[1]].name,when:o[0],date:opDate(o),unread:!rd('c:'+k),op:k,accs:[subById(o[5]).acc.id]})});
   OSTS.filter(o=>holdersOf(o.n).length).forEach(o=>L.push({id:'o:'+o.id,t:'ost',title:'OST · '+o.n+' · '+o.type,sub:o.det+(o.dl!=='—'?' · avant le '+o.dl:'')+' · '+o.act,when:o.d,date:lbDate(o.d),unread:!rd('o:'+o.id),ost:o,accs:ACC.filter(a=>holdersOf(o.n).some(s=>subById(s.id).acc.id===a.id)).map(a=>a.id)}));
-  const S2=L.sort((a,b)=>(b.unread-a.unread)||b.date-a.date);return S2.filter(n=>n.unread).concat(S2.filter(n=>!n.unread).slice(0,4))}
+  const S2=L.sort((a,b)=>(b.unread-a.unread)||b.date-a.date);return all?S2:S2.filter(n=>n.unread).concat(S2.filter(n=>!n.unread).slice(0,4))}
 const nbadge=()=>notifs().filter(n=>n.unread).length;
 function saveNread(){try{localStorage.setItem('agence.notifs',JSON.stringify(S.nread))}catch(e){}}
 function notifSheet(){const L=notifs(),f=S.nf,list=L.filter(n=>f==='all'||n.t===f),u=L.filter(n=>n.unread).length,cnt=t=>L.filter(n=>n.t===t).length;
   return `<div class="scrim" data-act="close"><div class="sheet notifsheet" role="dialog" aria-label="Notifications" data-stop>
   <div class="row"><h3 style="margin:0">Notifications</h3>${u?`<button class="lnk" data-act="notif-all">Tout marquer comme lu</button>`:`<span class="sub">À jour</span>`}</div>
   <div class="sugg" style="margin:8px 0 4px"><button class="chip" aria-pressed="${f==='all'}" data-act="nf" data-id="all">Tout · ${L.length}</button>${Object.keys(NT).filter(t=>cnt(t)).map(t=>`<button class="chip" aria-pressed="${f===t}" data-act="nf" data-id="${t}">${NT[t][0]} · ${cnt(t)}</button>`).join('')}</div>
-  <div class="ops" style="margin-top:4px">${list.map(n=>`<div class="ntw"><button class="op nt" data-act="notif-go" data-id="${esc(n.id)}"><span class="ico2">${ic(NT[n.t][1],16)}</span><span style="min-width:0;flex:1;text-align:left"><div class="t" style="${n.unread?'font-weight:600':''}">${n.unread?'<span class="ud on" style="display:inline-block;margin-right:6px"></span>':''}${esc(n.title)}</div><div class="s">${esc(n.sub)}</div></span><span class="s" style="white-space:nowrap;align-self:flex-start">${esc(n.when)}</span></button>${n.accs.map(x=>`<button class="lnk ntacc" data-act="notif-acc" data-id="${esc(n.id)}" data-acc="${x}">${ic('pat',13)}Voir le compte · ${esc(ACC.find(a=>a.id===x).label)}</button>`).join('')}</div>`).join('')||'<div class="sub mt">Aucune notification.</div>'}</div></div></div>`}
+  <div class="ops" style="margin-top:4px">${list.map(n=>`<div class="ntw"><button class="op nt" data-act="notif-go" data-id="${esc(n.id)}"><span class="ico2">${ic(NT[n.t][1],16)}</span><span style="min-width:0;flex:1;text-align:left"><div class="t" style="${n.unread?'font-weight:600':''}">${n.unread?'<span class="ud on" style="display:inline-block;margin-right:6px"></span>':''}${esc(n.title)}</div><div class="s">${esc(n.sub)}</div></span><span class="s" style="white-space:nowrap;align-self:flex-start">${esc(n.when)}</span></button>${n.accs.map(x=>`<button class="lnk ntacc" data-act="notif-acc" data-id="${esc(n.id)}" data-acc="${x}">${ic('pat',13)}Voir le compte · ${esc(ACC.find(a=>a.id===x).label)}</button>`).join('')}</div>`).join('')||'<div class="sub mt">Aucune notification.</div>'}</div><div style="text-align:center;margin-top:8px"><button class="lnk" data-act="np-open">Toutes les notifications et préférences ›</button></div></div></div>`}
 function notifAcc(id,acc){const n=notifs().find(x=>x.id===id);if(!n||!acc)return;S.sheet=null;S.nread[n.id]=true;saveNread();S.dopN=8;S.acc=acc;S.focus=null;S.dtab='sub';
   if(n.t==='ost'){const mine=holdersOf(n.ost.n).filter(s=>subById(s.id).acc.id===acc);S.tf.tit=n.ost.n;S.tsort={k:'name',d:1};if(mine.length===1){S.focus=mine[0].id;S.stab='tit'}else S.dtab='tit'}
   return go(isWeb()?'pat':'compte')}
@@ -1464,8 +1499,9 @@ function notifGo(id){const n=notifs().find(x=>x.id===id);if(!n)return;S.nread[n.
   if(n.t==='doc'){const d=DOCS.find(x=>'d:'+x.id===id);if(d)d.unread=false;S.df={types:[],tits:[],yr:'',acc:'',unread:false};S.tf.docs=d?d.name:'';S.docN=8;return go('docs')}
   if(n.t==='cash'){S.opx=OPREG[n.op];S.sheet='op';return render()}
   if(n.t==='ost')return openOst(n.ost);
+  if(n.t==='rdv')return go('rdv');
   if(n.t==='sign')return go('sign')}
-const QA={vir:['Virer','vir','vir'],ben:['Bénéficiaire','plus','ben-new'],rib:['RIB','doc','rib-go'],fx:['Change','fx','fx-go'],rel:['Relevés','doc','docs'],fav:['Favoris','star','favs'],banq:['Mon banquier','user','compose'],ops:['Opérations','list','ops']};
+const QA={vir:['Virer','vir','vir'],ben:['Bénéficiaire','plus','ben-new'],rib:['RIB','doc','rib-go'],fx:['Change','fx','fx-go'],rel:['Relevés','doc','docs'],fav:['Favoris','star','favs'],banq:['Mon banquier','user','compose'],rdv:['Rendez-vous','user','rdv-go'],ops:['Opérations','list','ops']};
 const qattr=k=>{const a=QA[k][2];return a==='toast'?'data-act="toast" data-m="Hors périmètre de ce prototype"':(a==='docs'||a==='ops'||a==='favs')?`data-act="goto" data-id="${a}"`:`data-act="${a}"`};
 const qbtn=(k,off)=>`<button class="${k==='vir'?'p':''}${off?' off':''}" data-qa="${k}" ${qattr(k)}><span class="qi">${ic(QA[k][1],18)}</span><span>${QA[k][0]}</span></button>`;
 function qaHTML(){return `<div class="qa" aria-label="Actions rapides">${S.qaOrder.map(k=>qbtn(k,!S.pins.includes(k))).join('')}<button class="morebtn" data-act="qa-more" aria-label="Toutes les actions"><span class="qi">${ic('more',18)}</span><span>Plus</span></button></div>`}
@@ -1513,7 +1549,7 @@ function multiChart(L){const web=S.mode==='web',W=web?560:350,H=web?260:200,pt=1
   grid=[0,1,2,3].map(k=>{const v=bot+(top-bot)*k/3;return `<line class="gl" x1="6" x2="${W-pr}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}"/><text class="ax" x="${W-pr+6}" y="${(Y(v)+3).toFixed(1)}">${v>=100?'+':'−'}${nf(Math.abs(v-100),dec)} %</text>`}).join('');
   return `<div class="mchart"><svg class="chart2" viewBox="0 0 ${W} ${H}" role="img" aria-label="Comparaison des performances, base 100">${grid}<line class="gl z" x1="6" x2="${W-pr}" y1="${Y(100).toFixed(1)}" y2="${Y(100).toFixed(1)}"/>${L.map(x=>{const P=x.pts.map((v,i)=>[X(i,x.pts.length),Y(v)]);return `<path class="ml" data-s="${x.id||''}" pathLength="1" style="stroke:${x.c};stroke-width:${x.w||2}" d="${smooth(P)}"/><circle class="dotl" data-s="${x.id||''}" style="fill:${x.c}" cx="${P[P.length-1][0].toFixed(1)}" cy="${P[P.length-1][1].toFixed(1)}" r="${x.w?4.5:3.2}"/>`}).join('')}</svg></div>`}
 const MDISC='Performances simulées à titre illustratif (hypothèses de démonstration), après frais de gestion. Les performances passées ne préjugent pas des performances futures.';
-function mandateHint(a,f){const inv=invOf(f?[f]:a.subs);if(S.pbench==='bench'||a.mode!=='libre'||!inv.length)return '';
+function mandateHint(a,f){const inv=invOf(f?[f]:a.subs);if(S.pbench==='bench'||S.space!=='own'||a.mode!=='libre'||!inv.length)return '';
   const r=S.rng,fm=pickFormula(eqShare(inv)),fp=benchPts(fm,r),pf=fp[fp.length-1]-100,lo=Math.min(...fp),hi=Math.max(...fp),W=56,H=18,
   d=fp.map((v,i)=>(i?'L':'M')+(i/(fp.length-1)*W).toFixed(1)+' '+(H-2-(v-lo)/((hi-lo)||1)*(H-4)).toFixed(1)).join(' ');
   return `<aside class="ghint2" aria-label="Notre offre de gestion : formule mandat"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="${d}" fill="none" stroke="${BC[fm.id]}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1667,14 +1703,14 @@ function arbSave(){const A=arbData(),x=S.arb,acc=A.filter(a=>x.ch[a.id]==='y'),t
   t.msgs.push({from:'me',d:'18 déc.',h:String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0'),t:txt});t.unread=false;S.arbDone=true;x.sent=acc.length?'Vos choix sont transmis. '+acc.length+' ordre'+(acc.length>1?'s sont exécutés':' est exécuté')+' à l’ouverture des marchés.':'Votre refus est transmis à votre banquier.'}
 /* — Refus d'une signature : motif obligatoire — */
 const REFUS=['Montant erroné','Bénéficiaire inconnu ou suspect','Virement non attendu','Autre motif'];
-function refusScreen(){const p=S.pending.find(x=>!x.mine);if(!p)return home();const x=S.rf||(S.rf={reason:'',text:''}),sus=x.reason===REFUS[1];
+function refusScreen(){const p=pendOthers()[0];if(!p)return home();const x=S.rf||(S.rf={reason:'',text:''}),sus=x.reason===REFUS[1];
   return `${flowHead('Signature','Refuser le virement','Retour').replace('data-act="flow-back"','data-act="refus-back"')}
   <div class="card recap mt"><dl><dt>Virement</dt><dd class="num">${dv(p.amount,p.ccy,2)}</dd><dt>Bénéficiaire</dt><dd>${esc(p.to)}</dd><dt>Déjà signé</dt><dd>${esc(p.by)}</dd></dl></div>
   <div class="card mt"><h2>Pourquoi refusez-vous ?</h2><div class="opts">${REFUS.map(r=>`<button class="pick" role="radio" aria-checked="${x.reason===r}" data-act="rf-r" data-id="${esc(r)}"><span class="t" style="font-weight:600">${r}</span></button>`).join('')}</div>
    <label class="f">Précisions${x.reason===REFUS[3]?' (obligatoire)':' (facultatif)'}<textarea class="in" id="rftext" rows="3" placeholder="Visibles par Marc Delcourt et le service virements">${esc(x.text)}</textarea></label>
    ${sus?'<div class="vop bad3"><b>Fraude possible</b><span>Ne confirmez rien à un tiers. Contactez votre banquier : il peut bloquer les virements vers ce bénéficiaire.</span></div>':''}</div>
   <div class="sticky" id="rfcta"><button class="btn block" data-act="refus-ok" ${x.reason&&(x.reason!==REFUS[3]||x.text.trim())?'':'disabled'}>Refuser le virement</button></div>`}
-function refusSave(){const p=S.pending.find(x=>!x.mine),x=S.rf,n=new Date();S.pending=S.pending.filter(y=>y!==p);S.refused.push(p);
+function refusSave(){const p=pendOthers()[0],x=S.rf,n=new Date();S.pending=S.pending.filter(y=>y!==p);S.refused.push(p);
   THR.unshift({id:'t'+Date.now(),who:'Service virements',role:'Opérations',subj:'Virement refusé · '+money(p.amount,p.ccy)+' · '+p.to,tit:p.tit,acc:null,unread:true,msgs:[{from:'bank',d:'18 déc.',h:String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0'),t:'Vous avez refusé le virement de '+money(p.amount,p.ccy)+' vers '+p.to+'. Motif : '+x.reason+(x.text.trim()?' — '+x.text.trim():'')+'. Marc Delcourt a été informé ; aucun montant n’a été débité.'}]});S.rf=null}
 
 /* — Virements programmés : modifier montant ou date, suspendre / reprendre un récurrent — */
@@ -1764,24 +1800,259 @@ async function qrStart(){const v=document.getElementById('qrvid'),m=document.get
   catch(e){if(m)m.textContent='Accès à la caméra refusé : utilisez la simulation.'}}
 function qrStop(){if(QRS){QRS.getTracks().forEach(t=>t.stop());QRS=null}}
 
+/* ——— Espaces dédiés : trading et mandataire (identité visuelle et navigation propres) ——— */
+S.space='own';S.first={tit:null,acc:null};S.tsub=null;S.torder=null;S.tordTab='open';
+try{const f=JSON.parse(localStorage.getItem('agence.first')||'null');if(f)S.first=f}catch(e){}
+const saveFirst=()=>{try{localStorage.setItem('agence.first',JSON.stringify(S.first))}catch(e){}};
+const SPACES={own:{n:'Mon espace',d:'Accueil, patrimoine, virements',i:'home'},trade:{n:'Trading',d:'Positions, saisie d’ordres et suivi',i:'pat'},mand:{n:'Mandats',d:'Comptes dont vous êtes mandataire',i:'user'}};
+const MANDT=()=>Object.keys(TIT).filter(isMandT);
+const cosig=t=>t==='hold'?'Marc Delcourt':t==='pere'?'Jean Delcourt':'le cosignataire';
+const pendOthers=()=>S.pending.filter(p=>!p.mine&&(S.space==='mand'?p.tit==='pere':p.tit!=='pere'));
+function spaceSheet(){const n=S.pending.filter(p=>!p.mine&&p.tit==='pere').length;
+  return `<div class="scrim" data-act="close"><div class="sheet" role="dialog" aria-label="Changer d’espace" data-stop><h3>Changer d’espace</h3>
+  ${Object.keys(SPACES).map(k=>`<button class="pick" role="radio" aria-checked="${S.space===k}" data-act="setspace" data-id="${k}"><span style="display:flex;gap:12px;align-items:center"><span class="spi sp-${k}">${ic(SPACES[k].i,18)}</span><span><div style="font-weight:600">${SPACES[k].n}${k==='mand'&&n?` <b class="bdg r" style="position:static;margin-left:6px">${n}</b>`:''}</div><div class="sub">${SPACES[k].d}${k==='mand'?' · '+MANDT().map(t=>TIT[t].name).join(', '):''}</div></span></span></button>`).join('')}</div></div>`}
+const SPMAIN=['home','pat','ops','docs','msg','more','events','mhome','thome','tord','tords','msign'];
+const spChip=()=>SPMAIN.includes(S.screen)?`<button class="spchip sp-${S.space}" data-act="space" aria-haspopup="dialog" title="Changer d’espace">${SPACES[S.space].n} ▾</button>`:'';
+const mandStrip=()=>S.space==='mand'&&S.screen!=='mhome'&&TIT[S.scope]?`<div class="mstrip">${ic('user',14)} Vous agissez en tant que mandataire de <b>${esc(TIT[S.scope].name)}</b></div>`:'';
+function spaceTo(id){S.sheet=null;S.space=id;S.focus=null;if(id==='mand'){S.scope=MANDT()[0];S.acc=(ACC.find(x=>x.tit===S.scope)||{}).id||S.acc}else S.scope='all';
+  S.tsub=null;S.torder=null;return go(id==='own'?'home':id==='trade'?'thome':'mhome')}
+const NAVS={own:null,trade:[['thome','Positions','pat'],['tords','Ordres','list'],['tord','Ordre','vir'],['tback','Mon espace','home']],mand:[['mhome','Mandants','user'],['pat','Comptes','pat'],['vir','Virer','vir'],['ops','Opérations','list'],['msign','À cosigner','chk']]};
+const RAILS={own:null,trade:[['thome','Positions','pat',''],['tord','Nouvel ordre','vir','O'],['tords','Ordres','list',''],['tback','Mon espace','home','']],mand:[['mhome','Mandants','user',''],['pat','Comptes','pat',''],['vir','Virements','vir','V'],['ops','Opérations','list',''],['docs','Documents','doc',''],['msign','À cosigner','chk',''],['tback','Mon espace','home','']]};
+/* — Espace mandataire — */
+function mandHome(){const t=MANDT()[0],T=TIT[t],cap=T.cap,ko=S.pending.filter(p=>!p.mine&&p.tit===t);
+  return `${head('Espace mandataire','Mandats')}
+  <div class="mcard"><div class="mh"><span class="mav">${esc(T.name[0])}</span><span><b>${esc(T.name)}</b><small>Mandataire depuis ${T.since}</small></span></div>
+   <div class="mtot"><small>Encours du mandant</small><b class="num">${money(titTot(t))}</b></div>
+   <div class="mrights">${['Consultation','Virements jusqu’à '+money(cap.op,'EUR'),'Ordres de bourse','Signature conjointe'].map(r=>`<span class="chip">${r}</span>`).join('')}</div>
+   <div class="mcap"><div class="row"><small>Plafond mensuel de virements</small><small>${money(cap.used,'EUR')} / ${money(cap.month,'EUR')}</small></div><div class="trk"><i style="width:${Math.round(cap.used/cap.month*100)}%;background:var(--sea)"></i></div></div>
+   <div class="macts"><button class="btn" data-act="m-go" data-id="vir">${ic('vir',16)}Virer</button><button class="btn alt" data-act="m-go" data-id="trade">${ic('pat',16)}Passer un ordre</button><button class="btn alt" data-act="m-go" data-id="pat">${ic('pat',16)}Comptes</button><button class="btn alt" data-act="m-go" data-id="ops">${ic('list',16)}Opérations</button></div></div>
+  ${ko.length?`<div class="card mt2"><h2>À cosigner · ${ko.length}</h2><div class="ops">${ko.map(p=>`<button class="op" data-act="sign" data-id="${p.id}"><span style="min-width:0"><div class="t">Virement vers ${esc(p.to)}</div><div class="s">${esc(p.by)} a déjà signé</div></span><span class="a">${dv(p.amount,p.ccy)}</span></button>`).join('')}</div></div>`:''}
+  <p class="sub mt2">Ces comptes ne sont pas les vôtres : la performance n’est pas mise en avant. Les droits et plafonds sont ceux du mandat.</p>`}
+function msignScreen(){const L=pendOthers();return `${head('Espace mandataire','À cosigner')}${L.length?`<div class="ops mt">${L.map(p=>`<button class="op" data-act="sign" data-id="${p.id}"><span style="min-width:0"><div class="t">Virement vers ${esc(p.to)}</div><div class="s">${esc(TIT[p.tit].name)} · ${esc(p.by)} a déjà signé</div></span><span class="a">${dv(p.amount,p.ccy)}</span></button>`).join('')}</div>`:'<div class="card mt"><h2>Rien à cosigner</h2><div class="sub">Les virements qui attendent votre signature de mandataire apparaissent ici.</div></div>'}`}
+/* — Espace trading : positions et P&L, saisie d'ordre, ordres en cours et historique — */
+const FEEMIN=8,FEEPCT=.0035; // courtage [HYPOTHÈSE]
+const tradeCTs=()=>scoped().flatMap(a=>a.subs.map(s=>subById(s.id))).filter(s=>s.t==='ct'||s.t==='pea');
+const curCT=()=>{const L=tradeCTs();return L.find(s=>s.id===S.tsub)||L[0]};
+const ordFee=v=>Math.max(FEEMIN,v*FEEPCT);
+const ORDT={M:'Au marché',L:'À cours limité',S:'À seuil de déclenchement'};
+S.orders=[
+ {id:'o1',sub:'a2t',n:'Alphabet',side:'B',qty:15,type:'L',px:null,k:.97,val:'31 déc.',status:'open',at:'17 déc.'},
+ {id:'o2',sub:'a1t',n:'Microsoft',side:'S',qty:40,type:'S',px:null,k:.94,val:'Jusqu’à annulation',status:'open',at:'16 déc.'},
+ {id:'o3',sub:'a3c',n:'Sanofi',side:'B',qty:30,type:'M',px:null,k:1,val:'Jour',status:'done',at:'15 déc.',ex:1},
+ {id:'o4',sub:'a1t',n:'SAP',side:'S',qty:25,type:'L',px:null,k:1.04,val:'Jour',status:'cancel',at:'12 déc.'}];
+S.orders.forEach(o=>{o.px=o.px||+(quote(o.n).price*o.k).toFixed(2)});
+const ordStat={open:['En cours','warnt'],done:['Exécuté','ok'],cancel:['Annulé',''],wait:['En attente de signature','']};
+function tradeHome(){const s=curCT();if(!s)return `${head('Espace trading','Positions')}<div class="card mt"><h2>Aucun compte-titres</h2><div class="sub">Ce périmètre ne contient pas de compte-titres ou de PEA.</div></div>`;
+  const R=titRows([s]),vN=R.reduce((t,x)=>t+x.vN,0),day=R.reduce((t,x)=>t+x.vN-x.vN/(1+x.q.pct/100),0),pl=R.reduce((t,x)=>t+x.vN-x.vN/(1+x.pnl),0),L=tradeCTs();
+  return `${head('Espace trading','Positions')}
+  ${L.length>1?`<label class="f">Compte-titres<select id="tsub">${L.map(x=>`<option value="${x.id}" ${x.id===s.id?'selected':''}>${esc(TIT[x.acc.tit].name)} · ${esc(subName(x))}</option>`).join('')}</select></label>`:`<div class="sub mt">${esc(TIT[s.acc.tit].name)} · ${esc(subName(s))}</div>`}
+  <div class="tsum"><div><small>Valeur</small><b class="num">${dv(vN,s.ccy)}</b></div><div><small>Aujourd’hui</small><b class="num ${day>=0?'ok':'bad'}">${day>=0?'+':'−'}${mi(Math.abs(day),s.ccy)}</b></div><div><small>Plus-value latente</small><b class="num ${pl>=0?'ok':'bad'}">${pl>=0?'+':'−'}${mi(Math.abs(pl),s.ccy)}</b></div></div>
+  ${tbar('tpos')}<div id="tb-tpos">${tposList()}</div>`}
+function tposRows(){const s=curCT();return s?titRows([s]).map(x=>({x,c:[x.n,Math.round(x.qty*100)/100,fpxn(x),x.q.pct.toFixed(2),Math.round(x.vN),(x.pnl*100).toFixed(1)]})):[]}
+const fpxn=x=>Math.round(x.q.price*100)/100;
+function tposList(){const R=tposRows().filter(r=>tmatch('tpos',r.c));
+  return `<div class="list mt tpl">${R.map(({x})=>`<div class="tpr"><button class="tpm" data-act="titre" data-id="${esc(x.n)}"><span class="c1"><b>${esc(x.n)}</b><i>${nf(x.qty,x.qty<100?2:0)} × ${fpx(x.q.price,x.t)} <em class="${x.q.pct>=0?'ok':'bad'}">${x.q.pct>=0?'▲':'▼'} ${nf(Math.abs(x.q.pct),2)} %</em></i></span><span class="r"><b class="num">${dv(x.vN,x.s.ccy)}</b><i class="${x.pnl>=0?'ok':'bad'}">${sgn(x.pnl)}${nf(Math.abs(x.pnl)*100,1)} %</i></span></button>
+    <span class="tpb"><button class="chip" data-act="t-ord" data-id="${esc(x.n)}" data-s="B">Acheter</button><button class="chip" data-act="t-ord" data-id="${esc(x.n)}" data-s="S">Vendre</button></span></div>`).join('')||'<div class="sub pad">Aucune position.</div>'}</div>`}
+const newOrd=(n,side)=>({sub:null,n:n||'',side:side||'B',qty:'',type:'M',px:'',val:'Jour',step:1,done:null});
+function ordCalc(){const o=S.torder,s=o.sub?subById(o.sub):curCT(),q=o.n&&TCAT[o.n]?quote(o.n):null,t=o.n?tinfo(o.n):null,qty=Math.floor(numIn(o.qty)),px=numIn(o.px),ref=o.type==='M'?(q?q.price:0):px;
+  if(!s||!q)return {s,q,t,qty,ok:false};
+  const fxr=FX[t.ccy]/FX[s.ccy],val=qty*ref*fxr,fee=qty?ordFee(val):0,tot=o.side==='B'?val+fee:val-fee,cav=mainCav(s.acc),held=(titRows([s]).find(x=>x.n===o.n)||{qty:0}).qty;let err='';
+  if(!qty)err='';else if(o.type!=='M'&&!(px>0))err='Indiquez un prix.';
+  else if(o.side==='B'&&tot>avail(cav))err='Liquidités insuffisantes sur '+subName(cav)+' (disponible '+mi(avail(cav),cav.ccy)+').';
+  else if(o.side==='S'&&qty>Math.floor(held))err='Vous détenez '+Math.floor(held)+' titre'+(held>=2?'s':'')+' seulement.';
+  else if(isMandT(s.acc.tit)&&o.side==='B'&&val>TIT[s.acc.tit].cap.op*5)err='Au-delà de la limite d’ordre du mandat.';
+  return {s,q,t,qty,px,ref,val,fee,tot,cav,held,err,ok:qty>0&&!err&&(o.type==='M'||px>0)}}
+function ordScreen(){const o=S.torder||(S.torder=newOrd()),c=ordCalc(),L=tradeCTs(),names=Object.keys(TCAT).sort((a,b)=>a.localeCompare(b,'fr'));
+  if(o.done){const d=o.done;return `${head('Espace trading','Ordre')}<div class="done"><div class="ck ${d.status==='wait'?'w':''}">${ic('chk',26)}</div><h2 class="num" style="font-size:26px;margin:0">${d.status==='done'?'Ordre exécuté':d.status==='wait'?'Envoyé pour validation':'Ordre enregistré'}</h2>
+    <p class="sub">${d.side==='B'?'Achat':'Vente'} de ${d.qty} ${esc(d.n)} · ${ORDT[d.type].toLowerCase()}${d.type!=='M'?' à '+nf(d.px,2):''}</p><p class="sub">${d.status==='done'?'Exécuté au cours de '+nf(d.ex,2)+'. Un avis d’opéré est disponible.':d.status==='wait'?cosig(d.tit)+' doit signer avant la transmission au marché.':'Transmis au marché, valable : '+d.val.toLowerCase()+'.'}</p>
+    <div class="row mt2" style="justify-content:center;gap:8px"><button class="btn alt" data-act="t-new">Nouvel ordre</button><button class="btn" data-act="t-open">Suivre mes ordres</button></div></div>`}
+  if(o.step===2&&c.ok)return `${head('Espace trading','Confirmer l’ordre',`<button class="back" data-act="t-edit">${ic('back',16)} Modifier</button>`)}
+   <div class="card recap mt"><dl><dt>Sens</dt><dd><b>${o.side==='B'?'Achat':'Vente'}</b></dd><dt>Valeur</dt><dd>${esc(o.n)}<br><span class="sub">${c.t.isin} · ${c.t.place}</span></dd><dt>Quantité</dt><dd>${c.qty}</dd><dt>Type</dt><dd>${ORDT[o.type]}${o.type!=='M'?' · '+nf(c.px,2)+' '+c.t.ccy:''}</dd><dt>Validité</dt><dd>${o.val}</dd>
+   <dt>Montant estimé</dt><dd class="num">${dv(c.val,c.s.ccy,2)}</dd><dt>Courtage estimé</dt><dd>${mi(c.fee,c.s.ccy)}</dd><dt>Total ${o.side==='B'?'à débiter':'à créditer'}</dt><dd class="num" style="font-size:20px">${dv(c.tot,c.s.ccy,2)}</dd><dt>Compte</dt><dd>${esc(TIT[c.s.acc.tit].name)}<br><span class="sub">${esc(subName(c.s))}</span></dd>${ordNeedsSign(c)?`<dt>Validation</dt><dd>${ordSignTxt(c)}</dd>`:''}</dl></div>
+   <p class="sub mt">Montants estimés au dernier cours connu ; l’exécution peut différer pour un ordre au marché.</p><div class="sticky">${bioBtn('t-ok','Passer l’ordre')}</div>`;
+  const cts=L;
+  return `${head('Espace trading','Nouvel ordre')}
+  ${cts.length>1?`<label class="f">Compte-titres<select id="tosub">${cts.map(x=>`<option value="${x.id}" ${c.s&&x.id===c.s.id?'selected':''}>${esc(TIT[x.acc.tit].name)} · ${esc(subName(x))}</option>`).join('')}</select></label>`:''}
+  <label class="f">Valeur<select id="tonom"><option value="">Choisir une valeur…</option>${names.map(n=>`<option ${o.n===n?'selected':''}>${esc(n)}</option>`).join('')}</select></label>
+  ${c.q?`<div class="tq"><b class="num">${fpx(c.q.price,c.t)}</b><span class="${c.q.pct>=0?'ok':'bad'}">${c.q.pct>=0?'▲':'▼'} ${nf(Math.abs(c.q.pct),2)} %</span><small>${c.t.place} · ${c.t.ccy}${c.held?' · vous en détenez '+nf(c.held,c.held<100?2:0):''}</small></div>`:''}
+  <div class="tabs s" role="tablist" aria-label="Sens"><button role="tab" aria-selected="${o.side==='B'}" data-act="t-side" data-id="B">Acheter</button><button role="tab" aria-selected="${o.side==='S'}" data-act="t-side" data-id="S">Vendre</button></div>
+  <label class="f">Quantité<input class="in" id="toqty" inputmode="numeric" value="${esc(o.qty)}" placeholder="0"></label>
+  <div class="tabs s scrollt" role="tablist" aria-label="Type d’ordre" style="grid-template-columns:repeat(3,minmax(0,1fr))">${Object.keys(ORDT).map(k=>`<button role="tab" aria-selected="${o.type===k}" data-act="t-type" data-id="${k}">${{M:'Marché',L:'Limite',S:'Seuil'}[k]}</button>`).join('')}</div>
+  ${o.type!=='M'?`<label class="f">${o.type==='L'?'Prix limite':'Seuil de déclenchement'} (${c.t?c.t.ccy:'devise'})<input class="in" id="topx" inputmode="decimal" value="${esc(o.px)}" placeholder="${c.q?nf(c.q.price,2):'0'}"></label>`:''}
+  <label class="f">Validité<select id="toval">${['Jour','31 déc.','Jusqu’à annulation'].map(v=>`<option ${o.val===v?'selected':''}>${v}</option>`).join('')}</select></label>
+  <div class="card mt" id="tdet">${ordDetail()}</div>
+  <div class="sticky" id="tcta"><button class="btn block" data-act="t-next" ${c.ok?'':'disabled'}>Continuer</button></div>`}
+function ordDetail(){const o=S.torder,c=ordCalc();if(!c.q)return '<div class="sub">Choisissez une valeur pour estimer l’ordre.</div>';
+  return `<dl class="kv"><dt>Montant estimé</dt><dd class="num">${c.qty?dv(c.val,c.s.ccy,2):'—'}</dd><dt>Courtage estimé</dt><dd>${c.qty?mi(c.fee,c.s.ccy)+' (0,35 %, minimum 8 €)':'—'}</dd><dt>${o.side==='B'?'Liquidités disponibles':'Titres détenus'}</dt><dd>${o.side==='B'?mi(avail(c.cav),c.cav.ccy):nf(Math.floor(c.held))}</dd></dl>${c.err?`<div class="err" style="margin-top:6px">${c.err}</div>`:''}`}
+const ordNeedsSign=c=>c.s.acc.tit==='hold'||(isMandT(c.s.acc.tit)&&c.val>5000);
+const ordSignTxt=c=>c.s.acc.tit==='hold'?'2 signatures':'Signature conjointe de '+cosig(c.s.acc.tit);
+function ordExec(){const o=S.torder,c=ordCalc(),wait=ordNeedsSign(c),r={id:'o'+Date.now(),sub:c.s.id,n:o.n,side:o.side,qty:c.qty,type:o.type,px:o.type==='M'?+c.q.price.toFixed(2):c.px,val:o.val,status:wait?'wait':o.type==='M'?'done':'open',at:'18 déc.',tit:c.s.acc.tit};
+  if(r.status==='done'){r.ex=+c.q.price.toFixed(2);X.ops.push(['18 déc.',c.s.acc.tit,(o.side==='B'?'Achat ':'Vente ')+c.qty+' '+o.n+' · ordre',o.side==='B'?-c.tot:c.tot,c.s.ccy,c.cav.id]);}
+  S.orders.unshift(r);o.done={...r}}
+function tordsScreen(){const L=S.orders.filter(r=>inScope(subById(r.sub).acc.tit)),tab=S.tordTab,R=L.filter(r=>tab==='open'?(r.status==='open'||r.status==='wait'):(r.status==='done'||r.status==='cancel'));
+  return `${head('Espace trading','Ordres')}<div class="tabs" role="tablist"><button role="tab" aria-selected="${tab==='open'}" data-act="t-tab" data-id="open">En cours · ${L.filter(r=>r.status==='open'||r.status==='wait').length}</button><button role="tab" aria-selected="${tab!=='open'}" data-act="t-tab" data-id="hist">Historique</button></div>
+  <div class="list tpl">${R.map(r=>`<button class="tpm tor" data-act="t-detail" data-id="${r.id}"><span class="c1"><b><i class="sd ${r.side}">${r.side==='B'?'Achat':'Vente'}</i> ${r.qty} ${esc(r.n)}</b><i>${ORDT[r.type]}${r.type!=='M'?' · '+nf(r.px,2):''} · ${r.val} · ${r.at}</i></span><span class="chip ${ordStat[r.status][1]}">${ordStat[r.status][0]}</span></button>`).join('')||'<div class="sub pad">Aucun ordre.</div>'}</div>`}
+function tdetSheet(){const r=S.orders.find(x=>x.id===S.tdet);if(!r)return '';const s=subById(r.sub),open=r.status==='open';
+  return `<div class="scrim" data-act="close"><div class="sheet" role="dialog" aria-label="Détail de l’ordre" data-stop><h3>${r.side==='B'?'Achat':'Vente'} de ${r.qty} ${esc(r.n)}</h3><div class="row"><span class="sub">${r.at}</span><span class="chip ${ordStat[r.status][1]}">${ordStat[r.status][0]}</span></div>
+  <dl class="kv"><dt>Type</dt><dd>${ORDT[r.type]}${r.type!=='M'?' · '+nf(r.px,2)+' '+tinfo(r.n).ccy:''}</dd><dt>Validité</dt><dd>${r.val}</dd>${r.ex?`<dt>Cours d’exécution</dt><dd>${nf(r.ex,2)}</dd>`:''}<dt>Compte</dt><dd>${esc(TIT[s.acc.tit].name)}<br><span class="sub">${esc(subName(s))}</span></dd></dl>
+  ${open?`<label class="f">Quantité<input class="in" id="tdq" inputmode="numeric" value="${r.qty}"></label>${r.type!=='M'?`<label class="f">Prix<input class="in" id="tdp" inputmode="decimal" value="${r.px}"></label>`:''}<div class="acts2"><button class="btn" data-act="t-save">Modifier l’ordre</button><button class="btn alt" data-act="t-cancel">Annuler l’ordre</button></div>`:r.status==='done'?`<button class="btn block" data-act="t-avis">Voir l’avis d’opéré</button>`:''}</div></div>`}
+
+/* ——— Rendez-vous, notifications, rapport de gestion, profil, crédit ——— */
+/* — Prise de rendez-vous — */
+const RDVM={agence:['En agence','Paris 8e, avenue Haussmann'],visio:['En visioconférence','Lien envoyé par e-mail'],tel:['Par téléphone','Votre banquier vous appelle'],rappel:['Être rappelé rapidement','Dans la journée']};
+const RDVMO=['Point patrimonial','Arbitrage ou allocation','Crédit','Transmission, succession','Autre sujet'];
+const RDVW={banquier:['Claire Vasseur','Banquier privé'],gerant:['Julien Roche','Gérant sous mandat']};
+S.rdvs=[];S.rdv=null;
+const newRdv=()=>({mode:'',motif:RDVMO[0],who:'banquier',day:'',hour:'',win:'Dans l’heure',tel:'+33 6 12 34 56 78',done:null});
+function rdvDays(){const L=[];let d=new Date(TODAY);while(L.length<6){d=new Date(d.getTime()+864e5);if(d.getDay()===0||d.getDay()===6)continue;L.push({iso:d.toISOString().slice(0,10),l:['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'][d.getDay()]+' '+d.getDate()+' '+MN[d.getMonth()]})}return L}
+const rdvHours=iso=>{const H=[];for(let h=9;h<18;h++)for(const m of ['00','30'])H.push(String(h).padStart(2,'0')+':'+m);return H.map(t=>({t,off:hashId(iso+t)%4===0}))};
+function rdvScreen(){const r=S.rdv||(S.rdv=newRdv());
+  if(r.done){const d=r.done;return `${head('Rendez-vous','Rendez-vous')}<div class="done"><div class="ck">${ic('chk',26)}</div><h2 class="num" style="font-size:26px;margin:0">${d.mode==='rappel'?'Demande de rappel envoyée':'Rendez-vous confirmé'}</h2><p class="sub">${esc(d.sum)}</p><p class="sub">${d.mode==='rappel'?'Votre banquier vous rappelle '+d.win.toLowerCase()+' au '+esc(d.tel)+'.':'Une confirmation vous est envoyée par e-mail.'}</p>
+    <div class="row mt2" style="justify-content:center;gap:8px;flex-wrap:wrap">${d.mode==='rappel'?'':'<button class="btn alt" data-act="rdv-ics">Ajouter à mon agenda</button>'}<button class="btn" data-act="rdv-new">Terminer</button></div></div>`}
+  const mine=S.rdvs.length?`<div class="card mt"><h2>Mes rendez-vous · ${S.rdvs.length}</h2><div class="ops">${S.rdvs.map(x=>`<div class="op"><span style="min-width:0"><div class="t">${esc(x.sum)}</div><div class="s">${esc(x.motif)} · ${esc(RDVW[x.who][0])}</div></span><button class="chip" data-act="rdv-del" data-id="${x.id}">Annuler</button></div>`).join('')}</div></div>`:'';
+  if(!r.mode)return `${head('Votre banquier','Prendre rendez-vous')}${mine}<div class="opts" style="margin-top:10px">${Object.keys(RDVM).map(k=>`<button class="pick" data-act="rdv-mode" data-id="${k}"><span style="display:flex;gap:12px;align-items:center"><span class="spi">${ic({agence:'pat',visio:'film',tel:'user',rappel:'bell'}[k],18)}</span><span><div class="t" style="font-weight:600">${RDVM[k][0]}</div><div class="s sub">${RDVM[k][1]}</div></span></span></button>`).join('')}</div>`;
+  const days=rdvDays(),hrs=r.day?rdvHours(r.day):[],okSlot=r.mode==='rappel'||(r.day&&r.hour);
+  return `${head('Votre banquier',RDVM[r.mode][0],`<button class="back" data-act="rdv-back">${ic('back',16)} Modes de rendez-vous</button>`)}
+  <label class="f">Motif<select id="rdvmo">${RDVMO.map(m=>`<option ${r.motif===m?'selected':''}>${m}</option>`).join('')}</select></label>
+  <label class="f">Avec<select id="rdvwho">${Object.keys(RDVW).map(k=>`<option value="${k}" ${r.who===k?'selected':''}>${RDVW[k][0]} · ${RDVW[k][1]}</option>`).join('')}</select></label>
+  ${r.mode==='rappel'?`<label class="f">Quand<select id="rdvwin">${['Dans l’heure','Cet après-midi','Demain matin'].map(w=>`<option ${r.win===w?'selected':''}>${w}</option>`).join('')}</select></label><label class="f">Numéro à rappeler<input class="in" id="rdvtel" value="${esc(r.tel)}"></label>`
+  :`<div class="f"><span>Jour</span><div class="sugg" style="margin-top:6px">${days.map(d=>`<button class="chip" aria-pressed="${r.day===d.iso}" data-act="rdv-day" data-id="${d.iso}">${d.l}</button>`).join('')}</div></div>
+  ${r.day?`<div class="f"><span>Créneau</span><div class="slots">${hrs.map(h=>`<button class="chip" ${h.off?'disabled':''} aria-pressed="${r.hour===h.t}" data-act="rdv-hour" data-id="${h.t}">${h.t}</button>`).join('')}</div></div>`:''}`}
+  ${r.mode==='agence'?'<p class="sub">Agence de Paris 8e · 12 avenue Haussmann. Durée prévue : 45 minutes.</p>':r.mode==='visio'?'<p class="sub">Un lien de visioconférence vous est envoyé avec la confirmation. Durée prévue : 30 minutes.</p>':r.mode==='tel'?'<p class="sub">Votre banquier vous appelle au '+esc(r.tel)+'. Durée prévue : 20 minutes.</p>':''}
+  <div class="sticky"><button class="btn block" data-act="rdv-ok" ${okSlot?'':'disabled'}>${r.mode==='rappel'?'Demander à être rappelé':'Confirmer le rendez-vous'}</button></div>`}
+function rdvSave(){const r=S.rdv,d=r.day?rdvDays().find(x=>x.iso===r.day):null,sum=r.mode==='rappel'?'Rappel '+r.win.toLowerCase():RDVM[r.mode][0]+' · '+d.l+' à '+r.hour;
+  const rec={id:'r'+Date.now(),mode:r.mode,motif:r.motif,who:r.who,day:r.day,hour:r.hour,win:r.win,tel:r.tel,sum};S.rdvs.push(rec);r.done=rec}
+function rdvIcs(rec){const d=(rec.day||'').replace(/-/g,''),h=(rec.hour||'10:00').replace(':','')+'00',e=String(+(rec.hour||'10:00').slice(0,2)+1).padStart(2,'0')+(rec.hour||'10:00').slice(3)+'00';
+  return new Blob(['BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Agence privee//FR\r\nBEGIN:VEVENT\r\nUID:'+rec.id+'@agence-privee\r\nDTSTART:'+d+'T'+h+'\r\nDTEND:'+d+'T'+e+'\r\nSUMMARY:Rendez-vous Agence privée · '+rec.motif+'\r\nLOCATION:'+RDVM[rec.mode][1]+'\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n'],{type:'text/calendar'})}
+/* — Page notifications : historique et préférences — */
+const NPT=[['msg','Messages'],['doc','Documents'],['cash','Argent reçu'],['ost','Opérations sur titres'],['sign','Signatures'],['rdv','Rendez-vous'],['evt','Événements et replays']];
+S.npref={};try{S.npref=JSON.parse(localStorage.getItem('agence.npref')||'{}')}catch(e){}
+const npGet=(t,c)=>{const v=S.npref[t+'.'+c];return v===undefined?(c==='push'||(c==='mail'&&t!=='sign'&&t!=='cash')&&c!=='sms'&&t!=='evt'):v};
+const npMust=(t,c)=>t==='sign'&&c==='push';
+const npSave=()=>{try{localStorage.setItem('agence.npref',JSON.stringify(S.npref))}catch(e){}};
+S.nptab='hist';S.npf='all';
+function notifsScreen(){const tab=S.nptab,L=notifs(true),f=S.npf,list=L.filter(n=>f==='all'||n.t===f),u=L.filter(n=>n.unread).length;
+  return `${head('Votre activité','Notifications')}
+  <div class="tabs" role="tablist"><button role="tab" aria-selected="${tab==='hist'}" data-act="np-tab" data-id="hist">Historique${u?' · '+u:''}</button><button role="tab" aria-selected="${tab==='pref'}" data-act="np-tab" data-id="pref">Préférences</button></div>
+  ${tab==='hist'?`<div class="row" style="margin:6px 0"><div class="sugg">${['all',...Object.keys(NT)].filter(t=>t==='all'||L.some(n=>n.t===t)).map(t=>`<button class="chip" aria-pressed="${f===t}" data-act="np-f" data-id="${t}">${t==='all'?'Tout':NT[t][0]} · ${t==='all'?L.length:L.filter(n=>n.t===t).length}</button>`).join('')}</div></div>${u?'<div style="text-align:right"><button class="lnk" data-act="notif-all">Tout marquer comme lu</button></div>':''}
+   <div class="ops">${list.map(n=>`<button class="op nt" data-act="notif-go" data-id="${esc(n.id)}"><span class="ico2">${ic(NT[n.t][1],16)}</span><span style="min-width:0;flex:1;text-align:left"><div class="t" style="${n.unread?'font-weight:600':''}">${n.unread?'<span class="ud on" style="display:inline-block;margin-right:6px"></span>':''}${esc(n.title)}</div><div class="s">${esc(n.sub)}</div></span><span class="s" style="white-space:nowrap;align-self:flex-start">${esc(n.when)}</span></button>`).join('')||'<div class="sub pad">Aucune notification.</div>'}</div>`
+  :`<p class="sub mt">Choisissez comment être prévenu pour chaque type de notification.</p>
+   <div class="card nprefs"><div class="npr nph"><span></span>${['Push','E-mail','SMS'].map(c=>`<b>${c}</b>`).join('')}</div>${NPT.map(([t,l])=>`<div class="npr"><span>${l}</span>${['push','mail','sms'].map(c=>`<button class="sw" role="switch" aria-checked="${npGet(t,c)||npMust(t,c)}" ${npMust(t,c)?'disabled title="Obligatoire pour sécuriser vos opérations"':''} data-act="np-sw" data-id="${t}.${c}" aria-label="${l} par ${c}"><i></i></button>`).join('')}</div>`).join('')}</div>
+   <div class="card mt"><div class="row"><span><b>Ne pas déranger</b><div class="s sub">Pas de push entre 22 h et 7 h, sauf signatures</div></span><button class="sw" role="switch" aria-checked="${npGet('dnd','push')}" data-act="np-sw" data-id="dnd.push" aria-label="Ne pas déranger"><i></i></button></div></div>
+   <p class="sub mt">Les signatures restent notifiées par push : elles sécurisent vos opérations.</p>`}`}
+/* — Rapport de gestion éditable (niveau portefeuille) — */
+const RPERIODS={T4:['4e trimestre 2026','1 oct. 2026 – 18 déc. 2026','3M'],A:['Année 2026','1 janv. 2026 – 18 déc. 2026','12M'],M12:['12 derniers mois','18 déc. 2025 – 18 déc. 2026','12M'],C:['Période personnalisée','','3M']};
+const RSEC=[['syn','Synthèse'],['perf','Performance'],['rep','Répartition des actifs'],['mvt','Principaux mouvements'],['fee','Frais'],['com','Commentaire du gérant']];
+S.rap=null;
+const newRap=(tit,acc)=>({per:'T4',from:'2026-10-01',to:'2026-12-18',tit:tit||'all',acc:acc||'',sec:{syn:1,perf:1,rep:1,mvt:1,fee:1,com:1},bench:'f-equ',step:1,cmp:1});
+function rapScope(r){return ACC.filter(a=>(r.tit==='all'?!isMandT(a.tit):a.tit===r.tit)&&(!r.acc||a.id===r.acc))}
+function rapData(r){const A=rapScope(r),R=rowsOf(A),inv=invOf(R),net=R.reduce((t,s)=>t+eur(s),0),pk=RPERIODS[r.per][2],pts=minePts(inv.length?inv:R.filter(isInv),pk),pf=inv.length?pts[pts.length-1]-100:0,
+  bn=r.bench?benchById(r.bench):null,bp=bn?benchPct(bn,pk):null,L=linesOf(R),T=L.reduce((t,x)=>t+x.v,0)||1,w=weightsL(L,'classe').slice(0,5),
+  ops=opsAll().filter(o=>A.some(a=>a.tit===o[1])&&subById(o[5])&&A.some(a=>a.id===subById(o[5]).acc.id)&&!isFutOp(o)).sort((x,y)=>Math.abs(y[3])-Math.abs(x[3])).slice(0,6),
+  fee=Math.round(net*.006*(pk==='3M'?.25:1)),brk=Math.round(net*.0004);
+  return {A,R,net,pf,bn,bp,w,T,ops,fee,brk,pk}}
+const rapTitle=r=>RPERIODS[r.per][0]+' · '+(r.tit==='all'?'Toute la relation':TIT[r.tit].name)+(r.acc?' · '+(ACC.find(a=>a.id===r.acc)||{}).label:'');
+function rapLines(r){const d=rapData(r),L=['Période : '+(r.per==='C'?fmtD(r.from)+' – '+fmtD(r.to):RPERIODS[r.per][1]),'Périmètre : '+(r.tit==='all'?'Toute la relation':TIT[r.tit].name),'Devise : '+CUR,''];
+  if(r.sec.syn)L.push('SYNTHESE','Valorisation au 18 déc. 2026 : '+nf(d.net,0)+' '+CUR,'Nombre de comptes : '+d.A.length,'');
+  if(r.sec.perf){L.push('PERFORMANCE','Portefeuille : '+pctTxt(d.pf)+(d.bn?'  |  '+d.bn.n+' : '+pctTxt(d.bp):''),'Performances simulées à titre illustratif.','')}
+  if(r.sec.rep){L.push('REPARTITION DES ACTIFS');d.w.forEach(x=>L.push('  '+x.k+' : '+nf(x.v/d.T*100,1)+' %'));L.push('')}
+  if(r.sec.mvt){L.push('PRINCIPAUX MOUVEMENTS');d.ops.forEach(o=>L.push('  '+o[0]+' · '+o[2].slice(0,46)+' : '+nf(o[3],0)+' '+o[4]));L.push('')}
+  if(r.sec.fee)L.push('FRAIS','  Gestion : '+nf(d.fee,0)+' '+CUR,'  Courtage et droits de garde : '+nf(d.brk,0)+' '+CUR,'');
+  if(r.sec.com)L.push('COMMENTAIRE DU GERANT','  '+(d.pf>=0?'Le portefeuille progresse sur la période.':'Le portefeuille recule sur la période.'),'  Nous maintenons une allocation diversifiée et prudente.','  Julien Roche, gérant sous mandat');
+  return L}
+function rapScreen(){const r=S.rap||(S.rap=newRap());
+  if(r.step===2){const d=rapData(r);return `${head('Rapport de gestion','Aperçu',`<button class="back" data-act="rap-edit">${ic('back',16)} Modifier le rapport</button>`)}
+   <div class="docpage"><div class="dph"><b>Agence privée</b><span>Rapport de gestion</span></div><h2 style="font-family:var(--serif);font-weight:500;font-size:20px;margin:10px 0 2px">${esc(rapTitle(r))}</h2><div class="s sub">${r.per==='C'?fmtD(r.from)+' – '+fmtD(r.to):RPERIODS[r.per][1]} · en ${CUR}</div>
+   ${r.sec.syn?`<h3 class="rph">Synthèse</h3><div class="rpk"><div><small>Valorisation</small><b class="num">${money(d.net)}</b></div><div><small>Comptes</small><b class="num">${d.A.length}</b></div></div>`:''}
+   ${r.sec.perf?`<h3 class="rph">Performance</h3><div class="rpk"><div><small>Portefeuille</small><b class="num ${d.pf>=0?'ok':'bad'}">${pctTxt(d.pf)}</b></div>${d.bn?`<div><small>${esc(d.bn.n)}</small><b class="num">${pctTxt(d.bp)}</b></div>`:''}</div>`:''}
+   ${r.sec.rep?`<h3 class="rph">Répartition des actifs</h3><table class="dpt"><tbody>${d.w.map(x=>`<tr><td>${esc(x.k)}</td><td class="num">${nf(x.v/d.T*100,1)} %</td></tr>`).join('')}</tbody></table>`:''}
+   ${r.sec.mvt?`<h3 class="rph">Principaux mouvements</h3><table class="dpt"><tbody>${d.ops.map(o=>`<tr><td>${o[0]}</td><td>${esc(o[2])}</td><td class="num">${amtTxt(o)}</td></tr>`).join('')}</tbody></table>`:''}
+   ${r.sec.fee?`<h3 class="rph">Frais</h3><table class="dpt"><tbody><tr><td>Gestion</td><td class="num">${money(d.fee)}</td></tr><tr><td>Courtage et droits de garde</td><td class="num">${money(d.brk)}</td></tr></tbody></table>`:''}
+   ${r.sec.com?`<h3 class="rph">Commentaire du gérant</h3><p style="margin:4px 0;font-size:13px">${d.pf>=0?'Le portefeuille progresse sur la période.':'Le portefeuille recule sur la période.'} Nous maintenons une allocation diversifiée et prudente.</p><div class="s sub">Julien Roche, gérant sous mandat</div>`:''}
+   <p class="s sub" style="margin-top:10px">Performances et frais simulés · données fictives</p></div>
+   <div class="acts" style="grid-template-columns:repeat(3,minmax(0,1fr))"><button class="btn" data-act="rap-dl">${ic('dl',16)}PDF</button><button class="btn alt" data-act="rap-share">Envoyer</button><button class="btn alt" data-act="rap-save">${ic('doc',16)}Archiver</button></div>`}
+  const accs=ACC.filter(a=>r.tit==='all'?!isMandT(a.tit):a.tit===r.tit);
+  return `${head('Rapport de gestion','Éditer un rapport',r.back?`<button class="back" data-act="flow-back">${ic('back',16)} Retour</button>`:'')}
+  <label class="f">Période<select id="rpper">${Object.keys(RPERIODS).map(k=>`<option value="${k}" ${r.per===k?'selected':''}>${RPERIODS[k][0]}${RPERIODS[k][1]?' · '+RPERIODS[k][1]:''}</option>`).join('')}</select></label>
+  ${r.per==='C'?`<div class="row" style="gap:8px"><label class="f" style="flex:1">Du<input class="in" id="rpfrom" type="date" value="${r.from}"></label><label class="f" style="flex:1">Au<input class="in" id="rpto" type="date" value="${r.to}"></label></div>`:''}
+  <label class="f">Titulaire<select id="rptit"><option value="all">Toute la relation</option>${Object.keys(TIT).filter(k=>!isMandT(k)).map(k=>`<option value="${k}" ${r.tit===k?'selected':''}>${esc(TIT[k].name)}</option>`).join('')}</select></label>
+  ${r.tit!=='all'&&accs.length>1?`<label class="f">Compte<select id="rpacc"><option value="">Tous les comptes</option>${accs.map(a=>`<option value="${a.id}" ${r.acc===a.id?'selected':''}>${esc(a.label)} · ${a.num}</option>`).join('')}</select></label>`:''}
+  <div class="f"><span>Sections à inclure</span><div class="opts" style="grid-template-columns:1fr 1fr">${RSEC.map(([k,l])=>`<button class="pick" role="checkbox" aria-checked="${!!r.sec[k]}" data-act="rap-sec" data-id="${k}"><span class="t" style="font-weight:600">${l}</span></button>`).join('')}</div></div>
+  ${r.sec.perf?`<label class="f">Comparer à un benchmark<select id="rpbn"><option value="">Aucun</option><optgroup label="Nos formules">${BENCH.filter(b=>b.t==='f').map(b=>`<option value="${b.id}" ${r.bench===b.id?'selected':''}>${b.n}</option>`).join('')}</optgroup><optgroup label="Indices">${BENCH.filter(b=>b.t==='i').map(b=>`<option value="${b.id}" ${r.bench===b.id?'selected':''}>${b.n}</option>`).join('')}</optgroup></select></label>`:''}
+  <div class="sticky"><button class="btn block" data-act="rap-prev" ${Object.values(r.sec).some(Boolean)?'':'disabled'}>Voir l’aperçu</button></div>`}
+const amtTxt=o=>(o[3]>0?'+':'−')+nf(Math.abs(o[3]),0)+' '+(SYM[o[4]]||o[4]);
+/* — Profil client — */
+S.prof={email:'helene.delcourt@exemple.fr',mob:'+33 6 12 34 56 78',addr:'14 rue de la Pompe, 75116 Paris',lang:'Français',bio:true,dev:[{id:'d1',n:'Ce téléphone',s:'Connecté maintenant',cur:1},{id:'d2',n:'iPad de Hélène',s:'Dernière connexion le 11 déc.'}]};
+S.pedit=null;
+function profilScreen(){const p=S.prof,ac=ACC.filter(a=>!isMandT(a.tit)),tk=Object.keys(TIT).filter(k=>!isMandT(k));
+  return `${head('Votre compte','Profil client')}
+  <div class="card mt"><h2>Identité</h2><dl class="kv"><dt>Nom</dt><dd>Hélène Delcourt</dd><dt>Client depuis</dt><dd>2012</dd><dt>Banquier privé</dt><dd>Claire Vasseur</dd><dt>Rôles</dt><dd>Titulaire · Cotitulaire (compte joint) · Représentante de HM Participations SAS · Mandataire de Jean Delcourt</dd></dl></div>
+  <div class="card mt"><div class="row"><h2>Coordonnées</h2></div>${[['email','E-mail',p.email],['mob','Mobile',p.mob],['addr','Adresse',p.addr]].map(([k,l,v])=>`<div class="pf"><span><small>${l}</small><div>${esc(v)}</div></span><button class="chip" data-act="prof-edit" data-id="${k}">Modifier</button></div>`).join('')}<p class="sub" style="margin:8px 0 0">Toute modification est confirmée par ${'<span class="mm">Face ID</span><span class="wm">votre carte Digipass</span>'}.</p></div>
+  <div class="card mt"><h2>Préférences</h2><label class="f">Langue<select id="pflang">${['Français','English'].map(l=>`<option ${p.lang===l?'selected':''}>${l}</option>`).join('')}</select></label>
+   <label class="f">Titulaire affiché en premier<select id="pftit"><option value="">Par défaut (par valeur)</option>${tk.map(k=>`<option value="${k}" ${S.first.tit===k?'selected':''}>${esc(TIT[k].name)}</option>`).join('')}</select></label>
+   <label class="f">Compte affiché en premier<select id="pfacc"><option value="">Par défaut (par valeur)</option>${ac.map(a=>`<option value="${a.id}" ${S.first.acc===a.id?'selected':''}>${esc(TIT[a.tit].name)} · ${esc(a.label)}</option>`).join('')}</select></label>
+   <button class="item" data-act="goto" data-id="notifs" style="width:100%"><span class="l"><span class="t">Préférences de notification</span></span>${ic('chev',16)}</button></div>
+  <div class="card mt"><h2>Sécurité</h2><div class="row"><span><b>Biométrie</b><div class="s sub">Valider vos opérations avec Face ID</div></span><button class="sw" role="switch" aria-checked="${p.bio}" data-act="prof-bio" aria-label="Biométrie"><i></i></button></div>
+   <h3 style="margin:14px 0 4px;font-size:14px">Appareils connus</h3>${p.dev.map(d=>`<div class="pf"><span><div>${esc(d.n)}</div><small>${d.s}</small></span>${d.cur?'<span class="chip ok">Actuel</span>':`<button class="chip" data-act="prof-dev" data-id="${d.id}">Retirer</button>`}</div>`).join('')}</div>
+  <div class="card mt"><h2>Conformité</h2><div class="pf"><span><div>Justificatif de domicile</div><small>${S.conf?'En vérification':'À renouveler avant le 31 déc.'}</small></span><button class="chip" data-act="todo-thread" data-id="t4">${S.conf?'Voir':'Déposer'}</button></div></div>`}
+function profSheet(){const k=S.pedit,L={email:'E-mail',mob:'Mobile',addr:'Adresse'}[k];return `<div class="scrim" data-act="close"><div class="sheet" role="dialog" aria-label="Modifier" data-stop><h3>Modifier · ${L}</h3><label class="f">${L}<input class="in" id="pfval" value="${esc(S.prof[k])}" ${k==='email'?'type="email"':''}></label><p class="sub">Un code de confirmation est demandé avant d’enregistrer.</p><div class="row" style="gap:8px;margin-top:8px"><button class="btn" style="flex:1" data-act="prof-save"><span class="mm">Enregistrer avec Face ID</span><span class="wm">Enregistrer avec ma carte Digipass</span></button><button class="btn alt" data-act="close">Annuler</button></div></div></div>`}
+/* — Crédit : tableau d'amortissement et remboursement anticipé partiel — */
+const rateOf=s=>parseFloat(String(s.rate).replace(',','.'))||2;
+function startOf(s){const [j,m]=s.next.split(' '),i=MI.findIndex(x=>m.startsWith(x));let y=2026;if(new Date(y,i,+j)<=TODAY)y=2027;return new Date(y,i,+j)}
+function sched(s,rem,pay,n0){const r=rateOf(s)/1200,out=[],d0=startOf(s);rem=rem===undefined?-s.bal:rem;pay=pay||s.pay;let n=0;
+  while(rem>.5&&n<480&&(!n0||n<n0)){const d=new Date(d0.getFullYear(),d0.getMonth()+n,d0.getDate()),int=rem*r;let cap=pay-int,p=pay;if(n0&&n===n0-1||cap>=rem){cap=rem;p=cap+int}if(cap<=0){cap=Math.min(rem,1);p=cap+int}rem-=cap;n++;out.push({n,d,pay:p,int,cap,rest:Math.max(0,rem)})}
+  return out}
+const pmt=(P,r,n)=>r?P*r/(1-Math.pow(1+r,-n)):P/n;
+function loanSub(){return subById(S.lsub)}
+function amortScreen(){const s=loanSub();if(!s)return home();const R=sched(s),tot=R.reduce((t,x)=>t+x.int,0);
+  return `${flowHead('Crédit','Tableau d’amortissement','Retour').replace('data-act="flow-back"','data-act="loan-back" data-id="'+s.id+'"')}
+  <div class="hd"><div class="sub">${esc(subName(s))} · ${esc(s.rate)}</div><div class="big num bad" style="font-size:26px">${dv(s.bal,s.ccy)}</div><div class="s sub">capital restant dû</div></div>
+  <div class="kpis kp3" style="margin:10px 0"><div class="kpi"><div class="s">Mensualité</div><div class="v">${mi(s.pay,s.ccy)}</div></div><div class="kpi"><div class="s">Échéances restantes</div><div class="v">${R.length}</div></div><div class="kpi"><div class="s">Fin estimée</div><div class="v">${R.length?MFULL[R[R.length-1].d.getMonth()].slice(0,4)+'. '+R[R.length-1].d.getFullYear():'—'}</div></div></div>
+  <div class="row" style="margin:4px 0"><span class="sub">Intérêts restants : ${mi(tot,s.ccy)}</span><button class="btn alt" data-act="rb-go" data-id="${s.id}">Rembourser en partie</button></div>
+  ${tbar('amort')}<div id="tb-amort">${amortList()}</div>`}
+function amortRows(){const s=loanSub();return s?sched(s).map(x=>({x,c:[x.n,fmtD(x.d.toISOString().slice(0,10),1),Math.round(x.pay*100)/100,Math.round(x.cap*100)/100,Math.round(x.int*100)/100,Math.round(x.rest)]})):[]}
+function amortList(){const s=loanSub(),R=amortRows().filter(r=>tmatch('amort',r.c)),n=S.amN||12;
+  return `<div class="list mt at"><div class="th ath"><span>N°</span><span>Date</span><span>Capital</span><span>Intérêts</span><span>Restant dû</span></div>${R.slice(0,n).map(({x})=>`<div class="atr"><span>${x.n}</span><span>${fmtD(x.d.toISOString().slice(0,10))} ${x.d.getFullYear()}</span><span class="num">${nf(x.cap,0)}</span><span class="num">${nf(x.int,0)}</span><span class="num">${nf(x.rest,0)}</span></div>`).join('')||'<div class="sub pad">Aucune échéance.</div>'}</div>${n<R.length?`<button class="more" data-act="am-more">Afficher plus (${R.length-n} restantes)</button>`:`<div class="sub mt">${R.length} échéance${R.length>1?'s':''}</div>`}`}
+S.rb=null;
+ACC.forEach(a=>a.subs.filter(isDebt).forEach(s=>{const R=sched(s);if(R.length)s.end=String(R[R.length-1].d.getFullYear())})); // la fin affichée suit l'échéancier calculé
+function rbScreen(){const s=loanSub();if(!s)return home();const rb=S.rb||(S.rb={amt:'',mode:'duree',step:1,done:null}),rem=-s.bal,A=numIn(rb.amt),r=rateOf(s)/1200;
+  if(rb.done)return `${head('Crédit','Remboursement anticipé')}<div class="done"><div class="ck">${ic('chk',26)}</div><h2 class="num" style="font-size:26px;margin:0">Demande envoyée</h2><p class="sub">Remboursement de ${money(rb.done.amt,s.ccy)} · ${rb.done.mode==='duree'?'durée réduite':'mensualité réduite'}</p><p class="sub">Votre banquier étudie la demande et revient vers vous sous 2 jours ouvrés. Aucun montant n’est débité avant votre accord.</p><div class="row mt2" style="justify-content:center"><button class="btn" data-act="loan-back" data-id="${s.id}">Retour au crédit</button></div></div>`;
+  const ok=A>=1000&&A<=rem,base=sched(s),n0=base.length,i0=base.reduce((t,x)=>t+x.int,0);let after=null,pay2=s.pay,ind=0,save=0;
+  if(ok){ind=Math.min(A*r*6,A*.03);after=rb.mode==='duree'?sched(s,rem-A,s.pay):sched(s,rem-A,pmt(rem-A,r,n0),n0);pay2=rb.mode==='duree'?s.pay:pmt(rem-A,r,n0);save=i0-after.reduce((t,x)=>t+x.int,0)-ind}
+  return `${flowHead('Crédit','Rembourser en partie','Annuler').replace('data-act="flow-back"','data-act="loan-back" data-id="'+s.id+'"')}
+  <div class="sub mt">${esc(subName(s))} · capital restant dû ${mi(rem,s.ccy)} · ${esc(s.rate)}</div>
+  <label class="f">Montant à rembourser (${s.ccy})<input class="in" id="rbamt" inputmode="decimal" value="${esc(rb.amt)}" placeholder="Minimum 1 000"></label>
+  <div class="tabs s" role="tablist" aria-label="Effet"><button role="tab" aria-selected="${rb.mode==='duree'}" data-act="rb-mode" data-id="duree">Réduire la durée</button><button role="tab" aria-selected="${rb.mode==='mens'}" data-act="rb-mode" data-id="mens">Réduire la mensualité</button></div>
+  <div class="card mt" id="rbdet">${rbDetail(s,rb,ok,after,pay2,ind,save,n0)}</div>
+  <label class="f">Compte à débiter<select id="rbsrc">${subs.filter(x=>x.t==='cav'&&x.acc.id===s.acc.id).map(x=>`<option value="${x.id}">${esc(subName(x))} · ${mi(x.bal,x.ccy)}</option>`).join('')}</select></label>
+  <p class="sub">Indemnité de remboursement anticipé : au plus 6 mois d’intérêts ou 3 % du capital remboursé [HYPOTHÈSE]. Simulation non contractuelle.</p>
+  <div class="sticky" id="rbcta"><button class="btn block" data-act="rb-ok" ${ok?'':'disabled'}>Envoyer la demande au banquier</button></div>`}
+function rbDetail(s,rb,ok,after,pay2,ind,save,n0){if(!ok)return '<div class="sub">Saisissez un montant d’au moins 1 000 '+s.ccy+', dans la limite du capital restant dû.</div>';
+  const end=after.length?after[after.length-1].d:null;
+  return `<dl class="kv"><dt>Nouvelle mensualité</dt><dd>${mi(pay2,s.ccy)}</dd><dt>Échéances restantes</dt><dd>${after.length} (avant : ${n0})</dd><dt>Nouvelle fin</dt><dd>${end?MFULL[end.getMonth()]+' '+end.getFullYear():'—'}</dd><dt>Indemnité estimée</dt><dd>${mi(ind,s.ccy)}</dd><dt>Intérêts économisés</dt><dd>${mi(save+ind,s.ccy)}</dd><dt>Économie nette</dt><dd class="${save>=0?'ok':'bad'}"><b>${mi(save,s.ccy)}</b></dd></dl>`}
+function rbSend(){const s=loanSub(),rb=S.rb,n=new Date(),A=numIn(rb.amt),src=subById(document.getElementById('rbsrc').value);
+  THR.unshift({id:'t'+Date.now(),who:'Claire Vasseur',role:'Banquier privé',subj:'Remboursement anticipé partiel · '+subName(s),tit:s.acc.tit,acc:s.acc.id,unread:false,msgs:[{from:'me',d:'18 déc.',h:String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0'),t:'Demande de remboursement anticipé partiel de '+money(A,s.ccy)+' ('+(rb.mode==='duree'?'réduire la durée':'réduire la mensualité')+'), à prélever sur '+subName(src)+'. Merci de me confirmer les conditions.'}]});rb.done={amt:A,mode:rb.mode}}
+
 /* ——— En-tête, navigation ——— */
-const NOSCOPE=['ask','docv','fx','ostr','arb','refus','events','vir','ben','favs','thread','compose','titre','ribs','rib','reglages','sign','search'];
+const NOSCOPE=['rdv','notifs','rapport','profil','amort','rb','mhome','msign','thome','tord','tords','ask','docv','fx','ostr','arb','refus','events','vir','ben','favs','thread','compose','titre','ribs','rib','reglages','sign','search'];
 function head(hello,title,back){
   const sc=S.scope==='all'?{n:'Toute la relation',c:'#667579'}:{n:TIT[S.scope].name,c:TIT[S.scope].color};
-  return `<header class="top${NOSCOPE.includes(S.screen)?' noscope':''}"><div>${back||''}<div class="hello">${hello}</div><h1>${title}</h1></div>
-  <div class="row" style="gap:8px"><button class="sbar" data-act="goto" data-id="search" aria-label="Rechercher dans l’application">${ic('search',15)}<span>Rechercher dans l’application</span><kbd>/</kbd></button><button class="scope" data-act="scope" aria-haspopup="dialog" title="Changer de titulaire"><span class="dot" style="background:${sc.c}"></span><span>${sc.n}</span><b class="cu">${CUR}</b>▾</button><button class="ico" aria-label="Notifications${nbadge()?' : '+nbadge()+' non lue'+(nbadge()>1?'s':''):''}" data-act="notif">${ic('bell',16)}${nbadge()?`<b class="bdg">${nbadge()}</b>`:''}</button><button class="ico s-ico" aria-label="Rechercher" data-act="goto" data-id="search">${ic('search',16)}</button></div></header>`;
+  return `<header class="top${NOSCOPE.includes(S.screen)?' noscope':''}"><div>${back||''}<div class="hello">${hello}${spChip()}</div><h1>${title}</h1></div>
+  <div class="row" style="gap:8px"><button class="sbar" data-act="goto" data-id="search" aria-label="Rechercher dans l’application">${ic('search',15)}<span>Rechercher dans l’application</span><kbd>/</kbd></button><button class="scope" data-act="scope" aria-haspopup="dialog" title="Changer de titulaire"><span class="dot" style="background:${sc.c}"></span><span>${sc.n}</span><b class="cu">${CUR}</b>▾</button><button class="ico" aria-label="Notifications${nbadge()?' : '+nbadge()+' non lue'+(nbadge()>1?'s':''):''}" data-act="notif">${ic('bell',16)}${nbadge()?`<b class="bdg">${nbadge()}</b>`:''}</button><button class="ico s-ico" aria-label="Rechercher" data-act="goto" data-id="search">${ic('search',16)}</button></div></header>${mandStrip()}`;
 }
 const NAV=[['home','Accueil','home'],['pat','Patrimoine','pat'],['vir','Virer','vir'],['ops','Opérations','list'],['more','Plus','more']];
-const cur=()=>({compte:'pat',sign:'home',docs:'more',thread:'msg',compose:'msg',ben:'more',bens:'more',reglages:'more',ribs:'more',rib:'more',titre:'pat',favs:'vir',events:'more',fx:'vir',ostr:'pat',arb:'pat',refus:'home',ask:'more',docv:'more'}[S.screen]||S.screen);
+const cur=()=>S.space==='trade'?({titre:'thome'}[S.screen]||S.screen):({compte:'pat',sign:'home',docs:'more',thread:'msg',compose:'msg',ben:'more',bens:'more',reglages:'more',ribs:'more',rib:'more',titre:'pat',favs:'vir',events:'more',fx:'vir',ostr:'pat',arb:'pat',refus:'home',ask:'more',docv:'more',sign:S.space==='mand'?'msign':'home',rdv:'more',notifs:'more',rapport:'more',profil:'more',amort:'pat',rb:'pat'}[S.screen]||S.screen);
 const unread=()=>THR.filter(t=>t.unread).length;
 function rail(){
-  const sc=({compte:'pat',sign:'home',thread:'msg',compose:'msg',ben:'bens',titre:'pat',favs:'vir',fx:'vir',ostr:'pat',arb:'pat',refus:'home',ask:'home',docv:'docs'}[S.screen]||S.screen);
-  return `<nav class="rail" aria-label="Navigation"><div class="logo">Agence privée<small>Espace client</small></div>
-  ${[['home','Accueil','home',''],['pat','Patrimoine','pat',''],['vir','Virements','vir','V'],['ops','Opérations','list',''],['docs','Documents','doc',''],['bens','Bénéficiaires','user',''],['events','Live et replays','film',''],['msg','Messages','msg',''],['reglages','Réglages','sliders','']].map(([id,l,i,k])=>`<button class="n" data-act="nav" data-id="${id}" ${sc===id?'aria-current="page"':''}>${ic(i,18)}${l}${id==='msg'&&unread()?`<b class="bdg r">${unread()}</b>`:''}${k?`<kbd>${k}</kbd>`:''}</button>`).join('')}
+  const sc=({compte:'pat',sign:'home',thread:'msg',compose:'msg',ben:'bens',titre:'pat',favs:'vir',fx:'vir',ostr:'pat',arb:'pat',refus:'home',ask:'home',docv:'docs',rdv:'home',notifs:'home',rapport:'docs',profil:'reglages',amort:'pat',rb:'pat'}[S.screen]||S.screen);
+  const RL=RAILS[S.space];
+  return `<nav class="rail" aria-label="Navigation"><div class="logo">Agence privée<small>${S.space==='own'?'Espace client':S.space==='trade'?'Espace trading':'Espace mandataire'}</small></div>
+  <button class="n" data-act="space" style="margin-bottom:6px;opacity:.85">${ic(SPACES[S.space].i,18)}${SPACES[S.space].n} ▾</button>
+  ${(RL||[['home','Accueil','home',''],['pat','Patrimoine','pat',''],['vir','Virements','vir','V'],['ops','Opérations','list',''],['docs','Documents','doc',''],['bens','Bénéficiaires','user',''],['events','Live et replays','film',''],['msg','Messages','msg',''],['reglages','Réglages','sliders','']]).map(([id,l,i,k])=>`<button class="n" data-act="nav" data-id="${id}" ${sc===id?'aria-current="page"':''}>${ic(i,18)}${l}${id==='msg'&&unread()?`<b class="bdg r">${unread()}</b>`:''}${k?`<kbd>${k}</kbd>`:''}</button>`).join('')}
   <div class="banker"><span>Votre banquier privé</span>Claire Vasseur<span>Ligne directe · 09:00–18:00</span></div></nav>`;
 }
-function tabbar(){
-  return `<nav class="tabbar" aria-label="Navigation">${NAV.map(([id,l,i])=>`<button class="tab ${id==='vir'?'fab':''}" data-act="nav" data-id="${id}" ${cur()===id?'aria-current="page"':''}>${id==='vir'?`<span class="c">${ic(i,22)}</span>`:ic(i)}<span>${l}</span>${id==='msg'&&unread()?`<b class="bdg">${unread()}</b>`:''}</button>`).join('')}</nav>`;
+function tabbar(){const N=NAVS[S.space]||NAV;
+  return `<nav class="tabbar" aria-label="Navigation" style="grid-template-columns:repeat(${N.length},1fr)">${N.map(([id,l,i])=>`<button class="tab ${id==='vir'||id==='tord'?'fab':''}" data-act="nav" data-id="${id}" ${cur()===id?'aria-current="page"':''}>${id==='vir'||id==='tord'?`<span class="c">${ic(i,22)}</span>`:ic(i)}<span>${l}</span>${id==='msg'&&unread()?`<b class="bdg">${unread()}</b>`:''}${id==='msign'&&pendOthers().length?`<b class="bdg">${pendOthers().length}</b>`:''}</button>`).join('')}</nav>`;
 }
 
 /* ——— Patrimoine ——— */
@@ -1802,7 +2073,7 @@ function patBody(){
   const pts=series(net,S.rng),mn=Math.min(...pts),mx=Math.max(...pts),X=i=>i/(pts.length-1)*300,Y=v=>84-(v-mn)/((mx-mn)||1)*72;
   const line=pts.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join(' '),dl=net-pts[0],sg=dl>=0?'+':'−';
   const accN=new Set(R.map(s=>s.acc.id)).size,titN=new Set(R.map(s=>s.acc.tit)).size;
-  const sel=ACC.find(a=>a.id===S.acc&&(S.scope==='all'||a.tit===S.scope))||scoped()[0],selA=ACC.find(a=>a.id===S.acc);
+  const sel=ACC.find(a=>a.id===S.acc&&inScope(a.tit))||scoped()[0],selA=ACC.find(a=>a.id===S.acc);
   /* liste : hiérarchie ou regroupement à plat */
   let list='';
   if(S.group==='tit'){
@@ -1876,7 +2147,7 @@ function subCard(s){
     <div class="alloc" aria-hidden="true">${Object.entries(by).map(([c,w])=>`<i style="flex:${w};background:${CLS[c]}"></i>`).join('')}</div></div>`;
 }
 const subSeries=(T,r,f)=>{const typ=f?(isDebt(f)?'loan':isCash(f)?'cash':'inv'):'inv',pc={loan:{'1M':-.6,'3M':-1.8,'12M':-7,'5A':-30},cash:{'1M':.3,'3M':.6,'12M':1.2,'5A':4},inv:{'1M':.6,'3M':1.1,'12M':1.8,'5A':14.2}}[typ][r];return series(T,r,pc,f?f.id:'cpt')};
-function perfCard(list,f,acc){const T=list.reduce((t,s)=>t+eur(s),0),r=S.rng,pts=subSeries(T,r,f),dl=T-pts[0],sg=dl>=0?'+':'−',inv=list.filter(s=>isInv(s)&&POS[s.id]),R=titRows(inv),cost=R.reduce((t,x)=>t+x.vC/(1+x.pnl),0),tot=R.reduce((t,x)=>t+x.vC,0),tp=cost?tot/cost-1:null,best=R.slice().sort((a,b)=>b.pnl-a.pnl)[0],worst=R.slice().sort((a,b)=>a.pnl-b.pnl)[0],lbl=f&&isDebt(f)?'Capital restant dû':f&&isCash(f)?'Solde':'Valorisation';
+function perfCard(list,f,acc){if(S.space==='mand')return '';const T=list.reduce((t,s)=>t+eur(s),0),r=S.rng,pts=subSeries(T,r,f),dl=T-pts[0],sg=dl>=0?'+':'−',inv=list.filter(s=>isInv(s)&&POS[s.id]),R=titRows(inv),cost=R.reduce((t,x)=>t+x.vC/(1+x.pnl),0),tot=R.reduce((t,x)=>t+x.vC,0),tp=cost?tot/cost-1:null,best=R.slice().sort((a,b)=>b.pnl-a.pnl)[0],worst=R.slice().sort((a,b)=>a.pnl-b.pnl)[0],lbl=f&&isDebt(f)?'Capital restant dû':f&&isCash(f)?'Solde':'Valorisation';
   if(S.pbench==='bench'&&inv.length)return `<div class="card mt2"><div class="row"><h2>Performance</h2></div>${pbTabs(inv,'Performance')}${benchPanel(inv)}</div>`;
   return `<div class="card mt2"><div class="row"><h2>${f&&!isInv(f)?'Évolution':'Performance'}</h2></div>${pbTabs(inv,'Performance')}
    <div class="pperf ${dl>=0?'ok':'bad'}">${sg}${nf(Math.abs(dl/(pts[0]||1)*100),1)} %<small>sur ${RLAB[r]}</small></div>
@@ -1901,7 +2172,7 @@ const GROUPS=a=>[['Liquidités',isCash,'#2F7A6E'],['Titres et contrats',isInv,'#
 const sTabList=f=>[...(isInv(f)&&POS[f.id]?[['tit','Titres']]:[]),['ops','Opérations'],['ana','Analyse']];
 const sTab=f=>{const L=sTabList(f);return L.some(x=>x[0]===S.stab)?S.stab:L[0][0]};
 function subPage(a,f,embedded){const t=TIT[a.tit],tabs=sTabList(f),cur=sTab(f),sp=SUBT[f.t];
-  const acts=f.t==='cav'?`<button class="btn" data-act="vir-from" data-id="${f.id}">${ic('vir',16)}Virer</button><button class="btn alt" data-act="rib-sub" data-id="${f.id}">${ic('doc',16)}RIB</button><button class="btn alt" data-act="compose" data-ctx="a:${a.id}">${ic('msg',16)}Écrire</button>`
+  const acts=isDebt(f)?`<button class="btn" data-act="loan-sched" data-id="${f.id}">${ic('list',16)}Échéancier</button><button class="btn alt" data-act="rb-go" data-id="${f.id}">Rembourser</button><button class="btn alt" data-act="compose" data-ctx="a:${a.id}">${ic('msg',16)}Écrire</button>`:f.t==='cav'?`<button class="btn" data-act="vir-from" data-id="${f.id}">${ic('vir',16)}Virer</button><button class="btn alt" data-act="rib-sub" data-id="${f.id}">${ic('doc',16)}RIB</button><button class="btn alt" data-act="compose" data-ctx="a:${a.id}">${ic('msg',16)}Écrire</button>`
     :`<button class="btn" data-act="compose" data-ctx="a:${a.id}">${ic('msg',16)}Écrire</button>${f.t==='dep'?`<button class="btn alt" data-act="toast" data-m="Transfert vers le compte à vue hors périmètre">Transférer</button>`:''}`;
   const body={tit:()=>titCard(a),ops:()=>dopCard(a),ana:()=>anaPage(a,f)}[cur]();
   return `<button class="back" data-act="sub-clear">${ic('back',16)} ${esc(a.label)}</button>
@@ -1909,7 +2180,7 @@ function subPage(a,f,embedded){const t=TIT[a.tit],tabs=sTabList(f),cur=sTab(f),s
   <div class="hd"><h2 style="margin:2px 0;font-family:var(--serif);font-weight:500;font-size:26px">${esc(subName(f))}</h2>
    <div class="big num ${f.bal<0?'bad':''}" style="font-size:30px">${dv(f.bal,f.ccy)}</div><div class="sub"><span class="mm">${esc(t.name)} · </span>N° ${a.num}${f.od?' · disponible '+mi(avail(f),f.ccy):''}</div></div>
   ${isDebt(f)?`<div class="list mt">${'<div class="pad" style="padding-top:6px">'+loanInfo(f)+'</div>'}</div>`:''}${f.od?`<div class="list mt">${odBlock(f)}</div>`:''}
-  <div class="acts" style="grid-template-columns:repeat(${f.t==='cav'?3:1},minmax(0,1fr))">${acts}</div>
+  <div class="acts" style="grid-template-columns:repeat(${f.t==='cav'||isDebt(f)?3:1},minmax(0,1fr))">${acts}</div>
   <div class="tabs dtabs" id="dtabs" role="tablist" aria-label="Sections du sous-compte">${tabs.map(([k,l])=>`<button role="tab" aria-selected="${cur===k}" data-act="stab" data-id="${k}">${l}</button>`).join('')}</div>
   ${body}`}
 function detail(a,embedded){
@@ -1917,12 +2188,12 @@ function detail(a,embedded){
   const fc=dopFocus(a);if(fc)return subPage(a,fc,embedded);
   const t=TIT[a.tit];
   const extra={
-    mandat:`<div class="mt"><div class="sub">Orientation</div><div>Équilibré · gérant : Julien Roche</div><button class="btn alt mt" data-act="toast" data-m="Hors périmètre de ce prototype">Rapport de gestion T4</button></div>`,
+    mandat:`<div class="mt"><div class="sub">Orientation</div><div>Équilibré · gérant : Julien Roche</div><button class="btn alt mt" data-act="rap-go" data-id="${a.id}">Éditer un rapport de gestion</button></div>`,
     conseil:S.arbDone?'':`<div class="mt"><div class="sub">À valider</div><div>2 propositions d’arbitrage</div><button class="btn mt" data-act="arb-go">Examiner les propositions</button></div>`,
     libre:`<div class="mt"><button class="btn alt" data-act="toast" data-m="Hors périmètre de ce prototype">Passer un ordre</button></div>`}[a.mode];
   return `${embedded?'':`<button class="back" data-act="nav" data-id="pat">${ic('back',16)} Patrimoine</button>`}
   <nav class="crumb" aria-label="Fil d’Ariane"><span>Relation Delcourt</span><i>›</i><span>${t.name}</span><i>›</i><b>${a.label}</b>${S.focus&&subById(S.focus)&&subById(S.focus).acc.id===a.id?'<i>›</i><b>'+subName(subById(S.focus))+'</b>':''}</nav>
-  <div class="hd"><h2 style="margin:2px 0;font-family:var(--serif);font-weight:500;font-size:26px">${a.label}</h2><div class="sub">${glyph(a.mode)} <span class="mm">${esc(t.name)} · </span>${{mandat:'Gestion sous mandat',conseil:'Gestion conseil',libre:'Gestion libre'}[a.mode]} · N° ${a.num}</div></div>
+  <div class="hd"><div class="row"><h2 style="margin:2px 0;font-family:var(--serif);font-weight:500;font-size:26px">${a.label}</h2><button class="pinb" data-act="pin-acc" data-id="${a.id}" aria-pressed="${S.first.acc===a.id}" aria-label="Afficher ce compte en premier" title="Afficher en premier">${ic('star',16)}</button></div><div class="sub">${glyph(a.mode)} <span class="mm">${esc(t.name)} · </span>${{mandat:'Gestion sous mandat',conseil:'Gestion conseil',libre:'Gestion libre'}[a.mode]} · N° ${a.num}</div></div>
   <div class="acts" style="grid-template-columns:minmax(0,1fr)"><button class="btn alt" data-act="compose" data-ctx="a:${a.id}" aria-label="Écrire à propos de ce compte">${ic('msg',16)}Écrire à mon banquier à propos de ce compte</button></div>
   ${dTabs(a)}
   ${{sub:GROUPS(a)+extra,tit:titCard(a),ops:dopCard(a),ana:anaPage(a,null)}[dTab(a)]}`;
@@ -1937,6 +2208,7 @@ function calc(){
   let err='';
   const odUse=f&&f.od?Math.max(0,amt-Math.max(0,f.bal)):0;
   if(f&&amt>avail(f)) err=`Montant supérieur au disponible (${mi(avail(f),f.ccy)}).`;
+  if(!err&&f&&isMandT(f.acc.tit)){const cp=TIT[f.acc.tit].cap;if(amt>cp.op)err='Plafond du mandat : '+money(cp.op,'EUR')+' par virement.';else if(cp.used+amt>cp.month)err='Plafond mensuel du mandat : il reste '+money(cp.month-cp.used,'EUR')+'.'}
   const dccy=d?d.ccy:null, fx=d&&f&&dccy!==f.ccy?FX[f.ccy]/FX[dccy]:1;
   const fxOn=!!(d&&f&&dccy!==f.ccy);
   return {f,d,amt,err,fx,fxOn,rateApp:fx*(1-MARGIN),recv:amt*fx*(1-MARGIN),fxFee:fxOn?amt*MARGIN:0,odUse:err?0:odUse,conv:amt*fx,dccy,fee:v.kind==='ext'&&d&&f&&d.ccy!==f.ccy?18:0,
@@ -1981,7 +2253,7 @@ function virement(){
   const v=V(); const n=v.step;
   if(v.done){const k=v.execK||'std',w=v.done==='w';
     const ttl2=w?(k==='std'||k==='inst'?'Envoyé pour validation':'Programmation envoyée pour validation'):{std:'Virement envoyé',inst:'Virement instantané envoyé',later:'Virement programmé',rec:'Virement récurrent programmé'}[k];
-    const txt=w?'Marc Delcourt a été notifié. '+(k==='inst'?'Le virement instantané part dès la dernière signature : le bénéficiaire est crédité en moins de 10 secondes.':k==='std'?'Le virement part dès sa signature.':'La programmation prend effet dès sa signature.'):{std:'Votre virement est pris en compte. Vous recevrez une confirmation.',inst:'Le bénéficiaire est crédité en moins de 10 secondes.',later:'Exécution prévue : '+v.sum+'.',rec:'Exécution : '+v.sum+'.'}[k];
+    const txt=w?cosig(subById(v.from).acc.tit)+' a été notifié. '+(k==='inst'?'Le virement instantané part dès la dernière signature : le bénéficiaire est crédité en moins de 10 secondes.':k==='std'?'Le virement part dès sa signature.':'La programmation prend effet dès sa signature.'):{std:'Votre virement est pris en compte. Vous recevrez une confirmation.',inst:'Le bénéficiaire est crédité en moins de 10 secondes.',later:'Exécution prévue : '+v.sum+'.',rec:'Exécution : '+v.sum+'.'}[k];
     return `${head('Virement','Virement')}<div class="done"><div class="ck ${w?'w':''}">${ic('chk',26)}</div>
     <h2 class="num" style="font-size:26px;margin:0">${ttl2}</h2><p class="sub">${txt}</p>
     <p class="sub">Référence VIR-2026-1217-0042</p>
@@ -1990,7 +2262,7 @@ function virement(){
   const titles={1:'Depuis quel compte ?',2:'Vers où ?',3:'Montant',4:'Quand ?',5:'Vérifier et confirmer'};
   let body='';
   if(n===1){
-    const ks=Object.keys(TIT),fv=S.favs.filter(f=>favSum(f));
+    const ks=Object.keys(TIT).filter(inScope),fv=S.favs.filter(f=>favSum(f));
     body=(!v.from?vqStrip():'')+ks.map((k,i)=>{
       const op=isOpen('v',k,i,ks.length,(v.from&&subById(v.from).acc.tit===k)),
       rows=ACC.filter(a=>a.tit===k).flatMap(a=>a.subs.filter(s=>s.t==='cav').map(s=>({...s,acc:a})));
@@ -2070,8 +2342,8 @@ function amtInfo(){
 
 /* ——— Autres écrans ——— */
 function signScreen(){
-  const p=S.pending.find(x=>!x.mine); if(!p) return home();
-  return `${head('Signature','Signer le virement',`<button class="back" data-act="nav" data-id="home">${ic('back',16)} Accueil</button>`)}
+  const p=pendOthers()[0]; if(!p) return home();
+  return `${head('Signature','Signer le virement',`<button class="back" data-act="nav" data-id="${S.space==='mand'?'msign':'home'}">${ic('back',16)} ${S.space==='mand'?'À cosigner':'Accueil'}</button>`)}
   <div class="card recap mt"><dl><dt>Titulaire</dt><dd>${TIT[p.tit].name}</dd><dt>Bénéficiaire</dt><dd>${p.to}</dd><dt>Montant</dt><dd class="num" style="font-size:22px">${dv(p.amount,p.ccy,2)}</dd><dt>Déjà signé</dt><dd>${p.by}</dd><dt>Date de valeur</dt><dd>Demain</dd></dl></div>
   <div class="mt2" style="display:flex;gap:8px"><button class="btn block" data-act="dosign"><span class="mm">Signer avec Face ID</span><span class="wm">Signer avec ma carte Digipass</span></button><button class="btn alt" data-act="refus-go">Refuser</button></div>`;
 }
@@ -2084,8 +2356,9 @@ function docsScreen(){
   return `${head('Relevés, avis et courriers','Documents')}${docFilters()}<div id="tb-docs">${docsList()}</div>`;
 }
 function simple(t){
-  if(t==='more') return `${head('Menu','Plus')}<div class="list menu mt">${[['ribs','RIB','doc'],['docs','Documents','doc'],['msg','Messages','msg'],['events','Live et replays','film'],['favs','Virements favoris','star'],['bens','Bénéficiaires','user'],['pat','Patrimoine','pat'],['reglages','Réglages','sliders']].map(([id,l,i])=>`<button class="item" data-act="goto" data-id="${id}"><span class="l">${ic(i,18)}<span class="t">${l}</span>${id==='msg'&&unread()?`<b class="bdg r" style="position:static;margin-left:8px">${unread()}</b>`:''}${id==='events'&&EVENTS.some(e=>e.live)?'<span class="live" style="margin-left:8px"><i></i>Direct</span>':''}</span>${ic('chev',16)}</button>`).join('')}
-  <button class="item" data-act="toast" data-m="Hors périmètre de ce prototype"><span class="l">${ic('user',18)}<span class="t">Profil et sécurité</span></span>${ic('chev',16)}</button></div>`;
+  if(t==='more') return `${head('Menu','Plus')}<div class="list menu mt">${[['ribs','RIB','doc'],['docs','Documents','doc'],['msg','Messages','msg'],['events','Live et replays','film'],['notifs','Notifications','bell'],['rdv','Rendez-vous','user'],['rapport','Rapport de gestion','doc'],['favs','Virements favoris','star'],['bens','Bénéficiaires','user'],['pat','Patrimoine','pat'],['reglages','Réglages','sliders']].map(([id,l,i])=>`<button class="item" data-act="goto" data-id="${id}"><span class="l">${ic(i,18)}<span class="t">${l}</span>${id==='msg'&&unread()?`<b class="bdg r" style="position:static;margin-left:8px">${unread()}</b>`:''}${id==='events'&&EVENTS.some(e=>e.live)?'<span class="live" style="margin-left:8px"><i></i>Direct</span>':''}</span>${ic('chev',16)}</button>`).join('')}
+  <button class="item" data-act="goto" data-id="profil"><span class="l">${ic('user',18)}<span class="t">Profil et sécurité</span></span>${ic('chev',16)}</button>
+  <button class="item" data-act="space"><span class="l">${ic('home',18)}<span class="t">Changer d’espace</span><span class="mdt">${SPACES[S.space].n}</span></span>${ic('chev',16)}</button></div>`;
   return `${head('Messages','Messages')}
  <div class="card mt"><h2>Claire Vasseur · votre banquier privé</h2><div class="sub">Messagerie sécurisée et rendez-vous : hors périmètre de ce prototype.</div><button class="btn mt" data-act="toast" data-m="Hors périmètre de ce prototype">Écrire à mon banquier</button></div>`;}
 
@@ -2244,11 +2517,19 @@ events:{m:['Lecteur en tête : lives et replays des événements de la banque, v
  refus:{m:['Motif obligatoire ; le cosignataire et le service virements sont informés','Motif « bénéficiaire suspect » : alerte fraude et appel au banquier'],w:['Même écran']},
  ask:{m:['Lien discret en bas de chaque écran : « Une question sur cet écran ? »','Capture de l’écran, annotable au doigt (stylo, cadre), avec une remarque, envoyée au banquier dans la messagerie','Même principe depuis un document'],w:['Même écran']},
  docv:{m:['Aperçu du document avant téléchargement ; actions Télécharger, Envoyer, Question'],w:['Même écran']},
+ rdv:{m:['Quatre modes : agence, visioconférence, téléphone, rappel rapide ; créneaux par jour, confirmation et ajout à l’agenda'],w:['Même écran']},
+ notifs:{m:['Historique complet filtrable par type ; préférences par type et canal (push, e-mail, SMS) ; les signatures restent notifiées par push'],w:['Même écran']},
+ rapport:{m:['Période et périmètre, sections à inclure, comparaison à un benchmark, aperçu puis PDF, envoi ou archivage dans les documents'],w:['Même écran']},
+ profil:{m:['Identité, coordonnées modifiables avec confirmation, préférences (dont titulaire et compte affichés en premier), sécurité et appareils, conformité'],w:['Même écran']},
+ amort:{m:['Tableau d’amortissement filtrable et exportable ; remboursement anticipé partiel simulé et envoyé au banquier'],w:['Même écran']},
+ rb:{m:['Réduire la durée ou la mensualité ; indemnité, intérêts économisés et nouvelle fin estimés'],w:['Même écran']},
+ mhome:{m:['Espace dédié au mandataire : autre identité visuelle, navigation propre, performance non mise en avant','Droits et plafonds du mandat visibles ; virements limités au plafond, signature conjointe au-delà de 5 000 €'],w:['Même espace']},
+ thome:{m:['Espace trading : positions et P&L, saisie d’ordre (marché, limite, seuil), ordres en cours et historique','Courtage estimé 0,35 % (minimum 8 €) [HYPOTHÈSE]'],w:['Même espace']},
  more:{m:['Le menu regroupe les sections hors barre d’onglets'],w:['Non utilisé : tout est dans le rail']}
 };
 function notes(){
   const n=NOTES[S.screen]||NOTES.home;
-  return `<h3>${{search:'Recherche',titre:'Fiche valeur',ribs:'RIB',rib:'RIB',reglages:'Réglages',favs:'Virements favoris',thread:'Message',compose:'Nouveau message',ben:'Nouveau bénéficiaire',bens:'Bénéficiaires',ops:'Opérations',docs:'Documents',home:'Accueil',pat:'Patrimoine',compte:'Détail du compte',vir:'Virement',sign:'Signature',msg:'Messages',more:'Plus',events:'Live et replays',fx:'Change',ostr:'Opération sur titres',arb:'Arbitrages',refus:'Refus de signature',ask:'Question au banquier',docv:'Document'}[S.screen]}</h3>
+  return `<h3>${{search:'Recherche',titre:'Fiche valeur',ribs:'RIB',rib:'RIB',reglages:'Réglages',favs:'Virements favoris',thread:'Message',compose:'Nouveau message',ben:'Nouveau bénéficiaire',bens:'Bénéficiaires',ops:'Opérations',docs:'Documents',home:'Accueil',pat:'Patrimoine',compte:'Détail du compte',vir:'Virement',sign:'Signature',msg:'Messages',more:'Plus',events:'Live et replays',rdv:'Rendez-vous',notifs:'Notifications',rapport:'Rapport de gestion',profil:'Profil client',amort:'Tableau d’amortissement',rb:'Remboursement anticipé',mhome:'Espace mandataire',msign:'À cosigner',thome:'Espace trading',tord:'Espace trading',tords:'Espace trading',fx:'Change',ostr:'Opération sur titres',arb:'Arbitrages',refus:'Refus de signature',ask:'Question au banquier',docv:'Document'}[S.screen]}</h3>
   <h4 class="${S.mode==='mobile'?'on':''}">Sur mobile</h4><ul class="${S.mode==='mobile'?'on':''}">${n.m.map(x=>`<li>${x}</li>`).join('')}</ul>
   <h4 class="${S.mode==='web'?'on':''}">Sur web</h4><ul class="${S.mode==='web'?'on':''}">${n.w.map(x=>`<li>${x}</li>`).join('')}</ul>
   <h4>Cohérence</h4><ul><li>Mêmes données, mêmes mots, mêmes pictogrammes</li><li>Devise de consolidation réglée une fois pour tout l’écran (pastille en haut) ; une ligne convertie affiche la valeur consolidée puis la valeur d’origine</li><li>Cartes d’action pleines, cartes d’information claires</li></ul>
@@ -2257,12 +2538,15 @@ function notes(){
 
 /* ——— Rendu ——— */
 function scopeSheet(){
+  const own=Object.keys(TIT).filter(k=>!isMandT(k)),man=Object.keys(TIT).filter(isMandT),ord=ks=>ks.slice().sort((x,y)=>(S.first.tit===y)-(S.first.tit===x)),
+  row=([k,n,sub,c,tag,pin])=>`<div class="pickrow"><button class="pick" role="radio" aria-checked="${S.scope===k}" data-act="setscope" data-id="${k}"><span style="display:flex;gap:10px;align-items:center"><span class="dot" style="background:${c}"></span><span><div style="font-weight:600">${n}${tag?`<span class="mdt">${tag}</span>`:''}</div><div class="sub">${sub}</div></span></span></button>${pin?`<button class="pinb" data-act="pin-tit" data-id="${k}" aria-pressed="${S.first.tit===k}" aria-label="Afficher ${esc(n)} en premier" title="Afficher en premier">${ic('star',16)}</button>`:''}</div>`;
   return `<div class="scrim" data-act="close"><div class="sheet" role="dialog" aria-label="Choisir un titulaire" data-stop>
     <h3>Devise de consolidation</h3><div class="tabs" role="radiogroup" aria-label="Devise de consolidation">${Object.keys(FX).map(c=>`<button role="radio" aria-checked="${CUR===c}" aria-selected="${CUR===c}" data-act="setcur" data-id="${c}">${c}</button>`).join('')}</div>
     <div class="sub" style="margin:-4px 0 14px">Totaux et poids convertis en ${CUR}. Taux indicatifs : ${Object.keys(FX).filter(c=>c!==CUR).map(c=>`1\u00a0${c}\u00a0=\u00a0${nf(FX[c]/FX[CUR],4)}\u00a0${CUR}`).join(' · ')}.</div>
-    <h3>Titulaire</h3>${[['all','Toute la relation','Famille Delcourt · '+money(ACC.reduce((t,a)=>t+accTot(a),0)),'#667579'],...Object.keys(TIT).map(k=>[k,TIT[k].name,TIT[k].kind+' · '+money(titTot(k)),TIT[k].color])].map(([k,n,s,c])=>`<button class="pick" role="radio" aria-checked="${S.scope===k}" data-act="setscope" data-id="${k}"><span style="display:flex;gap:10px;align-items:center"><span class="dot" style="background:${c}"></span><span><div style="font-weight:600">${n}</div><div class="sub">${s}</div></span></span></button>`).join('')}</div></div>`;
+    <h3>Titulaire</h3>${[row(['all','Toute la relation','Famille Delcourt · '+money(ACC.filter(a=>!isMandT(a.tit)).reduce((t,a)=>t+accTot(a),0)),'#667579','',false]),...ord(own).map(k=>row([k,TIT[k].name,TIT[k].kind+' · '+money(titTot(k)),TIT[k].color,'',true])),...man.map(k=>row([k,TIT[k].name,'Vous êtes mandataire · '+money(titTot(k)),TIT[k].color,'Mandataire',false]))].join('')}
+    <div class="sub" style="margin-top:8px">${ic('star',12)} Épinglez un titulaire pour l’afficher en premier ici et sur l’accueil.</div></div></div>`;
 }
-const DEPTH={home:0,pat:1,ops:1,docs:1,msg:1,more:1,vir:1,search:1,compte:2,favs:2,events:1,fx:2,ostr:2,arb:2,refus:3,ask:3,docv:2,bens:2,reglages:2,ribs:2,thread:2,compose:2,sign:2,ben:2,rib:3,titre:3};
+const DEPTH={home:0,pat:1,ops:1,docs:1,msg:1,more:1,vir:1,search:1,compte:2,favs:2,events:1,rdv:1,notifs:1,rapport:1,profil:1,amort:2,rb:3,mhome:1,msign:1,thome:1,tord:1,tords:1,fx:2,ostr:2,arb:2,refus:3,ask:3,docv:2,bens:2,reglages:2,ribs:2,thread:2,compose:2,sign:2,ben:2,rib:3,titre:3};
 const RV={key:null,d:0,tk:'',sheet:0,pk:''};
 function viewKey(){const s=S.screen;let d=(DEPTH[s]!==undefined?DEPTH[s]:1)*10,k=s;
   if(s==='vir'){const st=(S.v&&S.v.step)||1,dn=S.v&&S.v.done?1:0;d+=st+dn;k+=':'+st+':'+dn}
@@ -2282,11 +2566,11 @@ function render(){
   const wasSearch=S.screen==='search';
   if(typeof DD!=='undefined'&&DD&&DD.active)return;
   const keep=document.getElementById('content');const st=keep?keep.scrollTop:0;const oc=keep&&keep.querySelector('.cin'),oh=oc?oc.offsetHeight:0,okey=viewKey().k===RV.key;
-  document.body.dataset.mode=S.mode;
-  const scr={home,pat:patrimoine,compte:()=>head('Compte','Compte')+detail(ACC.find(a=>a.id===S.acc)),vir:virement,sign:signScreen,search:searchScreen,titre:titreScreen,ribs:ribsScreen,rib:ribScreen,reglages:settingsScreen,favs:favsScreen,events:eventsScreen,fx:fxScreen,ostr:ostScreen,arb:arbScreen,refus:refusScreen,ask:askScreen,docv:docvScreen,ops:opsScreen,docs:docsScreen,msg:msgScreen,thread:threadScreen,compose:composeScreen,ben:benScreen,bens:bensScreen,more:()=>simple('more')}[S.screen]();
+  document.body.dataset.mode=S.mode;document.body.dataset.space=S.space;
+  const scr={home,pat:patrimoine,compte:()=>head('Compte','Compte')+detail(ACC.find(a=>a.id===S.acc)),vir:virement,sign:signScreen,search:searchScreen,titre:titreScreen,ribs:ribsScreen,rib:ribScreen,reglages:settingsScreen,favs:favsScreen,events:eventsScreen,rdv:rdvScreen,notifs:notifsScreen,rapport:rapScreen,profil:profilScreen,amort:amortScreen,rb:rbScreen,mhome:mandHome,msign:msignScreen,thome:tradeHome,tord:ordScreen,tords:tordsScreen,fx:fxScreen,ostr:ostScreen,arb:arbScreen,refus:refusScreen,ask:askScreen,docv:docvScreen,ops:opsScreen,docs:docsScreen,msg:msgScreen,thread:threadScreen,compose:composeScreen,ben:benScreen,bens:bensScreen,more:()=>simple('more')}[S.screen]();
   document.getElementById('app').innerHTML=`<div class="status"><span>9:41</span><span>●●● 5G</span></div>${rail()}
   <div class="main"><div class="content" id="content"><div class="cin">${scr}${askLink()}</div></div>${tabbar()}</div>
-  ${S.sheet==='qa'?qaSheet():S.sheet==='op'?opSheet():S.sheet==='notif'?notifSheet():S.sheet==='vfav'?vfavSheet():S.sheet==='sched'?schedSheet():S.sheet==='qr'?qrSheet():S.sheet==='todo'?todoSheet():S.sheet==='fedit'?favEditSheet():S.sheet?scopeSheet():''}${S.toast?`<div class="toast" role="status">${S.toast}</div>`:''}`;
+  ${S.sheet==='qa'?qaSheet():S.sheet==='op'?opSheet():S.sheet==='notif'?notifSheet():S.sheet==='vfav'?vfavSheet():S.sheet==='prof'?profSheet():S.sheet==='space'?spaceSheet():S.sheet==='tdet'?tdetSheet():S.sheet==='sched'?schedSheet():S.sheet==='qr'?qrSheet():S.sheet==='todo'?todoSheet():S.sheet==='fedit'?favEditSheet():S.sheet?scopeSheet():''}${S.toast?`<div class="toast" role="status">${S.toast}</div>`:''}`;
   fxApply();
   if(S.screen==='ask')askInit();if(S.sheet==='qr'&&!window.QRB){window.QRB=1;qrStart()}
   const nc=document.getElementById('content');
@@ -2310,7 +2594,7 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('[data-act]'); if(!t)return;
   if(S.screen==='search'&&S.q.trim()&&t.classList.contains('sr')){S.recent=[S.q.trim(),...S.recent.filter(x=>x!==S.q.trim())].slice(0,5);try{localStorage.setItem('agence.recherches',JSON.stringify(S.recent))}catch(x){}}
   const a=t.dataset.act,id=t.dataset.id,v=S.v;
-  if(a==='nav'){if(id==='vir'){S.v=presetV()} return go(id)}
+  if(a==='nav'){if(id==='tback')return spaceTo('own');if(id==='vir'){S.v=presetV()} return go(id)}
   if(a==='vir'){S.v=presetV();return go('vir')}
   if(a==='vir-acc'){S.v=presetV(mainCav(ACC.find(x=>x.id===id)).id);return go('vir')}
   if(a==='vir-from'){S.v=presetV(id);return go('vir')}
@@ -2332,7 +2616,7 @@ document.addEventListener('click',e=>{
   if(a==='scope'){S.sheet=1;return render()}
   if(a==='close'){S.sheet=null;return render()}
   if(a==='setcur'){CUR=id;S.cur=id;return render()}
-  if(a==='setscope'){S.scope=id;S.sheet=null;return render()}
+  if(a==='setscope'){S.sheet=null;S.scope=id;if(isMandT(id)){S.space='mand';S.focus=null;S.acc=(ACC.find(x=>x.tit===id)||{}).id||S.acc;return go('mhome')}if(S.space==='mand'){S.space='own';return go('home')}return render()}
   if(a==='edit'){hintOff();S.edit=!S.edit;return render()}
   if(a==='compose'){S.c=newC(t.dataset.ctx);S.att=[];return go('compose')}
   if(a==='csend'){const c=S.c||newC();if(!c.subj.trim()||!c.body.trim())return toast('Renseignez l’objet et le message');
@@ -2359,6 +2643,54 @@ document.addEventListener('click',e=>{
   if(a==='qpin'){const i=S.pins.indexOf(id);if(i>=0)S.pins.splice(i,1);else{S.pins.push(id);if(S.pins.length>3)S.pins.shift()}savePins();return render()}
   if(a==='fav-go'){S.sheet=null;return favGo(id)}
   if(a==='flow-back')return flowBack();
+  if(a==='rdv-go'){S.rdv=newRdv();return go('rdv')}
+  if(a==='rdv-mode'){S.rdv.mode=id;return render()}
+  if(a==='rdv-back'){S.rdv.mode='';S.rdv.day='';S.rdv.hour='';return render()}
+  if(a==='rdv-day'){S.rdv.day=id;S.rdv.hour='';return render()}
+  if(a==='rdv-hour'){S.rdv.hour=id;return render()}
+  if(a==='rdv-ok'){rdvSave();return render()}
+  if(a==='rdv-new'){S.rdv=null;return go('home')}
+  if(a==='rdv-del'){S.rdvs=S.rdvs.filter(x=>x.id!==id);return render(),toast('Rendez-vous annulé')}
+  if(a==='rdv-ics'){const r=S.rdv.done;dlBlob('Rendez-vous.ics',rdvIcs(r));return toast('Rendez-vous ajouté : fichier agenda téléchargé')}
+  if(a==='np-open'){S.sheet=null;S.nptab='hist';return go('notifs')}
+  if(a==='np-tab'){S.nptab=id;return render()}
+  if(a==='np-f'){S.npf=id;return render()}
+  if(a==='np-sw'){const [tt,c]=id.split('.');S.npref[id]=!npGet(tt,c);npSave();return render()}
+  if(a==='loan-sched'){S.lsub=id;S.amN=12;S.tf.amort='';S.ret=snap();return go('amort')}
+  if(a==='loan-back'){const s0=subById(id);S.acc=s0.acc.id;S.focus=id;S.stab='ops';S.dopN=8;return go(isWeb()?'pat':'compte')}
+  if(a==='am-more'){S.amN=(S.amN||12)+24;return render()}
+  if(a==='rb-go'){S.lsub=id;S.rb=null;return go('rb')}
+  if(a==='rb-mode'){S.rb.mode=id;return render()}
+  if(a==='rb-ok'){rbSend();return render()}
+  if(a==='rap-go'){const a0=ACC.find(x=>x.id===id);S.rap=newRap(a0.tit,a0.id);S.rap.back=true;S.ret=snap();return go('rapport')}
+  if(a==='rap-sec'){S.rap.sec[id]=S.rap.sec[id]?0:1;return render()}
+  if(a==='rap-prev'){S.rap.step=2;return render()}
+  if(a==='rap-edit'){S.rap.step=1;return render()}
+  if(a==='rap-dl'){dlBlob('Rapport-de-gestion.pdf',pdfDoc('Rapport de gestion',rapLines(S.rap)));return toast('Rapport téléchargé (PDF)')}
+  if(a==='rap-share'){shareDoc('Rapport-de-gestion.pdf',pdfDoc('Rapport de gestion',rapLines(S.rap)),'Rapport de gestion',rapTitle(S.rap));return}
+  if(a==='rap-save'){const r=S.rap,A=rapScope(r)[0];DOCS.unshift({id:'d'+(DOCS.length+2000),name:'Rapport de gestion · '+rapTitle(r),type:'Rapport de gestion',tit:A?A.tit:'hold',acc:r.acc||null,date:new Date(2026,11,18),fmt:'PDF',size:'180 Ko',unread:false});return toast('Rapport archivé dans vos documents')}
+  if(a==='prof-edit'){S.pedit=id;S.sheet='prof';return render()}
+  if(a==='prof-save'){const v0=document.getElementById('pfval').value.trim();if(!v0)return toast('Renseignez une valeur');S.prof[S.pedit]=v0;S.sheet=null;render();return toast('Coordonnées mises à jour')}
+  if(a==='prof-bio'){S.prof.bio=!S.prof.bio;return render()}
+  if(a==='prof-dev'){S.prof.dev=S.prof.dev.filter(x=>x.id!==id);return render(),toast('Appareil retiré')}
+  if(a==='space'){S.sheet='space';return render()}
+  if(a==='setspace')return spaceTo(id);
+  if(a==='m-go'){if(id==='trade'){S.space='trade';S.torder=newOrd();S.tsub=null;return go('tord')}if(id==='vir'){S.v=presetV();return go('vir')}return go(id)}
+  if(a==='pin-tit'){S.first.tit=S.first.tit===id?null:id;saveFirst();return render()}
+  if(a==='pin-acc'){S.first.acc=S.first.acc===id?null:id;saveFirst();return render()}
+  if(a==='t-ord'){S.torder=newOrd(id,t.dataset.s);S.torder.sub=curCT().id;return go('tord')}
+  if(a==='t-side'){S.torder.side=id;return render()}
+  if(a==='t-type'){S.torder.type=id;return render()}
+  if(a==='t-next'){if(ordCalc().ok){S.torder.step=2;return render()}return}
+  if(a==='t-edit'){S.torder.step=1;return render()}
+  if(a==='t-ok'){ordExec();return render()}
+  if(a==='t-new'){S.torder=newOrd();return render()}
+  if(a==='t-open'){S.tordTab='open';return go('tords')}
+  if(a==='t-tab'){S.tordTab=id;return render()}
+  if(a==='t-detail'){S.tdet=id;S.sheet='tdet';return render()}
+  if(a==='t-cancel'){const r=S.orders.find(x=>x.id===S.tdet);r.status='cancel';S.sheet=null;render();return toast('Ordre annulé')}
+  if(a==='t-save'){const r=S.orders.find(x=>x.id===S.tdet),q=Math.floor(numIn(document.getElementById('tdq').value)),px=document.getElementById('tdp');if(!(q>0))return toast('Quantité invalide');r.qty=q;if(px){if(!(numIn(px.value)>0))return toast('Prix invalide');r.px=numIn(px.value)}S.sheet=null;render();return toast('Ordre modifié')}
+  if(a==='t-avis'){S.tf.docs='Avis d’opéré';S.df={types:[],tits:[],yr:'',acc:'',unread:false};S.docN=8;S.sheet=null;return go('docs')}
   if(a==='sched-edit'){S.sheet='sched';return render()}
   if(a==='sched-cancel'){S.sheet='op';return render()}
   if(a==='sched-save'){const o=S.opx,am=numIn(document.getElementById('sch-amt').value),dt=document.getElementById('sch-date').value;if(!(am>0))return toast('Montant invalide');if(!dt||dt<MIN_DATE)return toast('Choisissez une date à partir de demain');
@@ -2488,7 +2820,7 @@ document.addEventListener('click',e=>{
   if(a==='wz'){T.w=Math.max(1,Math.min(3,T.w+ +t.dataset.d));return render()}
   if(a==='toast')return toast(t.dataset.m);
   if(a==='sign')return go('sign');
-  if(a==='dosign'){S.pending=S.pending.filter(p=>p.mine);return go('home'),toast('Virement signé et envoyé')}
+  if(a==='dosign'){const p0=pendOthers()[0];S.pending=S.pending.filter(p=>p!==p0);return go(S.space==='mand'?'mhome':'home'),toast('Virement signé et envoyé')}
   if(a==='pf'){v.from=id;if(v.kind==='ext'){const b=BEN.find(x=>x.id===v.to);if(b&&b.tits&&!b.tits.includes(subById(id).acc.tit))v.to=null}else v.to=null;v.step=2;return render()}
   if(a==='pk'){v.kind=id;v.to=null;return render()}
   if(a==='pt'){v.to=id;v.vopAck=false;v.step=3;return render()}
@@ -2501,7 +2833,8 @@ document.addEventListener('click',e=>{
   if(a==='send'){const c=calc();
     v.execK=v.exec;v.sum=execText(v);const dn=c.d.name||TIT[c.d.acc.tit].name;
     if(v.exec==='later'||v.exec==='rec')UPC.push([fmtD(v.date),c.f.acc.tit,(v.exec==='rec'?'Virement récurrent':'Virement programmé')+' · '+dn,-c.amt,c.f.ccy,c.f.id]);
-    if(c.f.acc.tit==='hold'){S.pending.push({id:'p'+Date.now(),tit:'hold',amount:c.amt,ccy:c.f.ccy,to:dn,by:'Vous',mine:true});v.done='w'}
+    if(isMandT(c.f.acc.tit))TIT[c.f.acc.tit].cap.used+=c.amt;
+    if(c.f.acc.tit==='hold'||(isMandT(c.f.acc.tit)&&c.amt>5000)){S.pending.push({id:'p'+Date.now(),tit:c.f.acc.tit,amount:c.amt,ccy:c.f.ccy,to:dn,by:'Vous',mine:true});v.done='w'}
     else v.done='ok';
     return render()}
 });
@@ -2606,6 +2939,10 @@ document.addEventListener('input',e=>{
   if(e.target.id==='ref')v.ref=e.target.value;
   const T=e.target,B=S.b,C=S.c;
   if(T.id==='reply')S.reply=T.value;
+  if(T.id==='rdvtel'&&S.rdv)S.rdv.tel=T.value;
+  if(T.id==='rbamt'&&S.rb){S.rb.amt=T.value;const s0=loanSub(),rb=S.rb,rem=-s0.bal,A=numIn(rb.amt),r0=rateOf(s0)/1200,ok=A>=1000&&A<=rem,base=sched(s0),n0=base.length,i0=base.reduce((t,x)=>t+x.int,0);let after=null,pay2=s0.pay,ind=0,save=0;if(ok){ind=Math.min(A*r0*6,A*.03);after=rb.mode==='duree'?sched(s0,rem-A,s0.pay):sched(s0,rem-A,pmt(rem-A,r0,n0),n0);pay2=rb.mode==='duree'?s0.pay:pmt(rem-A,r0,n0);save=i0-after.reduce((t,x)=>t+x.int,0)-ind}
+    const d=document.getElementById('rbdet'),c=document.getElementById('rbcta');if(d)d.innerHTML=rbDetail(s0,rb,ok,after,pay2,ind,save,n0);if(c)c.innerHTML=`<button class="btn block" data-act="rb-ok" ${ok?'':'disabled'}>Envoyer la demande au banquier</button>`}
+  if((T.id==='toqty'||T.id==='topx')&&S.torder){if(T.id==='toqty')S.torder.qty=T.value;else S.torder.px=T.value;const d=document.getElementById('tdet'),c=document.getElementById('tcta');if(d)d.innerHTML=ordDetail();if(c)c.innerHTML=`<button class="btn block" data-act="t-next" ${ordCalc().ok?'':'disabled'}>Continuer</button>`}
   if(T.id==='fxamt'&&S.fx){S.fx.amt=T.value;const d=document.getElementById('fxdet'),c=document.getElementById('fxcta');if(d)d.innerHTML=fxDetail();if(c)c.innerHTML=`<button class="btn block" data-act="fx-next" ${fxCalc().ok?'':'disabled'}>Continuer</button>`}
   if(T.id==='rftext'&&S.rf){S.rf.text=T.value;const c=document.getElementById('rfcta');if(c)c.innerHTML=`<button class="btn block" data-act="refus-ok" ${S.rf.reason&&(S.rf.reason!==REFUS[3]||S.rf.text.trim())?'':'disabled'}>Refuser le virement</button>`}
   if(T.id==='sq'){S.q=T.value;S.sft='all';clearTimeout(SRCH.t);SRCH.t=setTimeout(srRefresh,NEU.state==='ready'?140:20)}
@@ -2621,6 +2958,17 @@ document.addEventListener('change',e=>{const T=e.target;
   if(T.id==='fconf'&&T.files.length){const l=[];attAdd(T.files,l);const th=THR.find(x=>x.id==='t4'),n=new Date(),h=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');
     th.msgs.push({from:'me',d:'18 déc.',h,t:'Voici mon justificatif de domicile.',att:l},{from:'bank',d:'18 déc.',h,t:'Document bien reçu. Nous le vérifions sous 48 h ouvrées et vous confirmons par message.'});S.conf={name:l[0]||'justificatif',at:'18 déc.'};return render()}
   if(T.id==='frib'&&T.files.length&&S.b){S.b.reading=true;render();setTimeout(()=>{bFrom(RIBX,'rib');render()},1100);return}
+  if(T.id==='rdvmo'&&S.rdv){S.rdv.motif=T.value;return}
+  if(T.id==='rdvwho'&&S.rdv){S.rdv.who=T.value;return}
+  if(T.id==='rdvwin'&&S.rdv){S.rdv.win=T.value;return}
+  if(S.rap&&['rpper','rpfrom','rpto','rptit','rpacc','rpbn'].includes(T.id)){const r=S.rap;if(T.id==='rpper')r.per=T.value;if(T.id==='rpfrom')r.from=T.value;if(T.id==='rpto')r.to=T.value;if(T.id==='rptit'){r.tit=T.value;r.acc=''}if(T.id==='rpacc')r.acc=T.value;if(T.id==='rpbn')r.bench=T.value;return render()}
+  if(T.id==='pflang'){S.prof.lang=T.value;return toast(T.value==='English'?'English version not available in this prototype':'Langue : français')}
+  if(T.id==='pftit'){S.first.tit=T.value||null;saveFirst();return toast('Titulaire affiché en premier mis à jour')}
+  if(T.id==='pfacc'){S.first.acc=T.value||null;saveFirst();return toast('Compte affiché en premier mis à jour')}
+  if(T.id==='tsub'){S.tsub=T.value;return render()}
+  if(T.id==='tosub'&&S.torder){S.torder.sub=T.value;return render()}
+  if(T.id==='tonom'&&S.torder){S.torder.n=T.value;S.torder.px='';return render()}
+  if(T.id==='toval'&&S.torder){S.torder.val=T.value;return render()}
   if(T.id==='fxfrom'&&S.fx){S.fx.from=T.value||null;S.fx.to=null;return render()}
   if(T.id==='fxto'&&S.fx){S.fx.to=T.value||null;return render()}if(T.id==='motif'){S.v.motif=T.value;upd()}
   if(S.v&&T.id==='vdate'){if(T.value>=MIN_DATE)S.v.date=T.value;render()}
