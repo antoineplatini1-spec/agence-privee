@@ -384,6 +384,17 @@ button{-webkit-tap-highlight-color:transparent}
 .evl .item.sel{background:#F2F5F4}.evth{flex:none;width:34px;height:34px;border-radius:8px;background:#E4EAE8;display:inline-flex;align-items:center;justify-content:center;color:var(--ink)}
 .evup b{display:block;font-family:var(--serif);font-weight:500;font-size:18px;margin:2px 0}.evup .chip{margin-top:8px}.evup .s{font-size:12.5px;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){.live i,.pv.on .pveq i{animation:none}}
+.ostit{display:grid;gap:6px;padding:6px 0;border-top:1px solid #E7DCC2}.ostit:first-of-type{border-top:0}.ostrow{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;width:100%;font-size:13px}.ostrow .chip{flex:none}
+.opts{display:grid;gap:8px;margin-top:8px}.opts .pick{text-align:left}
+.attbar{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}.chip.att{display:inline-flex;align-items:center;gap:5px;max-width:100%}.chip.att small{opacity:.6}.chip.att button{font-size:15px;line-height:1;padding:0 2px;color:var(--mute)}
+.askq{text-align:center;padding:26px 0 8px}.askq .lnk{font-size:12px}
+.askc{margin-top:6px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}.askc canvas{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}
+.asktools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}.asktools .tabs{margin:0;flex:1;min-width:150px}.askcols{display:flex;gap:6px}.askcol{width:24px;height:24px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}.askcol[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.docpage{background:#fff;border:1px solid var(--line);border-radius:6px;padding:18px 16px;margin:8px 0 12px;box-shadow:0 2px 10px #10282f14}.dph{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);border-bottom:2px solid var(--ink);padding-bottom:8px}.dph b{color:var(--ink);font-family:var(--serif);font-size:15px;font-weight:500}
+.dpt{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px}.dpt th{text-align:left;font-weight:600;color:var(--mute);border-bottom:1px solid var(--line);padding:6px 4px;font-size:12px}.dpt td{padding:7px 4px;border-bottom:1px solid #EEF2F1}.dpt td.num,.dpt th:last-child{text-align:right}
+.bqb.onlym{display:flex}@container f (min-width:720px){.bqb.onlym{display:none}}
+.bq{display:grid;grid-template-columns:1fr;gap:8px;margin:10px 0}@container f (max-width:719px){.bq{grid-template-columns:1fr 1fr}}.bqb{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 12px;text-align:left;color:var(--ink);cursor:pointer}.bqb b{display:block;font-size:13.5px}.bqb small{display:block;font-size:11.5px;color:var(--mute)}.bqb svg{flex:none;color:var(--sea)}
+.qrv{position:relative;aspect-ratio:1/1;background:#0B1C21;border-radius:14px;overflow:hidden;margin-top:8px}.qrv video{width:100%;height:100%;object-fit:cover}.qrf{position:absolute;inset:18%;border:2px solid #fff;border-radius:14px;box-shadow:0 0 0 999px #0b1c2188}.qrmsg{position:absolute;left:0;right:0;bottom:10px;text-align:center;color:#fff;font-size:12.5px;padding:0 14px}
 .ico2b{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;display:inline-flex;align-items:center;justify-content:center;color:var(--ink)}
 .list .tbar{margin:8px 14px}
 /* glisser-déposer des tuiles */
@@ -847,6 +858,7 @@ const I={
  play:'<path d="M8 5.5v13l10.5-6.5z"/>',
  pause:'<path d="M9 5v14M15 5v14"/>',
  film:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10.5 9.5v5l4-2.5z"/>',
+ qr:'<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z"/>',
  bell:'<path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/>',
  plus:'<path d="M12 5v14M5 12h14"/>',
  fx:'<path d="M4 8h13l-3-3M20 16H7l3 3"/>',
@@ -946,8 +958,8 @@ const CARDS={
    <div class="stack">${top.map(k=>`<i style="flex:${titTot(k)};background:${TIT[k].color}"></i>`).join('')}${rv?`<i style="flex:${rv};background:#C5CFCC"></i>`:''}</div>
    <div class="legend">${top.map(k=>`<div class="row"><span>${dot(k)} ${TIT[k].name}</span><span class="num">${money(titTot(k))}</span></div>`).join('')}${rest.length?`<div class="row"><span class="sub">+${rest.length} autres titulaires</span><span class="num">${money(rv)}</span></div>`:''}</div>
    <button class="more" data-act="goto" data-id="pat">Détail par titulaire et par compte ›</button>`;}},
- propose:{k:'act',t:()=>`<h2>2 propositions d’arbitrage</h2><div class="sub">Compte Conseil HD-014 · valables jusqu’au 19 déc.</div>
-   <div class="row mt"><button class="btn brass" data-act="toast" data-m="Hors périmètre de ce prototype">Examiner</button></div>`},
+ propose:{k:'act',t:()=>S.arbDone?null:`<h2>2 propositions d’arbitrage</h2><div class="sub">Compte Conseil HD-014 · valables jusqu’au 19 déc.</div>
+   <div class="row mt"><button class="btn brass" data-act="arb-go">Examiner</button></div>`},
  gestion:{k:'info',t:()=>{
    const T=total(), by=m=>scoped().filter(a=>a.mode===m).reduce((t,a)=>t+accTot(a),0);
    return `<h2>Par mode de gestion</h2><div class="legend mt">${['mandat','conseil','libre'].map(m=>`<div class="row"><span>${glyph(m)} ${MODE[m].n}</span><span><span class="num">${money(by(m))}</span> <span class="sub">${nf(by(m)/T*100)} %</span></span></div>`).join('')}</div>`;}},
@@ -1041,7 +1053,7 @@ const COMPACT={
  patrimoine:()=>{const net=rowsOf(scoped()).reduce((t,x)=>t+eur(x),0);return {t:'Patrimoine net',v:money(net),s:'+1,8 % sur 12 mois',a:cgo('pat')}},
  comptes:()=>{const R=rowsOf(scoped());return {t:'Situation des comptes',v:scoped().length+' comptes',s:new Set(scoped().map(a=>a.tit)).size+' titulaires · '+R.length+' sous-comptes',a:cgo('pat')}},
  topw:()=>{const L=linesOf(rowsOf(scoped())),T=L.reduce((t,x)=>t+x.v,0)||1,w=weightsL(L,'classe').slice(0,3);return {t:'Répartition des actifs',s:w.map(x=>x.k+' '+nf(x.v/T*100,0)+' %').join(' · '),a:cgo('pat')}},
- propose:()=>({t:'2 propositions d’arbitrage',s:'Conseil Croissance · valables jusqu’au 19 déc.',a:'data-act="todo-thread" data-id="t1"'}),
+ propose:()=>S.arbDone?null:({t:'2 propositions d’arbitrage',s:'Conseil Croissance · valables jusqu’au 19 déc.',a:'data-act="arb-go"'}),
  gestion:()=>{const T=total()||1,by=m=>scoped().filter(a=>a.mode===m).reduce((t,a)=>t+accTot(a),0);return {t:'Par mode de gestion',s:['mandat','conseil','libre'].map(m=>MODE[m].n+' '+nf(by(m)/T*100,0)+' %').join(' · '),a:cgo('pat')}},
  liquid:()=>{const c=scoped().flatMap(a=>a.subs).filter(isCash);return {t:'Liquidités disponibles',v:money(c.reduce((t,x)=>t+eur(x),0)),s:[...new Set(c.map(x=>x.ccy))].join(' · '),a:cgo('pat')}},
  echeance:()=>({t:'Dépôt à terme à échéance',v:'150 000 €',s:TIT.hold.name+' · 22 déc.',a:'data-act="sub" data-id="a1d"'}),
@@ -1089,7 +1101,9 @@ function titCard(a){const L=dtitSubs(a);if(!L.length)return '';const f=dopFocus(
 function ostBanner(L){const names=new Set(L.flatMap(s=>(POS[s.id]||[]).map(p=>p[0]))),O=OSTS.filter(o=>names.has(o.n)&&(!(S.tf.tit||'').trim()||norm(o.n).includes(norm(S.tf.tit))));if(!O.length)return '';
   const one=(S.tf.tit||'').trim()&&O.length===1,open=one||S.ostOpen;
   if(!open)return `<button class="ostsum" data-act="ost-toggle"><span><b>${O.length} opération${O.length>1?'s':''} sur titres en cours</b><span>${O.map(o=>esc(o.n)).join(', ')}</span></span>${ic('chev',16)}</button>`;
-  return `<div class="vop warn3"><b>Opérations sur titres en cours</b>${O.map(o=>`<span><b style="font-size:13px">${esc(o.n)}</b> · ${esc(o.type)} — ${esc(o.det)}${o.dl!=='—'?' · avant le '+o.dl:''} <button class="chip" data-act="ost-reply">${o.act==='Automatique'||o.act==='Aucune réponse requise'?'Détails':'Répondre'}</button></span>`).join('')}</div>`}
+  const st=o=>{const r=S.ostR[o.id];return r?(r.status==='wait'?['En attente de signature','']:['Réponse enregistrée','ok']):ostNeeds(o)?['Réponse attendue','warnt']:['Aucune réponse requise','']};
+  return `<div class="vop warn3"><b>Opérations sur titres en cours</b>${O.map(o=>{const r=S.ostR[o.id],fold=S.ostFold[o.id],[tx,cl]=st(o);
+    return `<div class="ostit"><button class="ostrow" data-act="ost-fold" data-id="${o.id}" aria-expanded="${!fold}"><span><b>${esc(o.n)}</b> · ${esc(o.type)}</span><span class="chip ${cl}">${tx}</span></button>${fold?'':`<span>${esc(o.det)}${o.dl!=='—'?' · avant le '+o.dl:''}</span><button class="chip" data-act="ost-reply" data-id="${o.id}">${!ostNeeds(o)?'Détails':r?(ostOpen(o)?'Voir ou modifier ma réponse':'Voir ma réponse'):'Répondre'}</button>`}</div>`}).join('')}</div>`}
 function dopCard(a){const f=dopFocus(a),id=dopId();
   return `<div class="card mt2" id="dops"><div class="row"><h2>Opérations</h2>${f?`<button class="lnk" data-act="sub-clear">Tout le compte ›</button>`:''}</div>
   <div class="sub">${f?esc(subName(f)):'Tous les sous-comptes'}</div>
@@ -1309,11 +1323,11 @@ function attFromOp(o){const s=subById(o[5]),a=s.acc,cp=opCp(o),b=findBen(cp);ret
 function attFromV(v){const c=calc(),f=c.f,d=c.d,k=v.execK||v.exec,ext=v.kind==='ext',today='17 décembre 2026',date=k==='later'||k==='rec'?fullIso(v.date):k==='inst'||v.kind==='own'?today:'18 décembre 2026';
   return {ref:'VIR-2026-1217-0042',date,status:k==='later'||k==='rec'?'Programmé':'Exécuté',who:TIT[f.acc.tit].name,acc:'CAV '+f.ccy+' - '+f.acc.num,iban:fmtIban(ribOf(f).iban),ben:ext?d.name:TIT[d.acc.tit].name+' - CAV '+d.ccy,biban:ext?d.iban:fmtIban(ribOf(d).iban),amt:c.amt,ccy:f.ccy,motif:v.motif||(v.ref||'—'),vop:ext?VOPL[vopCur().r]:''}}
 function opSheet(){const o=S.opx;if(!o)return '';const s=subById(o[5]),a=s&&s.acc,ty=opType(o),fut=isFutOp(o),cp=opCp(o),ben=cp&&(ty.out||/reçu/.test(ty.t))?findBen(cp):null,tt=ty.trade?opTitle(o):null;
-  const R=[['Type',ty.t],['Statut',fut?'Programmée':'Exécutée'],['Date d’opération',fullDate(o)],['Date de valeur',fullDate(o)]];
+  const R=[['Type',ty.t],['Statut',fut?(isSusp(o)?'Suspendue':'Programmée'):'Exécutée'],['Date d’opération',fullDate(o)],['Date de valeur',fullDate(o)]];
   if(cp&&!ty.trade)R.push([ty.out?'Bénéficiaire':'Contrepartie',esc(ben?ben.name:cp)]);if(ben)R.push(['IBAN',ben.iban]);if(ty.out)R.push(['Motif',opMotif(o)]);
   if(tt){const q=quote(tt),t=tinfo(tt),qty=Math.abs(o[3])*FX[o[4]]/(q.price*FX[t.ccy]);R.push(['Valeur',esc(tt)],['Quantité',nf(qty,qty<100?2:0)],['Cours',fpx(q.price,t)])}
   R.push(['Compte',a?esc(a.label)+' · '+a.num:'—'],['Sous-compte',s?esc(subName(s)):'—'],['Titulaire',a?esc(TIT[a.tit].name):'—'],['Canal',ty.cn],['Référence',opRef(o)]);
-  const act=fut?`<div class="acts2"><button class="btn alt" data-act="toast" data-m="Modification hors périmètre de ce prototype">Modifier</button><button class="btn alt" data-act="toast" data-m="Annulation hors périmètre de ce prototype">Annuler</button></div>`
+  const act=fut?(isSched(o)?`<div class="acts2"><button class="btn alt" data-act="sched-edit">Modifier</button>${isRec(o)?`<button class="btn alt" data-act="sched-susp">${isSusp(o)?'Reprendre':'Suspendre'}</button>`:''}</div>`:'')
    :ty.out?`<button class="btn block" data-act="op-redo">Refaire ce virement</button><div class="acts2"><button class="btn alt" data-act="op-att">Attestation (PDF)</button><button class="btn alt" data-act="op-att-share">Envoyer</button></div><p class="sub">Le montant est à saisir : bénéficiaire, compte et motif sont repris.</p>`
    :ty.chg?`<button class="btn block" data-act="op-redo">Refaire ce change</button>`
    :tt?`<button class="btn block" data-act="titre" data-id="${esc(tt)}">Voir la fiche de la valeur</button>`:'';
@@ -1410,9 +1424,11 @@ const lbDate=l=>{const [j,m]=l.split(' '),i=MI.findIndex(x=>m.startsWith(x));ret
 const TODAY=new Date(2026,11,18);
 function todoList(){const L=[],dd=d=>Math.round((d-TODAY)/864e5),dueTxt=(l,d)=>d<=0?'Aujourd’hui':d===1?'Demain':l;
   S.pending.filter(p=>!p.mine&&inScope(p.tit)).forEach(p=>L.push({ic:'vir',t:'Signer un virement',s:money(p.amount,p.ccy)+' vers '+p.to+' · '+TIT[p.tit].name,due:'Aujourd’hui',d:-1,urgent:1,cta:'Signer',act:`data-act="sign" data-id="${p.id}"`}));
-  const TD={t1:{t:'Valider 2 arbitrages',cta:'Examiner',due:'19 déc.'},t4:{t:'Renouveler le justificatif de domicile',cta:'Envoyer',due:'31 déc.'}};
-  THR.filter(t=>TD[t.id]&&(!t.tit||inScope(t.tit))).forEach(t=>{const x=TD[t.id],d=dd(lbDate(x.due));L.push({ic:'msg',t:x.t,s:t.who+(t.tit?' · '+TIT[t.tit].name:''),due:dueTxt(x.due,d),d,urgent:d<=3,cta:x.cta,act:`data-act="todo-thread" data-id="${t.id}"`})});
-  OSTS.filter(o=>holdersOf(o.n).length&&!/^(Aucune|Automatique)/.test(o.act)&&holdersOf(o.n).some(h=>inScope(subById(h.id).acc.tit))).forEach(o=>{const d=dd(lbDate(o.dl));L.push({ic:'pat',t:'OST · '+o.n,s:o.type+' · '+o.act.toLowerCase(),due:dueTxt(o.dl,d),d,urgent:d<=3,cta:'Répondre',act:`data-act="todo-ost" data-id="${o.id}"`})});
+  if(S.conf)L.push({ic:'msg',t:'Justificatif de domicile · en vérification',s:'Conformité · reçu le '+S.conf.at,due:'',d:96,wait:1});
+  const TD={t1:{t:'Valider 2 arbitrages',cta:'Examiner',due:'19 déc.',act:'data-act="arb-go"'},t4:{t:'Renouveler le justificatif de domicile',cta:'Envoyer',due:'31 déc.',act:'data-act="todo-thread" data-id="t4"'}};
+  THR.filter(t=>TD[t.id]&&(!t.tit||inScope(t.tit))&&!(t.id==='t1'&&S.arbDone)&&!(t.id==='t4'&&S.conf)).forEach(t=>{const x=TD[t.id],d=dd(lbDate(x.due));L.push({ic:'msg',t:x.t,s:t.who+(t.tit?' · '+TIT[t.tit].name:''),due:dueTxt(x.due,d),d,urgent:d<=3,cta:x.cta,act:x.act})});
+  OSTS.filter(o=>S.ostR[o.id]&&S.ostR[o.id].status==='wait').forEach(o=>L.push({ic:'pat',t:'OST · '+o.n+' · en attente de signature',s:ostSummary(o,S.ostR[o.id]),due:'',d:97,wait:1}));
+  OSTS.filter(o=>!S.ostR[o.id]&&holdersOf(o.n).length&&!/^(Aucune|Automatique)/.test(o.act)&&holdersOf(o.n).some(h=>inScope(subById(h.id).acc.tit))).forEach(o=>{const d=dd(lbDate(o.dl));L.push({ic:'pat',t:'OST · '+o.n,s:o.type+' · '+o.act.toLowerCase(),due:dueTxt(o.dl,d),d,urgent:d<=3,cta:'Répondre',act:`data-act="todo-ost" data-id="${o.id}"`})});
   if(inScope('hold')){const d=dd(lbDate('22 déc.'));L.push({ic:'list',t:'Dépôt à terme à échéance',s:'150 000 € · choisir le renouvellement',due:dueTxt('22 déc.',d),d,urgent:d<=3,cta:'Choisir',act:'data-act="sub" data-id="a1d"'})}
   S.pending.filter(p=>p.mine&&inScope(p.tit)).forEach(p=>L.push({ic:'vir',t:'En attente de signature',s:money(p.amount,p.ccy)+' vers '+p.to+' · Marc Delcourt doit signer',due:'',d:98,wait:1}));
   return L.sort((a,b)=>a.d-b.d)}
@@ -1447,7 +1463,7 @@ function notifGo(id){const n=notifs().find(x=>x.id===id);if(!n)return;S.nread[n.
   if(n.t==='cash'){S.opx=OPREG[n.op];S.sheet='op';return render()}
   if(n.t==='ost')return openOst(n.ost);
   if(n.t==='sign')return go('sign')}
-const QA={vir:['Virer','vir','vir'],ben:['Bénéficiaire','plus','ben-new'],rib:['RIB','doc','rib-go'],fx:['Change','fx','toast'],rel:['Relevés','doc','docs'],fav:['Favoris','star','favs'],banq:['Mon banquier','user','compose'],ops:['Opérations','list','ops']};
+const QA={vir:['Virer','vir','vir'],ben:['Bénéficiaire','plus','ben-new'],rib:['RIB','doc','rib-go'],fx:['Change','fx','fx-go'],rel:['Relevés','doc','docs'],fav:['Favoris','star','favs'],banq:['Mon banquier','user','compose'],ops:['Opérations','list','ops']};
 const qattr=k=>{const a=QA[k][2];return a==='toast'?'data-act="toast" data-m="Hors périmètre de ce prototype"':(a==='docs'||a==='ops'||a==='favs')?`data-act="goto" data-id="${a}"`:`data-act="${a}"`};
 const qbtn=(k,off)=>`<button class="${k==='vir'?'p':''}${off?' off':''}" data-qa="${k}" ${qattr(k)}><span class="qi">${ic(QA[k][1],18)}</span><span>${QA[k][0]}</span></button>`;
 function qaHTML(){return `<div class="qa" aria-label="Actions rapides">${S.qaOrder.map(k=>qbtn(k,!S.pins.includes(k))).join('')}<button class="morebtn" data-act="qa-more" aria-label="Toutes les actions"><span class="qi">${ic('more',18)}</span><span>Plus</span></button></div>`}
@@ -1557,18 +1573,207 @@ const MKTX={};
 function mktBand(){const m=MKT.find(x=>!MKTX[x.id]);if(!m)return '';
   return `<aside class="mkt" aria-label="Information de la banque"><button class="mkt-b" data-act="ev-open" data-id="${m.ev}"><span class="mkt-i">${ic('film',18)}</span><span class="mkt-t"><small>${m.tag}</small><b>${m.t}</b><span>${m.s}</span></span><span class="mkt-c">${m.cta}</span></button><button class="mkt-x wm" data-act="mkt-x" data-id="${m.id}" aria-label="Masquer ce message">×</button></aside>`}
 
+/* ——— Parcours complémentaires (règles marquées [HYPOTHÈSE] à valider) ——— */
+const snap=()=>({screen:S.screen,acc:S.acc,focus:S.focus,stab:S.stab,dtab:S.dtab,pbench:S.pbench,thread:S.thread,title:S.title});
+function flowBack(){const b=S.ret;S.ret=null;if(!b)return go('home');return backTo(b)}
+const flowHead=(hello,title,label)=>head(hello,title,`<button class="back" data-act="flow-back">${ic('back',16)} ${label||'Retour'}</button>`);
+const bioBtn=(act,label)=>`<button class="btn block" data-act="${act}"><span class="mm">${label} avec Face ID</span><span class="wm">${label} avec ma carte Digipass</span></button>`;
+const numIn=v=>parseFloat(String(v).replace(/\s/g,'').replace(',','.'))||0;
+/* — Change autonome : cours fixé la veille à 17 h pour toute la journée, marge incluse dans le taux — */
+const FXFIX='17 déc. à 17 h';
+const newFx=from=>({from:from||null,to:null,mode:'sell',amt:'',step:1,done:null});
+const fxCavs=()=>subs.filter(s=>s.t==='cav'&&inScope(s.acc.tit));
+const fxTargets=f=>subs.filter(s=>s.t==='cav'&&s.acc.tit===f.acc.tit&&s.ccy!==f.ccy);
+function fxCalc(){const x=S.fx,f=x.from&&subById(x.from),d=x.to&&subById(x.to),n=numIn(x.amt);if(!f||!d)return {f,d,n,ok:false};
+  const ref=FX[f.ccy]/FX[d.ccy],app=ref*(1-MARGIN),debit=x.mode==='sell'?n:n/app,recv=x.mode==='sell'?n*app:n,err=debit>avail(f)?'Montant supérieur au disponible ('+mi(avail(f),f.ccy)+').':'';
+  return {f,d,n,ref,app,debit,recv,marge:debit*MARGIN,err,ok:n>0&&!err}}
+const r4=v=>nf(v,4);
+function fxDetail(){const c=fxCalc();if(!c.f||!c.d)return '<div class="sub">Choisissez les deux comptes.</div>';
+  return `<dl class="kv"><dt>Cours de référence</dt><dd>1 ${c.f.ccy} = ${r4(c.ref)} ${c.d.ccy}<br><span class="sub">Fixing du ${FXFIX}, valable toute la journée</span></dd>
+  <dt>Marge de la banque</dt><dd>${nf(MARGIN*100,2)} %, incluse dans le taux</dd>
+  <dt>Taux appliqué</dt><dd><b>1 ${c.f.ccy} = ${r4(c.app)} ${c.d.ccy}</b></dd>
+  <dt>Vous débitez</dt><dd class="num">${c.n?dv(c.debit,c.f.ccy,2):'—'}</dd><dt>Vous recevez</dt><dd class="num">${c.n?dv(c.recv,c.d.ccy,2):'—'}</dd>
+  <dt>Dont marge</dt><dd>${c.n?mi(c.marge,c.f.ccy):'—'}</dd><dt>Date de valeur</dt><dd>Aujourd’hui</dd></dl>${c.err?`<div class="err" style="margin-top:6px">${c.err}</div>`:''}`}
+function fxScreen(){const x=S.fx||(S.fx=newFx(ctxFrom()));
+  if(x.done){const c=x.done;return `${head('Change','Change effectué')}<div class="done"><div class="ck ${c.wait?'w':''}">${ic('chk',26)}</div><h2 class="num" style="font-size:26px;margin:0">${c.wait?'Envoyé pour validation':'Change effectué'}</h2>
+    <p class="sub">${dv(c.debit,c.fc,2)} → ${dv(c.recv,c.dc,2)} · taux ${r4(c.app)}</p><p class="sub">${c.wait?'Marc Delcourt a été notifié ; le change est exécuté dès sa signature, au cours fixé du jour.':'Un avis de change est disponible dans vos documents.'}</p>
+    <div class="row mt2" style="justify-content:center;gap:8px;flex-wrap:wrap">${c.wait?'':'<button class="btn alt" data-act="fx-doc">Voir l’avis de change</button>'}<button class="btn" data-act="flow-back">Terminer</button></div></div>`}
+  const c=fxCalc(),froms=fxCavs(),tos=c.f?fxTargets(c.f):[];
+  if(x.step===2&&c.ok)return `${flowHead('Change','Confirmer le change','Modifier').replace('data-act="flow-back"','data-act="fx-edit"')}
+    <div class="card recap mt"><dl><dt>Depuis</dt><dd>${esc(TIT[c.f.acc.tit].name)}<br><span class="sub">CAV ${c.f.ccy} · ${c.f.acc.num}</span></dd><dt>Vers</dt><dd>CAV ${c.d.ccy}<br><span class="sub">${c.d.acc.num}</span></dd>
+    <dt>Vous débitez</dt><dd class="num" style="font-size:20px">${dv(c.debit,c.f.ccy,2)}</dd><dt>Vous recevez</dt><dd class="num" style="font-size:20px">${dv(c.recv,c.d.ccy,2)}</dd>
+    <dt>Taux appliqué</dt><dd>1 ${c.f.ccy} = ${r4(c.app)} ${c.d.ccy}</dd><dt>Cours de référence</dt><dd>${r4(c.ref)} · fixing du ${FXFIX}</dd><dt>Marge incluse</dt><dd>${nf(MARGIN*100,2)} % · ${mi(c.marge,c.f.ccy)}</dd><dt>Valeur</dt><dd>Aujourd’hui</dd>
+    ${c.f.acc.tit==='hold'?'<dt>Validation</dt><dd>2 signatures</dd>':''}</dl></div>
+    <p class="sub mt">Le cours est fixé chaque veille à 17 h pour toute la journée : il ne change pas avant l’exécution.</p>
+    <div class="sticky">${bioBtn('fx-ok',c.f.acc.tit==='hold'?'Signer et envoyer':'Confirmer')}</div>`;
+  return `${flowHead('Change','Changer des devises','Annuler')}
+  <label class="f">Depuis<select id="fxfrom"><option value="">Choisir un compte à vue…</option>${froms.map(s=>`<option value="${s.id}" ${x.from===s.id?'selected':''}>${esc(TIT[s.acc.tit].name)} · CAV ${s.ccy} · ${mi(s.bal,s.ccy)}</option>`).join('')}</select></label>
+  <label class="f">Vers<select id="fxto" ${c.f?'':'disabled'}><option value="">${c.f?(tos.length?'Choisir la devise…':'Aucun compte dans une autre devise'):'Choisissez d’abord le compte à débiter'}</option>${tos.map(s=>`<option value="${s.id}" ${x.to===s.id?'selected':''}>CAV ${s.ccy} · ${s.acc.num}</option>`).join('')}</select></label>
+  <div class="tabs s" role="tablist" aria-label="Sens du montant"><button role="tab" aria-selected="${x.mode==='sell'}" data-act="fx-mode" data-id="sell">Je vends</button><button role="tab" aria-selected="${x.mode==='buy'}" data-act="fx-mode" data-id="buy">Je veux recevoir</button></div>
+  <label class="f">Montant en ${c.f&&c.d?(x.mode==='sell'?c.f.ccy:c.d.ccy):'devise'}<input class="in" id="fxamt" inputmode="decimal" autocomplete="off" value="${esc(x.amt)}" placeholder="0"></label>
+  <div class="card mt" id="fxdet">${fxDetail()}</div>
+  <div class="sticky" id="fxcta"><button class="btn block" data-act="fx-next" ${c.ok?'':'disabled'}>Continuer</button></div>`}
+function fxExec(){const c=fxCalc(),x=S.fx,t=c.f.acc.tit,lab='Change · '+c.f.ccy+' → '+c.d.ccy;
+  if(t==='hold'){S.pending.push({id:'p'+Date.now(),tit:'hold',amount:c.debit,ccy:c.f.ccy,to:'Change '+c.f.ccy+' → '+c.d.ccy,by:'Vous',mine:true,kind:'fx'});x.done={wait:1,debit:c.debit,fc:c.f.ccy,recv:c.recv,dc:c.d.ccy,app:c.app};return}
+  c.f.bal-=c.debit;c.d.bal+=c.recv;X.ops.push(['18 déc.',t,lab,-c.debit,c.f.ccy,c.f.id],['18 déc.',t,lab,c.recv,c.d.ccy,c.d.id]);
+  const dd={id:'d'+(DOCS.length+1000),name:'Avis de change · '+c.f.ccy+' → '+c.d.ccy+' · 18 déc.',type:'Avis de change',tit:t,acc:c.f.acc.id,date:new Date(2026,11,18),fmt:'PDF',size:'96 Ko',unread:true};DOCS.unshift(dd);x.done={debit:c.debit,fc:c.f.ccy,recv:c.recv,dc:c.d.ccy,app:c.app,doc:dd.id}}
+/* — Réponse à une opération sur titres — */
+S.ostR={};S.ostFold={};S.ostS=null;S.refused=[];S.arbDone=false;
+const OSTK={o2:{kind:'div',dps:13},o3:{kind:'rights',ratio:8,disc:.85,rv:.02}};
+function ostHold(o){const s=holdersOf(o.n)[0],r=s&&titRows([s]).find(x=>x.n===o.n);return {s,qty:r?Math.floor(r.qty):0,px:r?r.q.price:100}}
+const ostNeeds=o=>!/^(Aucune|Automatique)/.test(o.act);
+const ostOpen=o=>lbDate(o.dl)>=TODAY;
+function ostCalc(o,st){const h=ostHold(o),k=OSTK[o.id];if(!k)return {h};
+  if(k.kind==='div'){const cash=h.qty*k.dps,issue=h.px*.9,n=Math.floor(cash/issue);return {h,k,cash,issue,n,rest:cash-n*issue}}
+  const max=Math.floor(h.qty/k.ratio),price=h.px*k.disc,n=Math.max(0,Math.min(max,st.n===undefined?max:st.n));return {h,k,max,price,n,debit:n*price,sale:h.qty*h.px*k.rv}}
+function ostSummary(o,r){const c=ostCalc(o,r);if(r.choice==='cash')return 'Dividende en numéraire : '+money(c.cash,'EUR');if(r.choice==='shares')return 'Dividende en actions : '+c.n+' action'+(c.n>1?'s':'')+' + '+money(c.rest,'EUR')+' en espèces';
+  if(r.choice==='sub')return 'Souscription de '+r.n+' action'+(r.n>1?'s':'')+' nouvelle'+(r.n>1?'s':'')+' · '+money(r.n*c.price,'EUR')+' débités';if(r.choice==='sell')return 'Vente des droits : environ '+money(c.sale,'EUR');return 'Droits laissés expirer'}
+function ostScreen(){const o=OSTS.find(x=>x.id===S.ostId);if(!o)return home();const r=S.ostR[o.id],h=ostHold(o),a=h.s&&subById(h.s.id).acc,hold=a&&a.tit==='hold',ed=S.ostS,open=ostOpen(o);
+  const info=`<div class="hd"><div class="sub">${esc(a?TIT[a.tit].name+' · '+a.label:'')}</div><h2 style="margin:2px 0 4px;font-family:var(--serif);font-weight:500;font-size:24px">${esc(o.n)}</h2><div class="sub">${esc(o.type)} · ${esc(o.det)}</div>
+    <div class="tags"><span class="chip">${o.dl==='—'?'Automatique':'Date limite : '+o.dl}</span><span class="chip">${h.qty} titres détenus</span></div></div>`;
+  if(!ostNeeds(o))return `${flowHead('Opération sur titres','Détails de l’opération','Retour')}${info}<div class="card mt"><b>Aucune réponse requise</b><p class="sub" style="margin:4px 0 0">${o.act==='Automatique'?'Cette opération est traitée automatiquement par la banque.':'Vous n’avez rien à faire : les actions gratuites sont créditées à la date de l’opération.'}</p></div>`;
+  if(r&&!ed)return `${flowHead('Opération sur titres','Votre réponse','Retour')}${info}<div class="card mt"><div class="row"><b>Réponse enregistrée</b><span class="chip ${r.status==='wait'?'':'ok'}">${r.status==='wait'?'En attente de la 2e signature':'Confirmée'}</span></div>
+    <p style="margin:8px 0 2px">${esc(ostSummary(o,r))}</p><p class="sub" style="margin:0">Enregistrée le ${r.at}${r.status==='wait'?' · Marc Delcourt doit signer avant le '+o.dl:''}</p></div>
+    ${open?`<p class="sub mt">Vous pouvez modifier votre réponse jusqu’au ${o.dl}.</p><button class="btn block" data-act="ost-edit">Modifier ma réponse</button>`:'<p class="sub mt">La date limite est passée : la réponse est définitive.</p>'}`;
+  const st=ed||(S.ostS={step:1,choice:r?r.choice:'',n:r?r.n:undefined}),c=ostCalc(o,st),k=OSTK[o.id];
+  const opts=k.kind==='div'?[['cash','Numéraire','Recevoir '+money(c.cash,'EUR')+' sur votre compte à vue (13 € par action).'],['shares','Actions nouvelles','Recevoir '+c.n+' action'+(c.n>1?'s':'')+' au prix de '+money(c.issue,'EUR')+' (décote de 10 %), le reliquat de '+money(c.rest,'EUR')+' en espèces.']]
+    :[['sub','Souscrire','1 action nouvelle pour '+k.ratio+' droits, au prix de '+money(c.price,'EUR')+'. Jusqu’à '+c.max+' action'+(c.max>1?'s':'')+'.'],['sell','Vendre mes droits','Environ '+money(c.sale,'EUR')+' selon le cours des droits.'],['lapse','Laisser expirer','Les droits perdent toute valeur à la date limite.']];
+  if(st.step===2)return `${flowHead('Opération sur titres','Confirmer ma réponse','Modifier').replace('data-act="flow-back"','data-act="ost-back"')}${info}<div class="card recap mt"><dl><dt>Ma réponse</dt><dd>${esc(ostSummary(o,st))}</dd>${st.choice==='sub'?`<dt>Compte débité</dt><dd>CAV EUR · ${a.num}</dd>`:''}<dt>Modifiable</dt><dd>Jusqu’au ${o.dl}</dd>${hold?'<dt>Validation</dt><dd>2 signatures</dd>':''}</dl></div>
+    ${st.choice==='lapse'?'<div class="vop warn3"><b>Attention</b><span>Laisser expirer ses droits peut entraîner une perte de valeur.</span></div>':''}<div class="sticky">${bioBtn('ost-ok',hold?'Signer et envoyer':'Confirmer')}</div>`;
+  return `${flowHead('Opération sur titres','Répondre à l’opération','Annuler')}${info}
+   <div class="card mt"><h2>Votre choix</h2><div class="opts">${opts.map(([v,t,s])=>`<button class="pick" role="radio" aria-checked="${st.choice===v}" data-act="ost-ch" data-id="${v}"><span><div class="t" style="font-weight:600">${t}</div><div class="s sub">${s}</div></span></button>`).join('')}</div>
+   ${st.choice==='sub'?`<div class="row mt"><span>Nombre d’actions à souscrire</span><span style="display:flex;gap:8px;align-items:center"><button class="chip" data-act="ost-n" data-d="-1" aria-label="Moins">−</button><b class="num">${c.n}</b><button class="chip" data-act="ost-n" data-d="1" aria-label="Plus">+</button></span></div><div class="sub">Montant à débiter : ${money(c.n*c.price,'EUR')}</div>`:''}</div>
+   <div class="sticky"><button class="btn block" data-act="ost-next" ${st.choice&&(st.choice!=='sub'||c.n>0)?'':'disabled'}>Continuer</button></div>`}
+function ostSave(){const o=OSTS.find(x=>x.id===S.ostId),st=S.ostS,h=ostHold(o),a=subById(h.s.id).acc,c=ostCalc(o,st);
+  S.ostR[o.id]={choice:st.choice,n:st.choice==='sub'?c.n:undefined,at:'18 déc.',status:a.tit==='hold'?'wait':'ok'};S.ostFold[o.id]=true;S.ostS=null}
+/* — Validation des arbitrages du compte conseil — */
+function arbData(){const s=subById('a2t'),nv=titRows([s]).find(x=>x.n==='Nvidia'),tot=s.bal,sell=nv?Math.max(0,nv.vN-tot*.08):38000,px=nv?nv.q.price*FX[nv.t.ccy]:100,qty=Math.max(1,Math.floor(sell/px)),sv=qty*px;
+  return [{id:'ar1',t:'Alléger Nvidia à 8 % du portefeuille',s:'Vente de '+qty+' titres Nvidia, environ '+money(sv,'EUR'),why:'La ligne pèse '+(nv?nf(nv.w,1):'12')+' % du compte : trop concentré.',amt:sv,side:'Vente'},
+    {id:'ar2',t:'Renforcer la poche obligataire',s:'Achat d’OAT 2032 pour environ '+money(sv,'EUR'),why:'Réinvestit le produit de la vente pour réduire le risque.',amt:sv,side:'Achat'}]}
+function arbScreen(){const A=arbData(),x=S.arb||(S.arb={ch:{},step:1});
+  if(S.arbDone)return `${head('Propositions','Arbitrages')}<div class="done"><div class="ck">${ic('chk',26)}</div><h2 class="num" style="font-size:26px;margin:0">Réponse enregistrée</h2><p class="sub">${x.sent||'Vos choix sont transmis à votre banquier. Les ordres acceptés sont exécutés à l’ouverture des marchés.'}</p><div class="row mt2" style="justify-content:center"><button class="btn" data-act="flow-back">Terminer</button></div></div>`;
+  const acc=A.filter(a=>x.ch[a.id]==='y'),fee=acc.reduce((t,a)=>t+a.amt*.0025,0),all=A.every(a=>x.ch[a.id]);
+  if(x.step===2)return `${flowHead('Conseil Croissance','Confirmer','Modifier').replace('data-act="flow-back"','data-act="arb-back"')}<div class="card recap mt"><dl>${A.map(a=>`<dt>${esc(a.t)}</dt><dd>${x.ch[a.id]==='y'?'<span class="ok">Accepté</span><br><span class="sub">'+esc(a.s)+'</span>':'Refusé'}</dd>`).join('')}
+    <dt>Frais estimés</dt><dd>${acc.length?money(fee,'EUR'):'—'}</dd><dt>Compte</dt><dd>Conseil Croissance · HD-014 2208</dd><dt>Valable jusqu’au</dt><dd>19 déc.</dd></dl></div>
+    <p class="sub mt">Une seule confirmation pour l’ensemble de vos choix.</p><div class="sticky">${bioBtn('arb-ok','Valider mes choix')}</div>`;
+  return `${flowHead('Conseil Croissance','Propositions d’arbitrage','Retour')}<div class="sub mt">Valables jusqu’au 19 déc. · Claire Vasseur. Acceptez ou refusez chaque proposition.</div>
+   ${A.map(a=>`<div class="card mt"><div class="row"><span class="chip">${a.side}</span><span class="num">${money(a.amt,'EUR')}</span></div><h2 style="margin:6px 0 2px">${esc(a.t)}</h2><div class="s sub">${esc(a.s)}</div><p class="sub" style="margin:6px 0">${esc(a.why)}</p>
+     <div class="tabs s" role="tablist" aria-label="Votre choix"><button role="tab" aria-selected="${x.ch[a.id]==='y'}" data-act="arb-ch" data-id="${a.id}" data-v="y">Accepter</button><button role="tab" aria-selected="${x.ch[a.id]==='n'}" data-act="arb-ch" data-id="${a.id}" data-v="n">Refuser</button></div></div>`).join('')}
+   <div class="sticky"><button class="btn block" data-act="arb-next" ${all?'':'disabled'}>Continuer</button></div>`}
+function arbSave(){const A=arbData(),x=S.arb,acc=A.filter(a=>x.ch[a.id]==='y'),t=THR.find(y=>y.id==='t1'),n=new Date();
+  const txt=acc.length?'Bonjour Claire, j’accepte : '+acc.map(a=>a.t.toLowerCase()).join(' ; ')+'.'+(acc.length<A.length?' Je refuse l’autre proposition.':''):'Bonjour Claire, je refuse les deux propositions d’arbitrage.';
+  t.msgs.push({from:'me',d:'18 déc.',h:String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0'),t:txt});t.unread=false;S.arbDone=true;x.sent=acc.length?'Vos choix sont transmis. '+acc.length+' ordre'+(acc.length>1?'s sont exécutés':' est exécuté')+' à l’ouverture des marchés.':'Votre refus est transmis à votre banquier.'}
+/* — Refus d'une signature : motif obligatoire — */
+const REFUS=['Montant erroné','Bénéficiaire inconnu ou suspect','Virement non attendu','Autre motif'];
+function refusScreen(){const p=S.pending.find(x=>!x.mine);if(!p)return home();const x=S.rf||(S.rf={reason:'',text:''}),sus=x.reason===REFUS[1];
+  return `${flowHead('Signature','Refuser le virement','Retour').replace('data-act="flow-back"','data-act="refus-back"')}
+  <div class="card recap mt"><dl><dt>Virement</dt><dd class="num">${dv(p.amount,p.ccy,2)}</dd><dt>Bénéficiaire</dt><dd>${esc(p.to)}</dd><dt>Déjà signé</dt><dd>${esc(p.by)}</dd></dl></div>
+  <div class="card mt"><h2>Pourquoi refusez-vous ?</h2><div class="opts">${REFUS.map(r=>`<button class="pick" role="radio" aria-checked="${x.reason===r}" data-act="rf-r" data-id="${esc(r)}"><span class="t" style="font-weight:600">${r}</span></button>`).join('')}</div>
+   <label class="f">Précisions${x.reason===REFUS[3]?' (obligatoire)':' (facultatif)'}<textarea class="in" id="rftext" rows="3" placeholder="Visibles par Marc Delcourt et le service virements">${esc(x.text)}</textarea></label>
+   ${sus?'<div class="vop bad3"><b>Fraude possible</b><span>Ne confirmez rien à un tiers. Contactez votre banquier : il peut bloquer les virements vers ce bénéficiaire.</span></div>':''}</div>
+  <div class="sticky" id="rfcta"><button class="btn block" data-act="refus-ok" ${x.reason&&(x.reason!==REFUS[3]||x.text.trim())?'':'disabled'}>Refuser le virement</button></div>`}
+function refusSave(){const p=S.pending.find(x=>!x.mine),x=S.rf,n=new Date();S.pending=S.pending.filter(y=>y!==p);S.refused.push(p);
+  THR.unshift({id:'t'+Date.now(),who:'Service virements',role:'Opérations',subj:'Virement refusé · '+money(p.amount,p.ccy)+' · '+p.to,tit:p.tit,acc:null,unread:true,msgs:[{from:'bank',d:'18 déc.',h:String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0'),t:'Vous avez refusé le virement de '+money(p.amount,p.ccy)+' vers '+p.to+'. Motif : '+x.reason+(x.text.trim()?' — '+x.text.trim():'')+'. Marc Delcourt a été informé ; aucun montant n’a été débité.'}]});S.rf=null}
+
+/* — Virements programmés : modifier montant ou date, suspendre / reprendre un récurrent — */
+const isSched=o=>isFutOp(o)&&/^Virement (récurrent|permanent|programmé)/.test(o[2]);
+const isRec=o=>/^Virement (récurrent|permanent)/.test(o[2]);
+const isSusp=o=>/ · suspendu$/.test(o[2]);
+function fut2iso(l){const [j,m]=l.split(' '),i=MI.findIndex(x=>m.startsWith(x)),y=new Date(2026,i,+j)<TODAY?2027:2026;return y+'-'+String(i+1).padStart(2,'0')+'-'+String(+j).padStart(2,'0')}
+function schedSheet(){const o=S.opx;if(!o)return '';const s=subById(o[5]),hold=o[1]==='hold',iso=fut2iso(o[0]),min=MIN_DATE;
+  return `<div class="scrim" data-act="close"><div class="sheet" role="dialog" aria-label="Modifier le virement" data-stop><h3>Modifier le virement</h3><div class="sub">${esc(o[2].replace(/ · suspendu$/,''))}${s?' · '+esc(TIT[s.acc.tit].name):''}</div>
+  <label class="f">Montant (${o[4]})<input class="in" id="sch-amt" inputmode="decimal" value="${Math.abs(o[3])}"></label>
+  <label class="f">${isRec(o)?'Prochaine échéance':'Date d’exécution'}<input class="in" id="sch-date" type="date" min="${min}" value="${iso<min?min:iso}"></label>
+  <p class="sub">Modifiable jusqu’à la veille de l’exécution, 17 h.${hold?' Holding : la modification doit être signée à nouveau par Marc Delcourt.':''}${isRec(o)?' Les échéances suivantes reprennent ce montant.':''}</p>
+  <div class="row" style="gap:8px;margin-top:10px"><button class="btn" style="flex:1" data-act="sched-save">Enregistrer</button><button class="btn alt" data-act="sched-cancel">Annuler</button></div></div></div>`}
+/* — Pièces jointes de la messagerie — */
+const ATT={};const ATTMAX=10*1024*1024;S.att=[];S.ratt=[];S.conf=null;
+function attAdd(files,list){for(const f of files){if(f.size>ATTMAX){toast('« '+f.name+' » dépasse 10 Mo');continue}let n=f.name,i=1;while(ATT[n])n=f.name.replace(/(\.[^.]+)?$/,' ('+(++i)+')$1');ATT[n]={url:URL.createObjectURL(f),size:f.size,type:f.type};list.push(n)}}
+const szTxt=n=>n>1048576?nf(n/1048576,1)+' Mo':Math.max(1,Math.round(n/1024))+' Ko';
+function attBar(list,id,key){return `<div class="attbar">${list.map(n=>`<span class="chip att">${ic('doc',13)} ${esc(n)} <small>${ATT[n]?szTxt(ATT[n].size):''}</small><button data-act="att-rm" data-id="${esc(n)}" data-k="${key}" aria-label="Retirer ${esc(n)}">×</button></span>`).join('')}<label class="chip" for="${id}" tabindex="0">${ic('plus',13)} Joindre un document</label><input type="file" id="${id}" accept=".pdf,.jpg,.jpeg,.png,.heic,.doc,.docx" multiple hidden></div>`}
+function attOpen(n){const a=ATT[n];if(a){const l=document.createElement('a');l.href=a.url;l.target='_blank';l.rel='noopener';if(/^data:/.test(a.url)||!/pdf|image/.test(a.type||'')){l.download=n}l.click();return}
+  dlBlob(n.replace(/\.pdf$/i,'')+'.pdf',pdfDoc(n.replace(/\.pdf$/i,''),['Pièce jointe : '+n,'Émetteur : Agence privée','Date : 16 déc. 2026','','Document de démonstration - données fictives']));toast('Pièce jointe ouverte (PDF de démonstration)')}
+function confCard(){const st=S.conf?'En vérification':'À fournir',cl=S.conf?'':'warnt';
+  return `<div class="card mt"><div class="row"><b>Justificatif de domicile</b><span class="chip ${cl}">${st}</span></div><p class="sub" style="margin:6px 0">${S.conf?'Reçu le '+S.conf.at+' · '+esc(S.conf.name)+'. Vérification sous 48 h.':'Moins de 3 mois : facture d’énergie, quittance de loyer ou avis d’imposition. PDF ou photo, 10 Mo maximum.'}</p>
+  ${S.conf?'':`<label class="btn block" for="fconf" tabindex="0" style="text-align:center">Déposer le justificatif</label><input type="file" id="fconf" accept=".pdf,.jpg,.jpeg,.png,.heic" hidden>`}</div>`}
+/* — Poser une question sur l'écran ou sur un document : capture annotable envoyée au banquier — */
+async function captureEl(el){const r=el.getBoundingClientRect(),W=Math.ceil(r.width),H=Math.ceil(r.height),clone=el.cloneNode(true),oc=el.querySelector('#content'),cc=clone.querySelector('#content');
+  if(oc&&cc){const cin=cc.querySelector('.cin');if(cin)cin.style.transform='translateY(-'+oc.scrollTop+'px)';cc.style.overflow='hidden'}
+  clone.style.cssText+=';width:'+W+'px;height:'+H+'px;border:0;border-radius:0';clone.querySelectorAll('.toast,.askq').forEach(x=>x.remove());
+  const css=[...document.querySelectorAll('style')].map(s=>s.textContent).join('\n'),html=new XMLSerializer().serializeToString(clone);
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'"><foreignObject x="0" y="0" width="'+W+'" height="'+H+'"><div xmlns="http://www.w3.org/1999/xhtml" data-mode="'+S.mode+'" style="width:'+W+'px;height:'+H+'px;overflow:hidden;font-family:system-ui,sans-serif"><style>'+css+'</style>'+html+'</div></foreignObject></svg>';
+  const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await img.decode();
+  const sc=Math.min(2,1400/W),cv=document.createElement('canvas');cv.width=Math.round(W*sc);cv.height=Math.round(H*sc);const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);g.drawImage(img,0,0,cv.width,cv.height);return cv.toDataURL('image/png')}
+const ASKX=['ask','compose','docv','search'];
+const askLink=()=>ASKX.includes(S.screen)?'':`<div class="askq"><button class="lnk" data-act="ask">Une question sur cet écran ?</button></div>`;
+async function askStart(){const doc=S.screen==='docv',el=doc?document.querySelector('.docpage'):document.getElementById('frame');if(!el)return;
+  const h1=document.querySelector('#content h1,.top h1'),title=doc?(DOCS.find(d=>d.id===S.docId)||{}).name:(h1?h1.textContent:'cet écran');let img=null;
+  try{img=await captureEl(el)}catch(e){img=null}
+  S.ret=snap();S.ask={img,title,doc,tool:'pen',color:'#8C3A45',strokes:[],rem:''};go('ask')}
+function askScreen(){const a=S.ask;if(!a)return home();
+  return `${flowHead('Message au banquier',a.doc?'Question sur le document':'Question sur l’écran','Annuler')}
+  <p class="sub" style="margin:6px 0">${a.img?'Entourez ou surlignez ce qui vous pose question.':'La capture n’est pas disponible sur cet appareil : décrivez votre question ci-dessous.'}</p>
+  ${a.img?`<div class="askc"><canvas id="askc" aria-label="Capture annotable"></canvas></div>
+  <div class="asktools"><div class="tabs s" role="tablist" aria-label="Outil"><button role="tab" aria-selected="${a.tool==='pen'}" data-act="ask-tool" data-id="pen">Stylo</button><button role="tab" aria-selected="${a.tool==='rect'}" data-act="ask-tool" data-id="rect">Cadre</button></div>
+  <span class="askcols">${['#8C3A45','#2F7A6E','#10282F'].map(c=>`<button class="askcol" aria-pressed="${a.color===c}" style="background:${c}" data-act="ask-col" data-id="${c}" aria-label="Couleur"></button>`).join('')}</span>
+  <button class="chip" data-act="ask-undo" ${a.strokes.length?'':'disabled'}>Annuler</button></div>`:''}
+  <label class="f">Votre question<textarea class="in" id="askrem" rows="3" placeholder="Par exemple : que représente ce montant ?">${esc(a.rem)}</textarea></label>
+  <p class="sub">${a.doc?'Document :':'Écran :'} ${esc(a.title||'')} · envoyé à Claire Vasseur, votre banquier privé.</p>
+  <div class="sticky"><button class="btn block" data-act="ask-send">Envoyer à mon banquier</button></div>`}
+function askDraw(){const a=S.ask,cv=document.getElementById('askc');if(!a||!cv||!a.im)return;const g=cv.getContext('2d');g.clearRect(0,0,cv.width,cv.height);g.drawImage(a.im,0,0,cv.width,cv.height);
+  const all=a.cur?a.strokes.concat([a.cur]):a.strokes;g.lineCap='round';g.lineJoin='round';
+  for(const s of all){g.strokeStyle=s.c;g.lineWidth=Math.max(3,cv.width/(s.t==='pen'?110:130));
+    if(s.t==='pen'){g.beginPath();s.p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke()}else{const [x0,y0,x1,y1]=s.r;g.strokeRect(x0,y0,x1-x0,y1-y0)}}}
+function askInit(){const a=S.ask,cv=document.getElementById('askc');if(!a||!cv)return;const im=new Image();im.onload=()=>{a.im=im;cv.width=im.naturalWidth;cv.height=im.naturalHeight;askDraw()};im.src=a.img;
+  const pt=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
+  cv.addEventListener('pointerdown',e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);const p=pt(e);a.cur=a.tool==='pen'?{t:'pen',c:a.color,p:[p]}:{t:'rect',c:a.color,r:[p[0],p[1],p[0],p[1]]}});
+  cv.addEventListener('pointermove',e=>{if(!a.cur)return;const p=pt(e);if(a.cur.t==='pen')a.cur.p.push(p);else{a.cur.r[2]=p[0];a.cur.r[3]=p[1]}askDraw()});
+  const end=()=>{if(a.cur){a.strokes.push(a.cur);a.cur=null;askDraw();const u=document.querySelector('[data-act="ask-undo"]');if(u)u.disabled=false}};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end)}
+function askSend(){const a=S.ask,cv=document.getElementById('askc'),n=new Date(),rem=(document.getElementById('askrem')||{value:a.rem}).value.trim();if(!rem)return toast('Écrivez votre question');
+  let att=[];if(cv&&a.im){const url=cv.toDataURL('image/png'),nm='Capture annotée · '+(a.title||'écran').slice(0,40)+'.png';ATT[nm]={url,size:Math.round(url.length*.75),type:'image/png'};att=[nm]}
+  THR.unshift({id:'t'+Date.now(),who:'Claire Vasseur',role:'Banquier privé',subj:(a.doc?'Question sur le document : ':'Question sur l’écran : ')+(a.title||''),tit:null,acc:null,unread:false,msgs:[{from:'me',d:'18 déc.',h:String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0'),t:rem,att}]});S.ask=null;flowBack();toast('Question envoyée à votre banquier')}
+function docvScreen(){const d=DOCS.find(x=>x.id===S.docId);if(!d)return docsScreen();const ac=docAcc(d),R=rnd(hashId(d.name));
+  const rows=Array.from({length:5},(_,i)=>[i+1,['Dividende','Achat','Coupon','Virement','Frais de tenue','Taxe'][Math.floor(R()*6)]+' · '+['Air Liquide','LVMH','OAT 2032','Étude Maurel','Lakeview'][Math.floor(R()*5)],(R()<.5?'−':'+')+nf(200+R()*48000,2)+' €']);
+  return `${flowHead('Documents','Document','Documents')}
+  <div class="docpage"><div class="dph"><b>Agence privée</b><span>${esc(d.type)}</span></div><h2 style="font-family:var(--serif);font-weight:500;font-size:20px;margin:10px 0 2px">${esc(d.name)}</h2>
+   <div class="s sub">${esc(TIT[d.tit].name)}${ac?' · '+esc(ac.label)+' · '+ac.num:''} · ${lab(d.date)} ${d.date.getFullYear()}</div>
+   <table class="dpt"><thead><tr><th>N°</th><th>Libellé</th><th>Montant</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td><td class="num">${r[2]}</td></tr>`).join('')}</tbody></table>
+   <p class="s sub" style="margin-top:10px">Aperçu de démonstration · données fictives · ${d.fmt} ${d.size}</p></div>
+  <div class="acts" style="grid-template-columns:repeat(3,minmax(0,1fr))"><button class="btn" data-act="docv-dl">${ic('dl',16)}Télécharger</button><button class="btn alt" data-act="docv-share">Envoyer</button><button class="btn alt" data-act="ask">${ic('msg',16)}Question</button></div>`}
+/* — Ajout de bénéficiaire par dépôt de RIB ou scan de QR code — */
+const RIBX={name:'Atelier Lumière',iban:'FR14 2004 1010 0505 0001 3M02 606',held:'ATELIER LUMIERE SARL'},QRX={name:'Association Les Amis du Livre',iban:'FR14 2004 1010 0505 0001 3M02 606',held:'LES AMIS DU LIVRE',amt:45,ref:'Cotisation 2027'};
+function parseEPC(t){const L=String(t).split(/\r?\n/);if(L[0]!=='BCD'||L[3]!=='SCT')return null;const am=/^EUR([\d.]+)/.exec(L[7]||'');return {name:L[5]||'',iban:(L[6]||'').replace(/\s/g,''),amt:am?+am[1]:0,ref:L[10]||L[9]||'',held:(L[5]||'').toUpperCase()}}
+const bHeld=b=>b.src&&b.name===b.srcName?b.srcHeld:[b.name.trim().toUpperCase(),b.name.trim().toUpperCase()+' ET FILS','CLUB DE TENNIS DU 7E'][hashId(b.name.trim())%3];
+const bTemp=b=>({name:b.name.trim(),real:b.name.trim(),held:bHeld(b),ccy:b.zone==='sepa'?'EUR':b.ccy,na:b.zone==='sepa'?0:1});
+function bFrom(x,src){const b=S.b;b.name=x.name;b.iban=x.iban;b.zone='sepa';b.src=src;b.srcName=x.name;b.srcHeld=x.held;b.review=true;b.reading=false;b.step=1;if(x.amt){b.qrAmt=x.amt;b.qrRef=x.ref}}
+function bVopBlock(b){const t=bTemp(b),r=vopOf(t),nm=esc(t.name);
+  if(r.r==='na')return `<div class="vop na"><b>Vérification du nom non disponible</b><span>Ce compte est hors du schéma européen de vérification. Contrôlez les coordonnées avec votre interlocuteur.</span></div>`;
+  if(r.r==='full')return `<div class="vop ok"><b>✓ Correspondance complète</b><span>Le nom « ${nm} » correspond au titulaire du compte.</span></div>`;
+  const ack=`<button class="vack" role="checkbox" aria-checked="${!!b.vopAck}" data-act="bvack"><i></i><span>${r.r==='partial'?'Je confirme ce bénéficiaire malgré l’écart':'Je comprends le risque et je confirme'}</span></button>`;
+  return r.r==='partial'?`<div class="vop warn3"><b>⚠ Correspondance partielle</b><span>Nom saisi : « ${nm} ». Nom au compte : « ${esc(r.held)} ».</span>${ack}</div>`:`<div class="vop bad3"><b>✕ Pas de correspondance</b><span>Le nom « ${nm} » ne correspond pas au titulaire (« ${esc(r.held)} »). Risque de fraude.</span>${ack}</div>`}
+const needAck=b=>{const r=vopOf(bTemp(b)).r;return r==='partial'||r==='none'};
+function qrSheet(){return `<div class="scrim" data-act="qr-close"><div class="sheet qrsheet" role="dialog" aria-label="Scanner un QR code" data-stop><h3>Scanner un QR code</h3>
+  <div class="qrv"><video id="qrvid" playsinline muted></video><div class="qrf"></div><div class="qrmsg" id="qrmsg">Cadrez le QR code de la facture ou du RIB</div></div>
+  <div class="row" style="gap:8px;margin-top:10px"><button class="btn alt" style="flex:1" data-act="qr-sim">Simuler la lecture d’un QR</button><button class="btn alt" data-act="qr-close">Annuler</button></div></div></div>`}
+let QRS=null;
+async function qrStart(){const v=document.getElementById('qrvid'),m=document.getElementById('qrmsg');if(!v||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){if(m)m.textContent='Caméra indisponible : utilisez la simulation.';return}
+  try{const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});QRS=st;v.srcObject=st;await v.play();
+    if('BarcodeDetector' in window){const det=new BarcodeDetector({formats:['qr_code']});const tick=async()=>{if(!QRS)return;try{const r=await det.detect(v);if(r.length){const x=parseEPC(r[0].rawValue);if(x){qrStop();S.sheet=null;bFrom(x,'qr');return render()}}}catch(e){}setTimeout(tick,350)};tick()}else if(m)m.textContent='Lecture automatique indisponible : utilisez la simulation.'}
+  catch(e){if(m)m.textContent='Accès à la caméra refusé : utilisez la simulation.'}}
+function qrStop(){if(QRS){QRS.getTracks().forEach(t=>t.stop());QRS=null}}
+
 /* ——— En-tête, navigation ——— */
-const NOSCOPE=['events','vir','ben','favs','thread','compose','titre','ribs','rib','reglages','sign','search'];
+const NOSCOPE=['ask','docv','fx','ostr','arb','refus','events','vir','ben','favs','thread','compose','titre','ribs','rib','reglages','sign','search'];
 function head(hello,title,back){
   const sc=S.scope==='all'?{n:'Toute la relation',c:'#667579'}:{n:TIT[S.scope].name,c:TIT[S.scope].color};
   return `<header class="top${NOSCOPE.includes(S.screen)?' noscope':''}"><div>${back||''}<div class="hello">${hello}</div><h1>${title}</h1></div>
   <div class="row" style="gap:8px"><button class="sbar" data-act="goto" data-id="search" aria-label="Rechercher dans l’application">${ic('search',15)}<span>Rechercher dans l’application</span><kbd>/</kbd></button><button class="scope" data-act="scope" aria-haspopup="dialog" title="Changer de titulaire"><span class="dot" style="background:${sc.c}"></span><span>${sc.n}</span><b class="cu">${CUR}</b>▾</button><button class="ico" aria-label="Notifications${nbadge()?' : '+nbadge()+' non lue'+(nbadge()>1?'s':''):''}" data-act="notif">${ic('bell',16)}${nbadge()?`<b class="bdg">${nbadge()}</b>`:''}</button><button class="ico s-ico" aria-label="Rechercher" data-act="goto" data-id="search">${ic('search',16)}</button></div></header>`;
 }
 const NAV=[['home','Accueil','home'],['pat','Patrimoine','pat'],['vir','Virer','vir'],['ops','Opérations','list'],['more','Plus','more']];
-const cur=()=>({compte:'pat',sign:'home',docs:'more',thread:'msg',compose:'msg',ben:'more',bens:'more',reglages:'more',ribs:'more',rib:'more',titre:'pat',favs:'vir',events:'more'}[S.screen]||S.screen);
+const cur=()=>({compte:'pat',sign:'home',docs:'more',thread:'msg',compose:'msg',ben:'more',bens:'more',reglages:'more',ribs:'more',rib:'more',titre:'pat',favs:'vir',events:'more',fx:'vir',ostr:'pat',arb:'pat',refus:'home',ask:'more',docv:'more'}[S.screen]||S.screen);
 const unread=()=>THR.filter(t=>t.unread).length;
 function rail(){
-  const sc=({compte:'pat',sign:'home',thread:'msg',compose:'msg',ben:'bens',titre:'pat',favs:'vir'}[S.screen]||S.screen);
+  const sc=({compte:'pat',sign:'home',thread:'msg',compose:'msg',ben:'bens',titre:'pat',favs:'vir',fx:'vir',ostr:'pat',arb:'pat',refus:'home',ask:'home',docv:'docs'}[S.screen]||S.screen);
   return `<nav class="rail" aria-label="Navigation"><div class="logo">Agence privée<small>Espace client</small></div>
   ${[['home','Accueil','home',''],['pat','Patrimoine','pat',''],['vir','Virements','vir','V'],['ops','Opérations','list',''],['docs','Documents','doc',''],['bens','Bénéficiaires','user',''],['events','Live et replays','film',''],['msg','Messages','msg',''],['reglages','Réglages','sliders','']].map(([id,l,i,k])=>`<button class="n" data-act="nav" data-id="${id}" ${sc===id?'aria-current="page"':''}>${ic(i,18)}${l}${id==='msg'&&unread()?`<b class="bdg r">${unread()}</b>`:''}${k?`<kbd>${k}</kbd>`:''}</button>`).join('')}
   <div class="banker"><span>Votre banquier privé</span>Claire Vasseur<span>Ligne directe · 09:00–18:00</span></div></nav>`;
@@ -1711,7 +1916,7 @@ function detail(a,embedded){
   const t=TIT[a.tit];
   const extra={
     mandat:`<div class="mt"><div class="sub">Orientation</div><div>Équilibré · gérant : Julien Roche</div><button class="btn alt mt" data-act="toast" data-m="Hors périmètre de ce prototype">Rapport de gestion T4</button></div>`,
-    conseil:`<div class="mt"><div class="sub">À valider</div><div>2 propositions d’arbitrage</div><button class="btn mt" data-act="toast" data-m="Hors périmètre de ce prototype">Examiner les propositions</button></div>`,
+    conseil:S.arbDone?'':`<div class="mt"><div class="sub">À valider</div><div>2 propositions d’arbitrage</div><button class="btn mt" data-act="arb-go">Examiner les propositions</button></div>`,
     libre:`<div class="mt"><button class="btn alt" data-act="toast" data-m="Hors périmètre de ce prototype">Passer un ordre</button></div>`}[a.mode];
   return `${embedded?'':`<button class="back" data-act="nav" data-id="pat">${ic('back',16)} Patrimoine</button>`}
   <nav class="crumb" aria-label="Fil d’Ariane"><span>Relation Delcourt</span><i>›</i><span>${t.name}</span><i>›</i><b>${a.label}</b>${S.focus&&subById(S.focus)&&subById(S.focus).acc.id===a.id?'<i>›</i><b>'+subName(subById(S.focus))+'</b>':''}</nav>
@@ -1866,7 +2071,7 @@ function signScreen(){
   const p=S.pending.find(x=>!x.mine); if(!p) return home();
   return `${head('Signature','Signer le virement',`<button class="back" data-act="nav" data-id="home">${ic('back',16)} Accueil</button>`)}
   <div class="card recap mt"><dl><dt>Titulaire</dt><dd>${TIT[p.tit].name}</dd><dt>Bénéficiaire</dt><dd>${p.to}</dd><dt>Montant</dt><dd class="num" style="font-size:22px">${dv(p.amount,p.ccy,2)}</dd><dt>Déjà signé</dt><dd>${p.by}</dd><dt>Date de valeur</dt><dd>Demain</dd></dl></div>
-  <div class="mt2" style="display:flex;gap:8px"><button class="btn block" data-act="dosign"><span class="mm">Signer avec Face ID</span><span class="wm">Signer avec ma carte Digipass</span></button><button class="btn alt" data-act="toast" data-m="Refus hors périmètre">Refuser</button></div>`;
+  <div class="mt2" style="display:flex;gap:8px"><button class="btn block" data-act="dosign"><span class="mm">Signer avec Face ID</span><span class="wm">Signer avec ma carte Digipass</span></button><button class="btn alt" data-act="refus-go">Refuser</button></div>`;
 }
 function opsScreen(){const upc=S.opsTab==='upc',id=upc?'ops-upc':'ops-past';
   return `${head('Mouvements','Opérations')}
@@ -1887,9 +2092,11 @@ const RCPT={banquier:['Claire Vasseur','Banquier privé'],gerant:['Julien Roche'
 const ctxChip=t=>t.acc?`<button class="chip" data-act="open" data-id="${t.acc}">${ACC.find(a=>a.id===t.acc).label} · ${ACC.find(a=>a.id===t.acc).num} ›</button>`:t.tit?`<span class="chip">${dot(t.tit)} ${TIT[t.tit].name}</span>`:'';
 function threadView(t){
   return `<div class="hd"><div class="sub">${t.who} · ${t.role}</div><h2 style="margin:2px 0 6px;font-family:var(--serif);font-weight:500;font-size:22px">${esc(t.subj)}</h2>${ctxChip(t)}</div>
-  <div class="thread">${t.msgs.map(m=>`<div class="m ${m.from==='me'?'me':''}"><div class="s">${m.from==='me'?'Vous':t.who} · ${m.d} ${m.h}</div><div>${esc(m.t)}</div>${(m.att||[]).map(f=>`<button class="chip" data-act="toast" data-m="Pièce jointe hors périmètre">Pièce jointe · ${f}</button>`).join('')}</div>`).join('')}</div>
+  ${t.id==='t1'&&!S.arbDone?`<button class="btn block" style="margin-top:10px" data-act="arb-go">Examiner les propositions</button>`:''}
+  ${t.id==='t4'?confCard():''}
+  <div class="thread">${t.msgs.map(m=>`<div class="m ${m.from==='me'?'me':''}"><div class="s">${m.from==='me'?'Vous':t.who} · ${m.d} ${m.h}</div><div>${esc(m.t)}</div>${(m.att||[]).map(f=>`<button class="chip att" data-act="att-open" data-id="${esc(f)}">${ic('doc',13)} ${esc(f)}</button>`).join('')}</div>`).join('')}</div>
   <label class="f">Répondre<textarea class="in" id="reply" rows="3" placeholder="Votre message">${esc(S.reply)}</textarea></label>
-  <div class="row mt"><button class="chip" data-act="toast" data-m="Pièce jointe hors périmètre">Joindre un document</button><button class="btn" data-act="sendmsg" data-id="${t.id}">Envoyer</button></div>
+  ${attBar(S.ratt,'fatt2','r')}<div class="row mt"><span></span><button class="btn" data-act="sendmsg" data-id="${t.id}">Envoyer</button></div>
   <p class="sub">Messagerie chiffrée. Réponse sous 1 jour ouvré. Ne communiquez jamais vos codes d’accès.</p>`;
 }
 function msgScreen(){
@@ -1943,7 +2150,7 @@ function threadScreen(){
   return `${head('Message','Message',`<button class="back" data-act="nav" data-id="msg">${ic('back',16)} Messages</button>`)}${threadView(t)}`;
 }
 const newC=ctx=>{const a=ctx&&ctx[0]==='a'?ACC.find(x=>x.id===ctx.slice(2)):null;return {to:a&&a.mode==='mandat'?'gerant':'banquier',ctx:ctx||'all',subj:'',body:''}};
-function backTo(b){S.acc=b.acc;S.focus=b.focus;S.stab=b.stab;S.dtab=b.dtab;S.pbench=b.pbench;go(b.screen)}
+function backTo(b){S.acc=b.acc;S.focus=b.focus;S.stab=b.stab;S.dtab=b.dtab;S.pbench=b.pbench;if(b.thread)S.thread=b.thread;if(b.title!==undefined)S.title=b.title;go(b.screen)}
 function composeScreen(){
   const c=S.c||newC(),sel=(a,b)=>a===b?'selected':'';
   return `${head('Messagerie sécurisée','Nouveau message',c.back?`<button class="back" data-act="compose-back">${ic('back',16)} Retour au compte</button>`:`<button class="back" data-act="nav" data-id="msg">${ic('back',16)} Messages</button>`)}
@@ -1951,7 +2158,7 @@ function composeScreen(){
   <label class="f">Concerne<select id="cctx"><option value="all">Toute la relation</option>${Object.keys(TIT).map(k=>`<optgroup label="${esc(TIT[k].name)}"><option value="t:${k}" ${sel(c.ctx,'t:'+k)}>Le titulaire</option>${ACC.filter(a=>a.tit===k).map(a=>`<option value="a:${a.id}" ${sel(c.ctx,'a:'+a.id)}>${a.label} · ${a.num}</option>`).join('')}</optgroup>`).join('')}</select></label>
   <label class="f">Objet<input class="in" id="csubj" value="${esc(c.subj)}" placeholder="Par exemple : question sur un arbitrage"></label>
   <label class="f">Message<textarea class="in" id="cbody" rows="6">${esc(c.body)}</textarea></label>
-  <div class="row mt"><button class="chip" data-act="toast" data-m="Pièce jointe hors périmètre">Joindre un document</button><button class="btn" data-act="csend">Envoyer</button></div>
+  ${attBar(S.att,'fatt','c')}<div class="row mt"><span></span><button class="btn" data-act="csend">Envoyer</button></div>
   <p class="sub">Messagerie chiffrée. Réponse sous 1 jour ouvré.</p>`;
 }
 
@@ -1971,7 +2178,7 @@ function bHint(){const b=S.b,raw=b.iban.replace(/\s/g,'').toUpperCase();
     return raw.length<15?'<span class="sub">Saisie en cours…</span>':'<span class="err">IBAN invalide : vérifiez les caractères saisis.</span>';}
   if(b.bic&&!bicOk(b.bic))return '<span class="err">Code BIC / SWIFT invalide (8 ou 11 caractères).</span>';
   return '<span class="sub">Le BIC / SWIFT identifie la banque du bénéficiaire.</span>';}
-function bCta(){return `<button class="btn block" data-act="bsend" ${bValid(S.b)?'':'disabled'}><span class="mm">Ajouter avec Face ID</span><span class="wm">Ajouter avec ma carte Digipass</span></button>`}
+function bCta(){return `<button class="btn block" data-act="bsend" ${bValid(S.b)?'':'disabled'}>Vérifier le nom et continuer</button>`}
 function benScreen(){
   const b=S.b||(S.b=newB()),sepa=b.zone==='sepa';
   if(b.done){const e=BEN.find(x=>x.id===b.done);
@@ -1980,7 +2187,13 @@ function benScreen(){
     <p class="sub">${esc(e.name)} · ${e.iban}</p>
     <p class="sub">Premier virement : contrôle renforcé, exécution à J+1.</p>
     <div class="row mt2" style="justify-content:center;gap:8px;flex-wrap:wrap"><button class="btn alt" data-act="bens-go">Voir mes bénéficiaires</button><button class="btn" data-act="bfinish">${b.from==='vir'?'Continuer le virement':'Faire un virement'}</button></div></div>`;}
+  if(b.step===2){const nm=b.name.trim();return `${head('Virements externes','Vérifier le bénéficiaire',`<button class="back" data-act="bedit">${ic('back',16)} Modifier</button>`)}
+    <div class="card recap mt"><dl><dt>Nom</dt><dd>${esc(nm)}</dd><dt>${sepa?'IBAN':'Compte'}</dt><dd>${esc(b.iban)}</dd>${sepa?'':`<dt>Pays · devise</dt><dd>${COUNTRY[b.country]||b.country} · ${b.ccy}</dd>`}${b.label.trim()?`<dt>Surnom</dt><dd>${esc(b.label)}</dd>`:''}</dl></div>
+    ${bVopBlock(b)}<p class="sub mt">Premier virement : contrôle renforcé, exécution à J+1.</p>
+    <div class="sticky"><button class="btn block" data-act="bsend2" ${needAck(b)&&!b.vopAck?'disabled':''}><span class="mm">Ajouter avec Face ID</span><span class="wm">Ajouter avec ma carte Digipass</span></button></div>`}
   return `${head('Virements externes','Nouveau bénéficiaire',`<button class="back" data-act="bcancel">${ic('back',16)} Annuler</button>`)}
+  ${b.reading?`<div class="card mt"><b>Lecture du document…</b><div class="sub">Nous repérons le nom et l’IBAN.</div></div>`:`<div class="bq"><label class="bqb" for="frib" tabindex="0">${ic('doc',18)}<span><b>Déposer un RIB</b><small>PDF ou photo, lecture automatique</small></span></label><input type="file" id="frib" accept="application/pdf,image/*" hidden><button class="bqb onlym" data-act="qr-open">${ic('qr',18)}<span><b>Scanner un QR code</b><small>Facture ou QR SEPA</small></span></button></div>`}
+  ${b.review?`<div class="hint mt"><span class="ok">Lu sur ${b.src==='qr'?'le QR code':'votre document'} : vérifiez le nom et l’IBAN avant de continuer.</span></div>`:''}
   <div class="bform">
   <label class="f">Nom du bénéficiaire<input class="in" id="bname" autocomplete="off" value="${esc(b.name)}" placeholder="Nom ou raison sociale"></label>
   ${sepa?`<label class="f">IBAN<input class="in" id="biban" autocomplete="off" value="${esc(b.iban)}" placeholder="FR76 …"></label>`
@@ -2023,11 +2236,17 @@ const NOTES={
  bens:{m:['Liste des bénéficiaires avec leur périmètre d’utilisation'],w:['Entrée directe dans le rail latéral']},
  ben:{m:['Un seul écran : nom, IBAN, surnom facultatif','IBAN contrôlé pendant la saisie (clé de contrôle)','Confirmation biométrique (Face ID)'],w:['Même écran, confirmation par carte Digipass']},
 events:{m:['Lecteur en tête : lives et replays des événements de la banque, vitesse de lecture réglable','Replays filtrables par thème ; prochain rendez-vous avec rappel','Contenus et lecteur à brancher sur la plateforme vidéo de la banque (flux en direct et à la demande)'],w:['Lecteur et liste côte à côte, même contenu']},
+ fx:{m:['Le cours est fixé la veille à 17 h pour toute la journée : il ne bouge pas avant la confirmation','Marge incluse dans le taux et détaillée (cours de référence, marge, taux appliqué, montant débité et reçu)','Uniquement entre comptes à vue du même titulaire ; holding : 2 signatures'],w:['Même écran, centré']},
+ ostr:{m:['Réponse modifiable jusqu’à la date limite ; message repliable une fois consulté','Dividende optionnel : numéraire ou actions (reliquat en espèces). Augmentation de capital : souscrire, vendre les droits ou laisser expirer','Holding : réponse soumise à 2 signatures, comme un virement'],w:['Même écran']},
+ arb:{m:['Un choix par proposition, un récapitulatif, une seule confirmation','La réponse part dans la conversation avec le banquier'],w:['Même écran']},
+ refus:{m:['Motif obligatoire ; le cosignataire et le service virements sont informés','Motif « bénéficiaire suspect » : alerte fraude et appel au banquier'],w:['Même écran']},
+ ask:{m:['Lien discret en bas de chaque écran : « Une question sur cet écran ? »','Capture de l’écran, annotable au doigt (stylo, cadre), avec une remarque, envoyée au banquier dans la messagerie','Même principe depuis un document'],w:['Même écran']},
+ docv:{m:['Aperçu du document avant téléchargement ; actions Télécharger, Envoyer, Question'],w:['Même écran']},
  more:{m:['Le menu regroupe les sections hors barre d’onglets'],w:['Non utilisé : tout est dans le rail']}
 };
 function notes(){
   const n=NOTES[S.screen]||NOTES.home;
-  return `<h3>${{search:'Recherche',titre:'Fiche valeur',ribs:'RIB',rib:'RIB',reglages:'Réglages',favs:'Virements favoris',thread:'Message',compose:'Nouveau message',ben:'Nouveau bénéficiaire',bens:'Bénéficiaires',ops:'Opérations',docs:'Documents',home:'Accueil',pat:'Patrimoine',compte:'Détail du compte',vir:'Virement',sign:'Signature',msg:'Messages',more:'Plus',events:'Live et replays'}[S.screen]}</h3>
+  return `<h3>${{search:'Recherche',titre:'Fiche valeur',ribs:'RIB',rib:'RIB',reglages:'Réglages',favs:'Virements favoris',thread:'Message',compose:'Nouveau message',ben:'Nouveau bénéficiaire',bens:'Bénéficiaires',ops:'Opérations',docs:'Documents',home:'Accueil',pat:'Patrimoine',compte:'Détail du compte',vir:'Virement',sign:'Signature',msg:'Messages',more:'Plus',events:'Live et replays',fx:'Change',ostr:'Opération sur titres',arb:'Arbitrages',refus:'Refus de signature',ask:'Question au banquier',docv:'Document'}[S.screen]}</h3>
   <h4 class="${S.mode==='mobile'?'on':''}">Sur mobile</h4><ul class="${S.mode==='mobile'?'on':''}">${n.m.map(x=>`<li>${x}</li>`).join('')}</ul>
   <h4 class="${S.mode==='web'?'on':''}">Sur web</h4><ul class="${S.mode==='web'?'on':''}">${n.w.map(x=>`<li>${x}</li>`).join('')}</ul>
   <h4>Cohérence</h4><ul><li>Mêmes données, mêmes mots, mêmes pictogrammes</li><li>Devise de consolidation réglée une fois pour tout l’écran (pastille en haut) ; une ligne convertie affiche la valeur consolidée puis la valeur d’origine</li><li>Cartes d’action pleines, cartes d’information claires</li></ul>
@@ -2041,7 +2260,7 @@ function scopeSheet(){
     <div class="sub" style="margin:-4px 0 14px">Totaux et poids convertis en ${CUR}. Taux indicatifs : ${Object.keys(FX).filter(c=>c!==CUR).map(c=>`1\u00a0${c}\u00a0=\u00a0${nf(FX[c]/FX[CUR],4)}\u00a0${CUR}`).join(' · ')}.</div>
     <h3>Titulaire</h3>${[['all','Toute la relation','Famille Delcourt · '+money(ACC.reduce((t,a)=>t+accTot(a),0)),'#667579'],...Object.keys(TIT).map(k=>[k,TIT[k].name,TIT[k].kind+' · '+money(titTot(k)),TIT[k].color])].map(([k,n,s,c])=>`<button class="pick" role="radio" aria-checked="${S.scope===k}" data-act="setscope" data-id="${k}"><span style="display:flex;gap:10px;align-items:center"><span class="dot" style="background:${c}"></span><span><div style="font-weight:600">${n}</div><div class="sub">${s}</div></span></span></button>`).join('')}</div></div>`;
 }
-const DEPTH={home:0,pat:1,ops:1,docs:1,msg:1,more:1,vir:1,search:1,compte:2,favs:2,events:1,bens:2,reglages:2,ribs:2,thread:2,compose:2,sign:2,ben:2,rib:3,titre:3};
+const DEPTH={home:0,pat:1,ops:1,docs:1,msg:1,more:1,vir:1,search:1,compte:2,favs:2,events:1,fx:2,ostr:2,arb:2,refus:3,ask:3,docv:2,bens:2,reglages:2,ribs:2,thread:2,compose:2,sign:2,ben:2,rib:3,titre:3};
 const RV={key:null,d:0,tk:'',sheet:0,pk:''};
 function viewKey(){const s=S.screen;let d=(DEPTH[s]!==undefined?DEPTH[s]:1)*10,k=s;
   if(s==='vir'){const st=(S.v&&S.v.step)||1,dn=S.v&&S.v.done?1:0;d+=st+dn;k+=':'+st+':'+dn}
@@ -2062,11 +2281,12 @@ function render(){
   if(typeof DD!=='undefined'&&DD&&DD.active)return;
   const keep=document.getElementById('content');const st=keep?keep.scrollTop:0;const oc=keep&&keep.querySelector('.cin'),oh=oc?oc.offsetHeight:0,okey=viewKey().k===RV.key;
   document.body.dataset.mode=S.mode;
-  const scr={home,pat:patrimoine,compte:()=>head('Compte','Compte')+detail(ACC.find(a=>a.id===S.acc)),vir:virement,sign:signScreen,search:searchScreen,titre:titreScreen,ribs:ribsScreen,rib:ribScreen,reglages:settingsScreen,favs:favsScreen,events:eventsScreen,ops:opsScreen,docs:docsScreen,msg:msgScreen,thread:threadScreen,compose:composeScreen,ben:benScreen,bens:bensScreen,more:()=>simple('more')}[S.screen]();
+  const scr={home,pat:patrimoine,compte:()=>head('Compte','Compte')+detail(ACC.find(a=>a.id===S.acc)),vir:virement,sign:signScreen,search:searchScreen,titre:titreScreen,ribs:ribsScreen,rib:ribScreen,reglages:settingsScreen,favs:favsScreen,events:eventsScreen,fx:fxScreen,ostr:ostScreen,arb:arbScreen,refus:refusScreen,ask:askScreen,docv:docvScreen,ops:opsScreen,docs:docsScreen,msg:msgScreen,thread:threadScreen,compose:composeScreen,ben:benScreen,bens:bensScreen,more:()=>simple('more')}[S.screen]();
   document.getElementById('app').innerHTML=`<div class="status"><span>9:41</span><span>●●● 5G</span></div>${rail()}
-  <div class="main"><div class="content" id="content"><div class="cin">${scr}</div></div>${tabbar()}</div>
-  ${S.sheet==='qa'?qaSheet():S.sheet==='op'?opSheet():S.sheet==='notif'?notifSheet():S.sheet==='vfav'?vfavSheet():S.sheet==='todo'?todoSheet():S.sheet==='fedit'?favEditSheet():S.sheet?scopeSheet():''}${S.toast?`<div class="toast" role="status">${S.toast}</div>`:''}`;
+  <div class="main"><div class="content" id="content"><div class="cin">${scr}${askLink()}</div></div>${tabbar()}</div>
+  ${S.sheet==='qa'?qaSheet():S.sheet==='op'?opSheet():S.sheet==='notif'?notifSheet():S.sheet==='vfav'?vfavSheet():S.sheet==='sched'?schedSheet():S.sheet==='qr'?qrSheet():S.sheet==='todo'?todoSheet():S.sheet==='fedit'?favEditSheet():S.sheet?scopeSheet():''}${S.toast?`<div class="toast" role="status">${S.toast}</div>`:''}`;
   fxApply();
+  if(S.screen==='ask')askInit();if(S.sheet==='qr'&&!window.QRB){window.QRB=1;qrStart()}
   const nc=document.getElementById('content');
   if(nc){const nci=nc.querySelector('.cin');if(nci&&okey&&oh)nci.style.minHeight=oh+'px'; // une vue qui se raccourcit ne fait pas défiler l'écran
     nc.scrollTop=st;
@@ -2112,38 +2332,79 @@ document.addEventListener('click',e=>{
   if(a==='setcur'){CUR=id;S.cur=id;return render()}
   if(a==='setscope'){S.scope=id;S.sheet=null;return render()}
   if(a==='edit'){hintOff();S.edit=!S.edit;return render()}
-  if(a==='compose'){S.c=newC(t.dataset.ctx);return go('compose')}
+  if(a==='compose'){S.c=newC(t.dataset.ctx);S.att=[];return go('compose')}
   if(a==='csend'){const c=S.c||newC();if(!c.subj.trim()||!c.body.trim())return toast('Renseignez l’objet et le message');
     const nid='t'+Date.now(),cx=c.ctx,acc=cx[0]==='a'?cx.slice(2):null,tit=acc?ACC.find(x=>x.id===acc).tit:cx[0]==='t'?cx.slice(2):null,n=new Date();
-    THR.unshift({id:nid,who:RCPT[c.to][0],role:RCPT[c.to][1],subj:c.subj.trim(),tit,acc,unread:false,msgs:[{from:'me',d:'17 déc.',h:String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0'),t:c.body.trim()}]});
+    THR.unshift({id:nid,who:RCPT[c.to][0],role:RCPT[c.to][1],subj:c.subj.trim(),tit,acc,unread:false,msgs:[{from:'me',d:'18 déc.',h:String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0'),t:c.body.trim(),att:S.att.slice()}]});S.att=[];
     S.thread=nid;S.c=null;if(c.back){backTo(c.back);return toast('Demande envoyée à votre banquier')}go(isWeb()?'msg':'thread');return toast('Message envoyé')}
   if(a==='compose-back'){const b=S.c&&S.c.back;S.c=null;return b?backTo(b):go('msg')}
   if(a==='thr'){S.thread=id;S.reply='';const th=THR.find(x=>x.id===id);if(th)th.unread=false;return go(isWeb()?'msg':'thread')}
-  if(a==='sendmsg'){const txt=S.reply.trim();if(!txt)return toast('Écrivez votre message');const th=THR.find(x=>x.id===id),n=new Date();
-    th.msgs.push({from:'me',d:'17 déc.',h:String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0'),t:txt});S.reply='';render();return toast('Message envoyé')}
+  if(a==='sendmsg'){const txt=S.reply.trim();if(!txt&&!S.ratt.length)return toast('Écrivez votre message');const th=THR.find(x=>x.id===id),n=new Date();
+    th.msgs.push({from:'me',d:'18 déc.',h:String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0'),t:txt||'Pièce jointe envoyée.',att:S.ratt.slice()});S.reply='';S.ratt=[];render();return toast('Message envoyé')}
   if(a==='ben-new'){S.b=newB(t.dataset.from);return go('ben')}
   if(a==='bens-go')return go('bens');
   if(a==='bcancel')return go(S.b&&S.b.from==='vir'?'vir':'bens');
   if(a==='bz'){S.b.zone=S.b.zone==='sepa'?'intl':'sepa';return render()}
   if(a==='bfill'){const b=S.b;b.name=b.name||'Camille Fontaine';
     if(b.zone==='sepa')b.iban='FR14 2004 1010 0505 0001 3M02 606';else{b.country='US';b.ccy='USD';b.iban='4421907755';b.bic='CHASUS33'}return render()}
-  if(a==='bsend'){if(!bValid(S.b))return;const b=S.b,raw=b.iban.replace(/\s/g,'').toUpperCase(),sepa=b.zone==='sepa',nid='bn'+Date.now();
-    const nm=b.name.trim(),hv=[nm.toUpperCase(),nm.toUpperCase()+' ET FILS','CLUB DE TENNIS DU 7E'][hashId(nm)%3];
-    BEN.unshift({id:nid,name:b.label.trim()||nm,iban:maskIban(raw),ccy:sepa?'EUR':b.ccy,tits:null,isNew:true,pend:false,held:nm==='Camille Fontaine'?nm.toUpperCase():hv,na:sepa?0:1,real:nm});
-    b.done=nid;return render()}
-  if(a==='bfinish'){const b=S.b;if(b.from==='vir'&&S.v&&S.v.from){S.v.kind='ext';S.v.to=b.done;S.v.step=3;return go('vir')}S.v=newV();S.v.kind='ext';S.v.to=b.done;return go('vir')}
+  if(a==='bsend'){if(!bValid(S.b))return;S.b.step=2;S.b.vopAck=false;return render()}
+  if(a==='bsend2'){const b=S.b;if(!bValid(b)||(needAck(b)&&!b.vopAck))return;const raw=b.iban.replace(/\s/g,'').toUpperCase(),sepa=b.zone==='sepa',nid='bn'+Date.now(),nm=b.name.trim();
+    BEN.unshift({id:nid,name:b.label.trim()||nm,iban:maskIban(raw),ccy:sepa?'EUR':b.ccy,tits:null,isNew:true,pend:false,held:bHeld(b),na:sepa?0:1,real:nm});b.done=nid;return render()}
+  if(a==='bfinish'){const b=S.b;if(b.from==='vir'&&S.v&&S.v.from){S.v.kind='ext';S.v.to=b.done;if(b.qrAmt){S.v.amount=String(b.qrAmt);S.v.ref=b.qrRef||''}S.v.step=3;return go('vir')}S.v=newV();S.v.kind='ext';S.v.to=b.done;if(b.qrAmt){S.v.amount=String(b.qrAmt);S.v.ref=b.qrRef||''}return go('vir')}
   if(a==='bvir'){S.v=newV();S.v.kind='ext';S.v.to=id;return go('vir')}
   if(a==='qa-more'){S.sheet='qa';return render()}
   if(a==='qmv'){const O=S.qaOrder,i=O.indexOf(id),j=i+ +t.dataset.d;if(i>=0&&j>=0&&j<O.length){[O[i],O[j]]=[O[j],O[i]];savePins()}return render()}
   if(a==='qpin'){const i=S.pins.indexOf(id);if(i>=0)S.pins.splice(i,1);else{S.pins.push(id);if(S.pins.length>3)S.pins.shift()}savePins();return render()}
   if(a==='fav-go'){S.sheet=null;return favGo(id)}
+  if(a==='flow-back')return flowBack();
+  if(a==='sched-edit'){S.sheet='sched';return render()}
+  if(a==='sched-cancel'){S.sheet='op';return render()}
+  if(a==='sched-save'){const o=S.opx,am=numIn(document.getElementById('sch-amt').value),dt=document.getElementById('sch-date').value;if(!(am>0))return toast('Montant invalide');if(!dt||dt<MIN_DATE)return toast('Choisissez une date à partir de demain');
+    o[3]=-am;o[0]=fmtD(dt);S.sheet='op';render();return toast(o[1]==='hold'?'Modification envoyée pour signature':'Virement modifié')}
+  if(a==='sched-susp'){const o=S.opx;o[2]=isSusp(o)?o[2].replace(/ · suspendu$/,''):o[2]+' · suspendu';render();return toast(isSusp(o)?'Virement récurrent suspendu':'Virement récurrent repris')}
+  if(a==='att-rm'){const L=t.dataset.k==='c'?S.att:S.ratt,i=L.indexOf(id);if(i>=0)L.splice(i,1);return render()}
+  if(a==='att-open')return attOpen(id);
+  if(a==='ask')return askStart();
+  if(a==='ask-tool'){const r=document.getElementById('askrem');if(r)S.ask.rem=r.value;S.ask.tool=id;return render()}
+  if(a==='ask-col'){const r=document.getElementById('askrem');if(r)S.ask.rem=r.value;S.ask.color=id;return render()}
+  if(a==='ask-undo'){const r=document.getElementById('askrem');if(r)S.ask.rem=r.value;S.ask.strokes.pop();return render()}
+  if(a==='ask-send')return askSend();
+  if(a==='qr-open'){S.sheet='qr';return render()}
+  if(a==='qr-close'){qrStop();window.QRB=0;S.sheet=null;return render()}
+  if(a==='qr-sim'){qrStop();window.QRB=0;S.sheet=null;bFrom(QRX,'qr');return render()}
+  if(a==='bvack'){S.b.vopAck=!S.b.vopAck;return render()}
+  if(a==='bedit'){S.b.step=1;return render()}
+  if(a==='fx-go'){S.ret=snap();S.fx=newFx(ctxFrom());return go('fx')}
+  if(a==='fx-mode'){S.fx.mode=id;return render()}
+  if(a==='fx-next'){if(fxCalc().ok){S.fx.step=2;return render()}return}
+  if(a==='fx-edit'){S.fx.step=1;return render()}
+  if(a==='fx-ok'){fxExec();return render()}
+  if(a==='fx-doc'){S.tf.docs='Avis de change';S.df={types:[],tits:[],yr:'',acc:'',unread:false};S.docN=8;S.fx=null;return go('docs')}
+  if(a==='ost-reply'){S.ostId=id;S.ostS=null;S.ret=snap();S.ostFold[id]=true;return go('ostr')}
+  if(a==='todo-ost'){S.ostId=id;S.ostS=null;S.ret=snap();S.ostFold[id]=true;S.sheet=null;return go('ostr')}
+  if(a==='ost-fold'){S.ostFold[id]=!S.ostFold[id];return render()}
+  if(a==='ost-ch'){S.ostS.choice=id;if(id==='sub'&&S.ostS.n===undefined)S.ostS.n=ostCalc(OSTS.find(x=>x.id===S.ostId),S.ostS).max;return render()}
+  if(a==='ost-n'){const o=OSTS.find(x=>x.id===S.ostId),c=ostCalc(o,S.ostS);S.ostS.n=Math.max(0,Math.min(c.max,c.n+ +t.dataset.d));return render()}
+  if(a==='ost-next'){S.ostS.step=2;return render()}
+  if(a==='ost-back'){S.ostS.step=1;return render()}
+  if(a==='ost-edit'){const r=S.ostR[S.ostId];S.ostS={step:1,choice:r.choice,n:r.n};return render()}
+  if(a==='ost-ok'){ostSave();return render(),toast('Réponse enregistrée')}
+  if(a==='arb-go'){if(!S.arbDone)S.arb={ch:{},step:1};S.ret=snap();S.sheet=null;return go('arb')}
+  if(a==='arb-ch'){S.arb.ch[id]=t.dataset.v;return render()}
+  if(a==='arb-next'){S.arb.step=2;return render()}
+  if(a==='arb-back'){S.arb.step=1;return render()}
+  if(a==='arb-ok'){arbSave();return render()}
+  if(a==='refus-go'){S.rf={reason:'',text:''};return go('refus')}
+  if(a==='rf-r'){S.rf.reason=id;return render()}
+  if(a==='refus-back'){S.rf=null;return go('sign')}
+  if(a==='refus-ok'){refusSave();go('home');return toast('Virement refusé · Marc Delcourt est informé')}
   if(a==='todo-all'){S.sheet='todo';return render()}
   if(a==='todo-thread'){const th=THR.find(x=>x.id===id);if(th){th.unread=false;S.thread=id}S.sheet=null;return go(isWeb()?'msg':'thread')}
   if(a==='todo-ost'){S.sheet=null;return openOst(OSTS.find(x=>x.id===id))}
   if(a==='pb'){S.pbench=id;S.animUntil=Date.now()+1700;return render()}
   if(a==='bsel'){const L=S.bsel=S.bsel||['f-equ','i-wld','i-spy'];S.bsel=L.includes(id)?L.filter(x=>x!==id):[...L,id];return render()}
   if(a==='bench-open'){S.pbench='bench';return go('pat')}
-  if(a==='mandate-info'){const f=benchById(t.dataset.f),ac=ACC.find(x=>x.id===id)||ACC.find(x=>x.id===S.acc),c=newC('a:'+ac.id);c.to='banquier';c.subj='Demande d’information · '+f.n;c.body='Bonjour Claire, je souhaite en savoir plus sur la formule « '+f.n+' » (compte '+ac.label+'). Pouvez-vous me recontacter ? Merci.';c.back={screen:S.screen,acc:S.acc,focus:S.focus,stab:S.stab,dtab:S.dtab,pbench:S.pbench};S.c=c;return go('compose')}
+  if(a==='mandate-info'){const f=benchById(t.dataset.f),ac=ACC.find(x=>x.id===id)||ACC.find(x=>x.id===S.acc),c=newC('a:'+ac.id);c.to='banquier';c.subj='Demande d’information · '+f.n;c.body='Bonjour Claire, je souhaite en savoir plus sur la formule « '+f.n+' » (compte '+ac.label+'). Pouvez-vous me recontacter ? Merci.';c.back=snap();S.att=[];S.c=c;return go('compose')}
   if(a==='ev-open'){evSelect(id);S.sheet=null;if(S.screen!=='events')go('events');return evPlay(true)}
   if(a==='ev-play')return evPlay();
   if(a==='ev-rate'){EV.rate=({1:1.25,1.25:1.5,1.5:2,2:1})[EV.rate]||1;return render()}
@@ -2197,7 +2458,9 @@ document.addEventListener('click',e=>{
   if(a==='dfopen'){S.dfopen=!S.dfopen;return render()}
   if(a==='dft'){const g=t.dataset.g;if(g==='unread')S.df.unread=!S.df.unread;else if(g==='yr')S.df.yr=S.df.yr===id?'':id;else if(g==='acc')S.df.acc='';else{const L=S.df[g];S.df[g]=L.includes(id)?L.filter(x=>x!==id):L.concat(id)}S.docN=8;return render()}
   if(a==='dfclear'){S.df={types:[],tits:[],yr:'',acc:'',unread:false};S.tf.docs='';S.docN=8;return render()}
-  if(a==='doc-open'){const d=DOCS.find(x=>x.id===id);if(!d)return;d.unread=false;const ac=docAcc(d);dlBlob(d.name.replace(/[^\w]+/g,'-')+'.pdf',pdfDoc(d.type,['Document : '+d.name,'Type : '+d.type,'Titulaire : '+TIT[d.tit].name,'Compte : '+(ac?ac.label+' - '+ac.num:'—'),'Date : '+lab(d.date)+' '+d.date.getFullYear(),'Format : '+d.fmt+' - '+d.size,'','Document de démonstration - données fictives']));toast('Document ouvert (PDF de démonstration)');return render()}
+  if(a==='doc-open'){const d=DOCS.find(x=>x.id===id);if(!d)return;d.unread=false;S.docId=id;S.ret=snap();return go('docv')}
+  if(a==='docv-dl'){const d=DOCS.find(x=>x.id===S.docId),ac=docAcc(d);dlBlob(d.name.replace(/[^\w]+/g,'-')+'.pdf',pdfDoc(d.type,['Document : '+d.name,'Type : '+d.type,'Titulaire : '+TIT[d.tit].name,'Compte : '+(ac?ac.label+' - '+ac.num:'—'),'Date : '+lab(d.date)+' '+d.date.getFullYear(),'Format : '+d.fmt+' - '+d.size,'','Document de démonstration - données fictives']));return toast('Document téléchargé (PDF de démonstration)')}
+  if(a==='docv-share'){const d=DOCS.find(x=>x.id===S.docId);shareDoc(d.name.replace(/[^\w]+/g,'-')+'.pdf',pdfDoc(d.type,['Document : '+d.name,'Document de démonstration - données fictives']),d.type,d.name);return}
   if(a==='sq-set'){S.q=id;S.sft='all';render();return srRefresh()}
   if(a==='sft'){S.sft=id;return srRefresh()}
   if(a==='neu-load'){neuLoad();return}
@@ -2235,7 +2498,7 @@ document.addEventListener('click',e=>{
   if(a==='prev'){v.step--;return render()}
   if(a==='send'){const c=calc();
     v.execK=v.exec;v.sum=execText(v);const dn=c.d.name||TIT[c.d.acc.tit].name;
-    if(v.exec==='later'||v.exec==='rec')UPC.push([fmtD(v.date),c.f.acc.tit,(v.exec==='rec'?'Virement récurrent':'Virement programmé')+' · '+dn,-c.amt,c.f.ccy]);
+    if(v.exec==='later'||v.exec==='rec')UPC.push([fmtD(v.date),c.f.acc.tit,(v.exec==='rec'?'Virement récurrent':'Virement programmé')+' · '+dn,-c.amt,c.f.ccy,c.f.id]);
     if(c.f.acc.tit==='hold'){S.pending.push({id:'p'+Date.now(),tit:'hold',amount:c.amt,ccy:c.f.ccy,to:dn,by:'Vous',mine:true});v.done='w'}
     else v.done='ok';
     return render()}
@@ -2341,6 +2604,8 @@ document.addEventListener('input',e=>{
   if(e.target.id==='ref')v.ref=e.target.value;
   const T=e.target,B=S.b,C=S.c;
   if(T.id==='reply')S.reply=T.value;
+  if(T.id==='fxamt'&&S.fx){S.fx.amt=T.value;const d=document.getElementById('fxdet'),c=document.getElementById('fxcta');if(d)d.innerHTML=fxDetail();if(c)c.innerHTML=`<button class="btn block" data-act="fx-next" ${fxCalc().ok?'':'disabled'}>Continuer</button>`}
+  if(T.id==='rftext'&&S.rf){S.rf.text=T.value;const c=document.getElementById('rfcta');if(c)c.innerHTML=`<button class="btn block" data-act="refus-ok" ${S.rf.reason&&(S.rf.reason!==REFUS[3]||S.rf.text.trim())?'':'disabled'}>Refuser le virement</button>`}
   if(T.id==='sq'){S.q=T.value;S.sft='all';clearTimeout(SRCH.t);SRCH.t=setTimeout(srRefresh,NEU.state==='ready'?140:20)}
   if(T.id==='instr'){S.instDraft=+T.value;const iv=document.getElementById('instval'),sc=document.getElementById('setcta');if(iv)iv.innerHTML=money(S.instDraft,'EUR');if(sc)sc.innerHTML=setCta()}
   if(T.dataset&&T.dataset.tf){S.tf[T.dataset.tf]=T.value;const c=document.getElementById('tb-'+T.dataset.tf);if(c)c.innerHTML=rfHtml(T.dataset.tf)}
@@ -2348,7 +2613,14 @@ document.addEventListener('input',e=>{
   if(C&&T.id==='cbody')C.body=T.value;
   if(B&&['bname','biban','bbic','blabel'].includes(T.id)){B[{bname:'name',biban:'iban',bbic:'bic',blabel:'label'}[T.id]]=T.value;updB()}
 });
-document.addEventListener('change',e=>{const T=e.target;if(T.id==='motif'){S.v.motif=T.value;upd()}
+document.addEventListener('change',e=>{const T=e.target;
+  if(T.id==='fatt'&&T.files.length){attAdd(T.files,S.att);return render()}
+  if(T.id==='fatt2'&&T.files.length){attAdd(T.files,S.ratt);return render()}
+  if(T.id==='fconf'&&T.files.length){const l=[];attAdd(T.files,l);const th=THR.find(x=>x.id==='t4'),n=new Date(),h=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');
+    th.msgs.push({from:'me',d:'18 déc.',h,t:'Voici mon justificatif de domicile.',att:l},{from:'bank',d:'18 déc.',h,t:'Document bien reçu. Nous le vérifions sous 48 h ouvrées et vous confirmons par message.'});S.conf={name:l[0]||'justificatif',at:'18 déc.'};return render()}
+  if(T.id==='frib'&&T.files.length&&S.b){S.b.reading=true;render();setTimeout(()=>{bFrom(RIBX,'rib');render()},1100);return}
+  if(T.id==='fxfrom'&&S.fx){S.fx.from=T.value||null;S.fx.to=null;return render()}
+  if(T.id==='fxto'&&S.fx){S.fx.to=T.value||null;return render()}if(T.id==='motif'){S.v.motif=T.value;upd()}
   if(S.v&&T.id==='vdate'){if(T.value>=MIN_DATE)S.v.date=T.value;render()}
   if(S.v&&T.id==='vuntil'){if(T.value>=S.v.date)S.v.until=T.value;render()}
   if(T.id==='evprog'){EV.pos=+T.value;const e=evById(EV.id),tm=document.getElementById('evtime');T.style.setProperty('--p',(EV.pos/e.dur*100)+'%');if(tm)tm.textContent=fmtT(EV.pos)+' / '+fmtT(e.dur);return}
