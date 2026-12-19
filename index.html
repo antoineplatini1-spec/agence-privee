@@ -637,7 +637,6 @@ select,.in{width:100%;margin-top:6px;padding:11px 12px;border:1px solid var(--li
       <button id="bm" aria-pressed="true">Mobile</button><button id="bw" aria-pressed="false">Web</button>
     </div>
     <div class="seg" role="group" aria-label="Volume"><button id="bb" aria-pressed="false">Grande relation (11 titulaires)</button></div>
-    <div class="seg" role="group" aria-label="Variante"><button id="bv" aria-pressed="false">CTA mandat : Bench seulement</button></div>
     <div class="seg" role="group" aria-label="Notes"><button id="bn" aria-pressed="true">Notes de conception</button></div>
   </div>
 </footer>
@@ -1338,7 +1337,7 @@ function buildSearch(){const it=[],add=(type,title,sub,text,attr,key)=>it.push({
   pg('Accueil','tableau de bord cartes actions rapides','data-act="nav" data-id="home"','home');
   pg('Patrimoine','synthèse répartition des actifs positions comptes sous-comptes évolution performance','data-act="nav" data-id="pat"','pat');
   pg('Live et replays','événements replays lives direct conférences webinaires talk crypto actifs transmission fiscalité','data-act="goto" data-id="events"','events');
-  pg('Bench','comparer performance formules mandat indices spy msci world cac','data-act="bench-open"','bench');
+  pg('Benchmark','comparer performance formules mandat indices spy msci world cac','data-act="bench-open"','bench');
   pg('Opérations','mouvements historique opérations passées à venir','data-act="nav" data-id="ops"','ops');
   pg('Documents','relevés avis d’opéré attestations fiscal courriers pdf','data-act="goto" data-id="docs"','docs');
   pg('Messages','messagerie sécurisée banquier conversation','data-act="goto" data-id="msg"','msg');
@@ -1496,7 +1495,7 @@ function multiChart(L){const web=S.mode==='web',W=web?560:350,H=web?260:200,pt=1
   grid=[0,1,2,3].map(k=>{const v=bot+(top-bot)*k/3;return `<line class="gl" x1="6" x2="${W-pr}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}"/><text class="ax" x="${W-pr+6}" y="${(Y(v)+3).toFixed(1)}">${v>=100?'+':'−'}${nf(Math.abs(v-100),dec)} %</text>`}).join('');
   return `<div class="mchart"><svg class="chart2" viewBox="0 0 ${W} ${H}" role="img" aria-label="Comparaison des performances, base 100">${grid}<line class="gl z" x1="6" x2="${W-pr}" y1="${Y(100).toFixed(1)}" y2="${Y(100).toFixed(1)}"/>${L.map(x=>{const P=x.pts.map((v,i)=>[X(i,x.pts.length),Y(v)]);return `<path class="ml" data-s="${x.id||''}" pathLength="1" style="stroke:${x.c};stroke-width:${x.w||2}" d="${smooth(P)}"/><circle class="dotl" data-s="${x.id||''}" style="fill:${x.c}" cx="${P[P.length-1][0].toFixed(1)}" cy="${P[P.length-1][1].toFixed(1)}" r="${x.w?4.5:3.2}"/>`}).join('')}</svg></div>`}
 const MDISC='Performances simulées à titre illustratif (hypothèses de démonstration), après frais de gestion. Les performances passées ne préjugent pas des performances futures.';
-function mandateHint(a,f){const inv=invOf(f?[f]:a.subs);if(S.ctaV==='bench'||S.pbench==='bench'||a.mode!=='libre'||!inv.length)return '';
+function mandateHint(a,f){const inv=invOf(f?[f]:a.subs);if(S.pbench==='bench'||a.mode!=='libre'||!inv.length)return '';
   const r=S.rng,fm=pickFormula(eqShare(inv)),fp=benchPts(fm,r),pf=fp[fp.length-1]-100,lo=Math.min(...fp),hi=Math.max(...fp),W=56,H=18,
   d=fp.map((v,i)=>(i?'L':'M')+(i/(fp.length-1)*W).toFixed(1)+' '+(H-2-(v-lo)/((hi-lo)||1)*(H-4)).toFixed(1)).join(' ');
   return `<aside class="ghint2" aria-label="Notre offre de gestion : formule mandat"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="${d}" fill="none" stroke="${BC[fm.id]}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1507,7 +1506,7 @@ function benchRows(inv){inv=inv||invOf(rowsOf(scoped()));const r=S.rng,me=minePt
   return [mine,...BENCH.map(b=>{const p=benchPct(b,r);return {id:b.id,n:b.n,t:b.t,c:[b.n,b.t==='f'?'Formule mandat':'Indice',pctTxt(p),nf(annOf(p),1),nf(b.vol,1),nf(b.dd,1),b.fee?nf(b.fee,2):'—']}})]}
 function benchTable(inv){const R=benchRows(inv).filter(x=>tmatch('bench',x.c)),sel=S.bsel||[];
   return `<div class="list mt bt">${R.map(x=>`<div class="brow"><button class="bmain" ${x.id==='me'?'disabled':`data-act="bsel" data-id="${x.id}" aria-pressed="${sel.includes(x.id)}"`}><i style="background:${BC[x.id]}"></i><span style="min-width:0"><div class="t">${esc(x.n)}</div><div class="s">${x.c[1]} · vol. ${x.c[4]} % · perte max. ${x.c[5]} %${x.c[6]!=='—'?' · frais '+x.c[6]+' %':''}</div></span><span class="r"><b class="num ${x.c[2].startsWith('+')?'ok':'bad'}">${x.c[2]}</b><div class="s">${x.c[3]} % / an</div></span></button>${x.t==='f'?`<button class="lnk bi" data-act="mandate-info" data-id="" data-f="${x.id}">Infos</button>`:''}</div>`).join('')||'<div class="sub pad">Aucun résultat.</div>'}</div>`}
-const pbTabs=(inv,l)=>inv.length?`<div class="tabs s pbt" role="tablist" aria-label="Affichage"><button role="tab" aria-selected="${S.pbench!=='bench'}" data-act="pb" data-id="perf">${l}</button><button role="tab" aria-selected="${S.pbench==='bench'}" data-act="pb" data-id="bench">Bench</button></div>`:'';
+const pbTabs=(inv,l)=>inv.length?`<div class="tabs s pbt" role="tablist" aria-label="Affichage"><button role="tab" aria-selected="${S.pbench!=='bench'}" data-act="pb" data-id="perf">${l}</button><button role="tab" aria-selected="${S.pbench==='bench'}" data-act="pb" data-id="bench">Benchmark</button></div>`:'';
 function benchPanel(inv){const r=S.rng,sel=S.bsel=S.bsel||['f-equ','i-wld','i-spy'],
   items=[{id:'me',n:'Mon portefeuille',pts:minePts(inv,r),c:BC.me,w:3},...BENCH.filter(b=>sel.includes(b.id)).map(b=>({id:b.id,n:b.n,pts:benchPts(b,r),c:BC[b.id]}))],
   chip=b=>`<button class="chip" aria-pressed="${sel.includes(b.id)}" data-act="bsel" data-id="${b.id}" data-hl="${b.id}"><i class="cd" style="background:${BC[b.id]}"></i>${b.n}</button>`;
@@ -1516,7 +1515,7 @@ function benchPanel(inv){const r=S.rng,sel=S.bsel=S.bsel||['f-equ','i-wld','i-sp
   <div class="tabs s" role="tablist" aria-label="Période">${Object.keys(RNG).map(k=>`<button role="tab" aria-selected="${r===k}" data-act="rng" data-id="${k}">${RLAB[k]}</button>`).join('')}</div>
   <div class="bch"><div class="s">Nos formules</div><div class="sugg">${BENCH.filter(b=>b.t==='f').map(chip).join('')}</div><div class="s">Indices</div><div class="sugg">${BENCH.filter(b=>b.t==='i').map(chip).join('')}</div></div>
   <div class="mdd" style="margin-top:10px">${MDISC} Les indices ne sont pas directement investissables.</div>
-  <div class="row mdl"><button class="lnk" data-act="mandate-info" data-id="" data-f="${S.bsel.find(x=>x[0]==='f')||'f-equ'}">${S.ctaV==='bench'?'Une de nos formules vous intéresse ? Demander des informations':'Demander des informations'}</button></div>`}
+  <div class="row mdl"><button class="lnk" data-act="mandate-info" data-id="" data-f="${S.bsel.find(x=>x[0]==='f')||'f-equ'}">Demander des informations</button></div>`}
 const EVENTS=[
  {id:'e-live',live:1,t:'Perspectives 2027 : marchés et allocation',who:'Claire Vasseur, direction de la gestion',d:'18 déc. 2026',dur:3600,pos:1390,viewers:312,theme:'Marchés'},
  {id:'e-crypto',t:'Crypto-actifs : quelle place dans un patrimoine privé ?',who:'Julien Roche, gérant, et Mathilde Aubry, juriste',d:'3 déc. 2026',dur:2520,theme:'Crypto-actifs'},
@@ -1642,7 +1641,7 @@ function patBody(){
      <div class="kpi"><div class="s">5 premiers titres</div><div class="v">${pc(top5)}</div><div class="s">Concentration</div></div>
      <div class="kpi"><div class="s">Plus grosse ligne</div><div class="v">${ts[0]?pc(ts[0][1]):'—'}</div><div class="s">${ts[0]?esc(ts[0][0]):''}</div></div>
      <div class="kpi"><div class="s">Positions</div><div class="v">${ts.length}</div><div class="s">titres et supports distincts</div></div></div></div>
-  <div class="card tmcard mt2"><div class="row"><h2>Positions</h2><span class="sub">${ts.length} valeurs</span></div><div class="sub">La taille des cases reflète le poids. Touchez une case pour ouvrir la fiche de la valeur.</div><div class="mt">${treemap()}</div></div>`;
+  <div class="card tmcard mt2"><div class="row"><h2>Positions</h2><span class="sub">${ts.length} valeurs</span></div><div class="sub">La taille des cases reflète le poids.</div><div class="mt">${treemap()}</div></div>`;
 }
 function patrimoine(){
   const many=scoped().length>6||(S.tf.pat||'').trim();
@@ -1685,7 +1684,7 @@ function repCard(list,dims){const L=linesOf(list.map(s=>({...s,acc:subById(s.id)
    <div class="tabs s ${dims.length>3?'scrollt':''}" role="tablist" aria-label="Regrouper par">${dims.map(k=>`<button role="tab" aria-selected="${key===k}" data-act="dwby" data-id="${k}">${WBYL[k]}</button>`).join('')}</div>
    <div class="donutw${an()}">${donut(segs,T,{label:key==='titre'?'Titres':'Actifs',center:money(T)})}<div class="dlegend">${segs.map(row).join('')}</div></div></div>`}
 const treeCard=list=>{const L=linesOf(list.map(s=>({...s,acc:subById(s.id).acc}))).filter(x=>x.cls);if(!L.length)return '';
-  return `<div class="card tmcard mt2"><h2>Positions</h2><div class="sub">Surface proportionnelle à la valeur · touchez un titre pour sa fiche</div>${treemap(L)}</div>`};
+  return `<div class="card tmcard mt2"><h2>Positions</h2><div class="sub">Surface proportionnelle à la valeur</div>${treemap(L)}</div>`};
 const anaPage=(a,f)=>{const list=f?[f]:a.subs;return perfCard(list,f)+mandateHint(a,f)+treeCard(list)+repCard(list,f?['classe','titre','devise','zone']:['classe','titre','devise','zone','enveloppe'])};
 const dTabList=a=>[['sub','Sous-comptes'],...(a.subs.some(s=>isInv(s)&&POS[s.id])?[['tit','Titres']]:[]),['ops','Opérations'],['ana','Analyse']];
 const dTab=a=>dTabList(a).some(x=>x[0]===S.dtab)?S.dtab:'sub';
@@ -2005,7 +2004,7 @@ function bensScreen(){
 const NOTES={
  home:{m:['Tuile « À faire » : toutes les actions attendues (signatures, arbitrages à valider, OST, échéances, pièces à fournir), triées par échéance ; le nombre de lignes suit la hauteur de la tuile, « Voir les n actions » ouvre la liste complète','Bandeau marketing sous les actions rapides : emplacement piloté par le marketing, fermable','Tuiles réorganisables : appui long puis glisser, les autres tuiles s’écartent avec une animation légère','Chaque tuile liste a un plafond de lignes lié à sa hauteur, puis un lien « Voir tout » vers sa section','Les cartes d’action pleines passent en tête, à portée de pouce','Actions rapides en bandeau défilant, « Virer » au centre de la barre d’onglets','Le titulaire actif reste visible en haut et s’ouvre en feuille basse'],
        w:['Grille de trois colonnes : la synthèse patrimoine prend deux colonnes','Rail latéral fixe, raccourci clavier V pour virer','Titulaire en menu déroulant, pas de plein écran','Réorganisation en glisser-déposer (flèches dans ce prototype)']},
- pat:{m:['Sur chaque graphique de performance, deux sous-onglets : « Performance » et « Bench » (courbes en base 100 de mon portefeuille contre nos formules mandat et les indices majeurs, tableau comparatif)','Sur un compte non géré, l’onglet Analyse compare le portefeuille à la formule mandat adaptée, avec un lien discret « Demander des informations »','Synthèse d’abord : net, évolution, indicateurs de concentration','Répartition par 7 critères (titre, classe, devise, zone, titulaire, gestion, enveloppe)','Chaque tableau a le même filtre rapide et le même export CSV'],
+ pat:{m:['Sur chaque graphique de performance, deux sous-onglets : « Performance » et « Benchmark » (courbes en base 100 de mon portefeuille contre nos formules mandat et les indices majeurs, tableau comparatif)','Sur un compte non géré, l’onglet Analyse compare le portefeuille à la formule mandat adaptée, avec un lien discret « Demander des informations »','Synthèse d’abord : net, évolution, indicateurs de concentration','Répartition par 7 critères (titre, classe, devise, zone, titulaire, gestion, enveloppe)','Chaque tableau a le même filtre rapide et le même export CSV'],
       w:['Synthèse et répartition côte à côte, puis liste et détail du compte','Filtre et export au-dessus de chaque tableau','Même composant que sur mobile']},
  compte:{m:['L’action principale dépend du mode : signer, valider ou ordonner','Chaque sous-compte se déplie : positions, poids, répartition par classe','Répartition des actifs : un seul bloc, trois regroupements (titre, devise, zone)','Crédits : ligne en négatif (capital restant dû) avec jauge de remboursement ; découvert : jauge utilisé / accordé sous le compte à vue'],w:['Affiché dans le volet de droite, sous-comptes dépliés par défaut','Même bloc de top poids, bascule titre / devise / zone']},
  search:{m:['Barre de recherche en tête de chaque écran (icône sur mobile, raccourci / ou ⌘K sur web)','Retrouve comptes, titres, opérations, documents, bénéficiaires, messages et écrans, y compris par le sens (« impôts » trouve le relevé fiscal)'],w:['Même moteur, champ plus large']},
@@ -2075,7 +2074,7 @@ function render(){
   if(S.screen==='search'&&!S.sheet){const qi=document.getElementById('sq');if(qi){qi.focus({preventScroll:true});const n=qi.value.length;try{qi.setSelectionRange(n,n)}catch(e){}}}
   document.getElementById('notes').innerHTML=notes();
   document.getElementById('notes').classList.toggle('hide',!S.notes);
-  bm.setAttribute('aria-pressed',S.mode==='mobile');bw.setAttribute('aria-pressed',S.mode==='web');bn.setAttribute('aria-pressed',S.notes);bb.setAttribute('aria-pressed',BIG);bv.setAttribute('aria-pressed',S.ctaV==='bench');
+  bm.setAttribute('aria-pressed',S.mode==='mobile');bw.setAttribute('aria-pressed',S.mode==='web');bn.setAttribute('aria-pressed',S.notes);bb.setAttribute('aria-pressed',BIG);
 }
 function toast(m){S.toast=m;render();clearTimeout(toast.t);toast.t=setTimeout(()=>{S.toast=null;render()},2200)}
 const go=s=>{S.screen=s;S.sheet=null;S.edit=false;if(s==='search')SRCH.dirty=true;if(s==='pat')S.animUntil=Date.now()+1700;render();document.getElementById('content').scrollTop=0};
@@ -2367,7 +2366,7 @@ document.addEventListener('keydown',e=>{
   if(((e.key==='/'&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))||((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'))&&!e.altKey){e.preventDefault();go('search')}
   if((e.key==='v'||e.key==='V')&&isWeb()&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)&&!e.metaKey&&!e.ctrlKey){S.v=presetV();go('vir')}
 });
-bm.onclick=()=>{S.mode='mobile';render()};bw.onclick=()=>{S.mode='web';render()};bn.onclick=()=>{S.notes=!S.notes;render()};bb.onclick=()=>{setBig(!BIG);render()};bv.onclick=()=>{S.ctaV=S.ctaV==='bench'?'hint':'bench';render()};
+bm.onclick=()=>{S.mode='mobile';render()};bw.onclick=()=>{S.mode='web';render()};bn.onclick=()=>{S.notes=!S.notes;render()};bb.onclick=()=>{setBig(!BIG);render()};
 /* mémorisation locale (ce navigateur) des actions rapides épinglées */
 const PINS_KEY='argentier.actions-rapides';
 function savePins(){try{localStorage.setItem(PINS_KEY,JSON.stringify({order:S.qaOrder,pins:S.pins}))}catch(e){}}
@@ -2381,7 +2380,7 @@ try{const v=JSON.parse(localStorage.getItem(PINS_KEY)||'null');
   if(Array.isArray(order)&&order.every(k=>QA[k])&&new Set(order).size===order.length)S.qaOrder=order.concat(Object.keys(QA).filter(k=>!order.includes(k)))}catch(e){}
 if(typeof innerWidth!=='undefined')S.mode=innerWidth>=1000?'web':'mobile';
 const q=new URLSearchParams(location.search);
-if(q.get('mode'))S.mode=q.get('mode');if(q.get('cta')==='bench')S.ctaV='bench';if(q.get('screen'))S.screen=q.get('screen');if(q.get('big')==='1')setBig(true);
+if(q.get('mode'))S.mode=q.get('mode');if(q.get('screen'))S.screen=q.get('screen');if(q.get('big')==='1')setBig(true);
 render();
 </script>
 </body>
