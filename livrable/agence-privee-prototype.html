@@ -1464,7 +1464,7 @@ function home(){
   return `${head('Bonjour Hélène','Accueil')}
   ${qaHTML()}
   <div class="row" style="margin-bottom:8px;min-height:30px"><span class="dd-hint">${S.edit?'Déplacez, allongez, retirez ou ajoutez des tuiles.':(HINT?'<span class="mm">Maintenez une tuile pour la déplacer</span><span class="wm">Glissez une tuile pour la déplacer</span>':'')}</span>
-    ${S.edit?`<span style="display:flex;gap:6px"><button class="chip" data-act="cmp-all">${S.tiles.every(t=>t.h===0)?'Rétablir les tailles':'Tout réduire à 2 lignes'}</button><button class="chip" data-act="edit" style="font-weight:600">Terminer</button></span>`:`<button class="iconbtn" data-act="edit" aria-label="Personnaliser l’accueil" title="Personnaliser l’accueil">${ic('sliders',17)}</button>`}</div>
+    ${S.edit?'<button class="chip" data-act="edit" style="font-weight:600">Terminer</button>':`<button class="iconbtn" data-act="edit" aria-label="Personnaliser l’accueil" title="Personnaliser l’accueil">${ic('sliders',17)}</button>`}</div>
   <div class="grid ${S.edit?'edit':''}">${gridWithBand()}</div>
   ${S.edit?`<div class="tray">${absent.length?'Ajouter une tuile':'Toutes les tuiles sont affichées.'}<br>${absent.map(id=>`<button class="chip" data-act="add" data-id="${id}">＋ ${CAT[id].n}</button>`).join('')}</div>`:''}`;
 }
@@ -2138,7 +2138,6 @@ document.addEventListener('click',e=>{
   if(a==='qmv'){const O=S.qaOrder,i=O.indexOf(id),j=i+ +t.dataset.d;if(i>=0&&j>=0&&j<O.length){[O[i],O[j]]=[O[j],O[i]];savePins()}return render()}
   if(a==='qpin'){const i=S.pins.indexOf(id);if(i>=0)S.pins.splice(i,1);else{S.pins.push(id);if(S.pins.length>3)S.pins.shift()}savePins();return render()}
   if(a==='fav-go'){S.sheet=null;return favGo(id)}
-  if(a==='cmp-all'){if(S.tiles.every(t=>t.h===0)){S.tiles.forEach(t=>{t.h=(S.hSave&&S.hSave[t.id])||1})}else{S.hSave=Object.fromEntries(S.tiles.map(t=>[t.id,t.h]));S.tiles.forEach(t=>{t.h=0})}return render()}
   if(a==='todo-all'){S.sheet='todo';return render()}
   if(a==='todo-thread'){const th=THR.find(x=>x.id===id);if(th){th.unread=false;S.thread=id}S.sheet=null;return go(isWeb()?'msg':'thread')}
   if(a==='todo-ost'){S.sheet=null;return openOst(OSTS.find(x=>x.id===id))}
