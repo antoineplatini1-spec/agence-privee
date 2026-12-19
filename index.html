@@ -835,10 +835,11 @@ const fmtD=(iso,y)=>{const [a,m,d]=iso.split('-');return String(+d).padStart(2,'
 const FREQ={w:'chaque semaine',m:'chaque mois',q:'chaque trimestre',y:'chaque année'};
 const INST_MAX=500000; // plafond maximal paramétrable dans les réglages
 const MARGIN=0.003; // marge de change appliquée sur la parité (hypothèse)
-function instElig(c){ // virement instantané : SEPA, en euros, hors holding (2 signatures), plafond réglable
+function instElig(c){ // virement instantané : bénéficiaire SEPA, euros vers euros, plafond réglable ; plusieurs signatures possibles (crédit dès la dernière)
   if(!c.f||!c.d||V().kind!=='ext')return {ok:false,why:''};
   if(c.f.ccy!=='EUR'||c.d.ccy!=='EUR')return {ok:false,why:'Réservé aux virements en euros dans la zone SEPA.'};
-  if(c.f.acc.tit==='hold')return {ok:false,why:'Indisponible : 2 signatures requises pour la holding.'};
+  if(c.d.na)return {ok:false,why:'Bénéficiaire hors zone SEPA.'};
+  if(c.d.isNew)return {ok:false,why:'Indisponible pour un premier virement vers un nouveau bénéficiaire.'};
   if(c.amt>S.instMax)return {ok:false,lim:true,why:'Plafond de '+money(S.instMax,'EUR')+' dépassé.'};
   return {ok:true,why:''};}
 function execText(v){return v.exec==='inst'?'Immédiate (moins de 10 secondes)':v.exec==='later'?'Le '+fmtD(v.date):v.exec==='rec'?FREQ[v.freq][0].toUpperCase()+FREQ[v.freq].slice(1)+' dès le '+fmtD(v.date)+(v.end==='count'?', '+v.count+' échéances':v.end==='date'?', jusqu’au '+fmtD(v.until):', sans date de fin'):(v.kind==='own'?'Aujourd’hui':'Demain (J+1)')}
@@ -1038,8 +1039,9 @@ function favGo(id){const f=S.favs.find(x=>x.id===id),m=f&&favSum(f);if(!m)return
   if(f.kind==='ext'&&m.d.tits&&!m.d.tits.includes(m.s.acc.tit))return toast('Ce bénéficiaire n’est plus rattaché à ce titulaire');
   const v=newV();Object.assign(v,{from:f.from,kind:f.kind,to:f.to,amount:f.amount?String(f.amount):'',motif:f.motif||'',ref:f.ref||''});S.v=v;
   v.step=f.amount&&calc().ok?4:3;go('vir')}
+const favIdx=()=>{const v=S.v,c=calc();return c.f&&c.d&&c.amt?S.favs.findIndex(f=>f.from===v.from&&f.to===v.to&&f.kind===v.kind&&+f.amount===c.amt):-1};
 function favSave(){const v=S.v,c=calc();if(!c.f||!c.d||!c.amt)return toast('Renseignez un montant pour enregistrer');
-  if(S.favs.some(f=>f.from===v.from&&f.to===v.to&&f.kind===v.kind&&+f.amount===c.amt))return toast('Déjà dans vos favoris');
+  const i=favIdx();if(i>=0){const f=S.favs[i];S.favs.splice(i,1);delete CAT['fav:'+f.id];delete CARDS['fav:'+f.id];S.tiles=S.tiles.filter(x=>x.id!=='fav:'+f.id);return toast('Retiré des favoris')}
   const name=v.kind==='ext'?c.d.name:v.kind==='tit'?'Vers '+TIT[c.d.acc.tit].name:'CAV '+c.f.ccy+' → CAV '+c.d.ccy;
   S.favs.push({id:'f'+Date.now(),name,from:v.from,kind:v.kind,to:v.to,amount:c.amt,motif:v.motif,ref:v.ref});toast('Ajouté aux favoris')}
 function regFav(f){CAT['fav:'+f.id]={n:'Favori · '+f.name,minH:0,maxH:1,w:1};
@@ -1978,13 +1980,13 @@ function cta(){
 function virement(){
   const v=V(); const n=v.step;
   if(v.done){const k=v.execK||'std',w=v.done==='w';
-    const ttl2=w?(k==='std'?'Envoyé pour validation':'Programmation envoyée pour validation'):{std:'Virement envoyé',inst:'Virement instantané envoyé',later:'Virement programmé',rec:'Virement récurrent programmé'}[k];
-    const txt=w?'Marc Delcourt a été notifié. '+(k==='std'?'Le virement part dès sa signature.':'La programmation prend effet dès sa signature.'):{std:'Votre virement est pris en compte. Vous recevrez une confirmation.',inst:'Le bénéficiaire est crédité en moins de 10 secondes.',later:'Exécution prévue : '+v.sum+'.',rec:'Exécution : '+v.sum+'.'}[k];
+    const ttl2=w?(k==='std'||k==='inst'?'Envoyé pour validation':'Programmation envoyée pour validation'):{std:'Virement envoyé',inst:'Virement instantané envoyé',later:'Virement programmé',rec:'Virement récurrent programmé'}[k];
+    const txt=w?'Marc Delcourt a été notifié. '+(k==='inst'?'Le virement instantané part dès la dernière signature : le bénéficiaire est crédité en moins de 10 secondes.':k==='std'?'Le virement part dès sa signature.':'La programmation prend effet dès sa signature.'):{std:'Votre virement est pris en compte. Vous recevrez une confirmation.',inst:'Le bénéficiaire est crédité en moins de 10 secondes.',later:'Exécution prévue : '+v.sum+'.',rec:'Exécution : '+v.sum+'.'}[k];
     return `${head('Virement','Virement')}<div class="done"><div class="ck ${w?'w':''}">${ic('chk',26)}</div>
     <h2 class="num" style="font-size:26px;margin:0">${ttl2}</h2><p class="sub">${txt}</p>
     <p class="sub">Référence VIR-2026-1217-0042</p>
     ${!w?`<div class="card mt2" style="text-align:left"><h2>Attestation de paiement</h2><div class="sub">${k==='std'||k==='inst'?'Justificatif à transmettre au bénéficiaire ou à conserver.':'Disponible dès l’exécution, dans le détail de l’opération.'}</div>${k==='std'||k==='inst'?`<div class="acts2"><button class="btn" data-act="att-v-pdf">Télécharger (PDF)</button><button class="btn alt" data-act="att-v-share">Envoyer</button></div>`:''}</div>`:''}
-    <div class="row mt2" style="justify-content:center;gap:8px"><button class="btn alt" data-act="vir">Nouveau virement</button><button class="btn" data-act="nav" data-id="home">Retour à l’accueil</button></div><button class="chip mt2" data-act="fav-save">${ic('star',13)} Enregistrer en favori</button></div>`;}
+    <div class="row mt2" style="justify-content:center;gap:8px"><button class="btn alt" data-act="vir">Nouveau virement</button><button class="btn" data-act="nav" data-id="home">Retour à l’accueil</button></div><button class="chip mt2" aria-pressed="${favIdx()>=0}" data-act="fav-save">${ic('star',13)} ${favIdx()>=0?'Enregistré en favori · retirer':'Enregistrer en favori'}</button></div>`;}
   const titles={1:'Depuis quel compte ?',2:'Vers où ?',3:'Montant',4:'Quand ?',5:'Vérifier et confirmer'};
   let body='';
   if(n===1){
@@ -2224,7 +2226,7 @@ const NOTES={
  titre:{m:['Cotation en chandeliers (ou ligne), moyenne mobile, volumes ; glisser sur le graphique pour lire une séance','Répartition du titre entre titulaires et comptes, actualités, signalétique (ISIN, place, risque)'],w:['Graphique et actualités à gauche, portefeuilles et signalétique à droite']},
  ribs:{m:['Arrivée sur la liste des comptes filtrée par le contexte (titulaire choisi, ou compte consulté) ; un seul compte = RIB directement','« Envoyer » = partage du système (feuille de partage du téléphone), PDF et IBAN copiables'],w:['Liste et RIB côte à côte','Partage du système si disponible, sinon téléchargement du PDF']},
  reglages:{m:['Plafond réglable par curseur ou raccourcis, enregistré avec confirmation biométrique','Retour direct au virement quand on vient de là'],w:['Même écran, confirmation par carte Digipass']},
- vir:{m:['Parité, taux appliqué, montant reçu et frais de change affichés dès qu’une conversion est en jeu','Le récapitulatif vient après le choix du mode d’exécution (étape 5) ; toucher un compte valide l’étape (pas de bouton « Continuer »), le choix reste modifiable','Exécution proposée à la fin : standard, instantané (SEPA, euros, hors holding, jusqu’à 100 000 €), différé, récurrent','Sélecteur de date natif sur mobile et web','Lancé depuis un compte, le virement le prend comme compte débité et saute à l’étape 2 (modifiable)','Une décision par écran, bouton collé en bas','Clavier numérique natif pour le montant','Confirmation biométrique (Face ID)'],
+ vir:{m:['Parité, taux appliqué, montant reçu et frais de change affichés dès qu’une conversion est en jeu','Le récapitulatif vient après le choix du mode d’exécution (étape 5) ; toucher un compte valide l’étape (pas de bouton « Continuer »), le choix reste modifiable','Exécution proposée à la fin : standard, instantané (bénéficiaire SEPA, euros vers euros, y compris avec plusieurs signatures, jusqu’au plafond choisi), différé, récurrent','Sélecteur de date natif sur mobile et web','Lancé depuis un compte, le virement le prend comme compte débité et saute à l’étape 2 (modifiable)','Une décision par écran, bouton collé en bas','Clavier numérique natif pour le montant','Confirmation biométrique (Face ID)'],
       w:['Même préréglage si un compte est affiché dans le volet de droite (raccourci V)','Formulaire et récapitulatif côte à côte, mis à jour en direct','Confirmation par carte Digipass','Navigation et saisie entièrement au clavier']},
  sign:{m:['Notification push puis signature biométrique'],w:['Signature depuis le tableau de bord, Digipass']},
  ops:{m:['Passées / À venir en deux onglets, liste paginée (8 lignes puis « Afficher plus »)','Accessible depuis « Plus » et depuis chaque tuile d’opérations'],w:['Entrée directe dans le rail latéral','Même pagination : une liste ne grandit jamais sans limite']},
@@ -2250,7 +2252,7 @@ function notes(){
   <h4 class="${S.mode==='mobile'?'on':''}">Sur mobile</h4><ul class="${S.mode==='mobile'?'on':''}">${n.m.map(x=>`<li>${x}</li>`).join('')}</ul>
   <h4 class="${S.mode==='web'?'on':''}">Sur web</h4><ul class="${S.mode==='web'?'on':''}">${n.w.map(x=>`<li>${x}</li>`).join('')}</ul>
   <h4>Cohérence</h4><ul><li>Mêmes données, mêmes mots, mêmes pictogrammes</li><li>Devise de consolidation réglée une fois pour tout l’écran (pastille en haut) ; une ligne convertie affiche la valeur consolidée puis la valeur d’origine</li><li>Cartes d’action pleines, cartes d’information claires</li></ul>
-  <h4>Hypothèses à valider</h4><ul><li>Règles de délai et de motif entre titulaires</li><li>Virement instantané : zone SEPA, euros, plafond réglable de 0 à 500 000 € (100 000 € par défaut), non disponible pour la holding</li><li>Change : marge de 0,30 % sur la parité ; frais de virement international de 18 €</li><li>Découvert autorisé : intérêts débiteurs dès l’utilisation, plafond par compte à vue</li><li>Double signature pour les holdings (au moment du virement)</li><li>Premier virement vers un nouveau bénéficiaire : contrôle renforcé, J+1</li></ul>`;
+  <h4>Hypothèses à valider</h4><ul><li>Règles de délai et de motif entre titulaires</li><li>Virement instantané : bénéficiaire en zone SEPA, euros vers euros, plafond réglable de 0 à 500 000 € (100 000 € par défaut), possible avec plusieurs signatures (crédit dès la dernière), indisponible hors €/€, hors SEPA et pour un premier virement vers un nouveau bénéficiaire</li><li>Change : marge de 0,30 % sur la parité ; frais de virement international de 18 €</li><li>Découvert autorisé : intérêts débiteurs dès l’utilisation, plafond par compte à vue</li><li>Double signature pour les holdings (au moment du virement)</li><li>Premier virement vers un nouveau bénéficiaire : contrôle renforcé, J+1</li></ul>`;
 }
 
 /* ——— Rendu ——— */
